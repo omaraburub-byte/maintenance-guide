@@ -819,3 +819,24 @@ section.blk#start::before,section.blk#parts::before{display:none}
 /* more air between sections */
 section.blk{margin-top:clamp(70px,11vh,120px)}
 section.blk:first-of-type{margin-top:48px}
+
+/* overall progress */
+.prog-chip{flex:none;text-decoration:none;font:600 .72rem var(--m);letter-spacing:.08em;padding:8px 10px;border-radius:2px;background:var(--valtron);color:#151515;border:1.5px solid var(--ink);transform:rotate(1.5deg);box-shadow:2px 2px 0 rgba(0,0,0,.15)}
+.prog-chip::before{content:"PROGRESS ";font-weight:500;opacity:.7}
+.prog-chip.full{background:var(--edda)}
+@media(max-width:700px){.prog-chip::before{content:""}}
+.part li a.read::after{content:" ✓";color:var(--ok);font-weight:700}
+section.blk#progress{margin-top:clamp(50px,8vh,90px)}
+.prog-card .pc-top{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.pc-pct{font-weight:800;font-size:clamp(3rem,8vw,5rem);letter-spacing:-.06em;line-height:1;min-width:2.4ch}
+.pc-meta{flex:1;min-width:220px}
+.pc-bar{height:12px;border:1.5px solid var(--ink);border-radius:2px;background:var(--bg);overflow:hidden}
+.pc-bar i{display:block;height:100%;width:0;background:var(--sable);transition:width .5s}
+.pc-meta .mono{margin:10px 0 2px;color:var(--ink)}
+.pc-note{font:500 1.1rem var(--hand);margin:0;color:var(--mid)}
+.pc-parts{list-style:none;padding:0;margin:20px 0 16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px 18px}
+.pc-parts li{display:flex;gap:10px;align-items:baseline;padding:6px 0;border-bottom:2px dashed var(--hair2)}
+.pc-parts li b{flex:1;font-weight:600;font-size:.92rem}
+.pc-parts li i{font:500 .72rem var(--m);font-style:normal;color:var(--mid)}
+.pc-parts li.ok i{color:var(--ok);font-weight:700}
+.pc-parts li .mono{color:var(--bg);background:var(--ink);padding:1px 5px;border-radius:2px;font-size:.62rem}

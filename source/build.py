@@ -8,7 +8,7 @@ import typeset
 SRC = pathlib.Path(__file__).resolve().parent
 OUT = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else SRC.parent
 import hashlib as _h
-VERSION = _h.md5(b"".join((SRC/"assets"/f).read_bytes() for f in ("site.css","site.js","slides.js"))).hexdigest()[:8]  # changes whenever an asset changes, so browsers never keep a stale copy
+VERSION = _h.md5(b"".join((SRC/"assets"/f).read_bytes() for f in ("site.css","site.js","slides.js","progress.js"))).hexdigest()[:8]  # changes whenever an asset changes, so browsers never keep a stale copy
 
 def slugify(s):
     s = re.sub(r"<[^>]+>", "", s).lower()
@@ -165,6 +165,7 @@ def shell(lang, *, base, title, desc, active, main, toc="", wide=False):
   <button class="iconbtn menu-btn" id="menuBtn" aria-label="{S['menu']}" aria-expanded="false" aria-controls="side">{ICON_MENU}</button>
   <a class="brand" href="{base}index.html"><b>{SITE['brand']}</b><span class="mono">{SITE['tagline']}</span></a>
   <nav class="topnav" aria-label="Guide pages">{top_links}</nav>
+  <a class="prog-chip" id="progChip" href="{base}index.html#progress" title="Your progress on this device">0%</a>
   <div class="search" role="search">{ICON_SEARCH}<input id="q" type="search" placeholder="{S['search']}" autocomplete="off" aria-label="{S['searchLabel']}"><div class="results" id="res"></div></div>
   <button class="iconbtn" id="theme" aria-label="{S['theme']}">{ICON_MOON}</button>
 </header>
@@ -177,7 +178,8 @@ def shell(lang, *, base, title, desc, active, main, toc="", wide=False):
 <script>window.MG={{base:"{base}",lang:"{lang}",t:{tjs}}}</script>
 <script src="{base}assets/data.{lang}.js?v={VERSION}"></script>
 <script src="{base}assets/site.js?v={VERSION}"></script>
-{slides_js}</body>
+{slides_js}<script src="{base}assets/progress.js?v={VERSION}"></script>
+</body>
 </html>
 """
 
