@@ -1,0 +1,37 @@
+<!--meta {"lede": "How good was the impact analysis? Compare what you <b>predicted</b> (CIS) with what <b>really changed</b> (AIS) using recall, precision and three related measures.", "read": 9, "level": 2, "source": "Ch. 2", "ghost": "P/R"} -->
+<section data-title="Why it matters" class="why-blk">
+<ul class="why"><li><span>These formulas are the calculation part of the exam question on impact analysis.</span></li><li><span>The same recall and precision idea is used for change-propagation tools.</span></li></ul>
+</section>
+<section data-title="The five measures">
+<div class="tbl-wrap"><table><thead><tr><th>Measure</th><th>Formula</th><th>Asks</th></tr></thead><tbody><tr><td><b>Recall</b></td><td>|CIS ∩ AIS| / |AIS|</td><td>Of everything that really changed, how much did we predict?</td></tr><tr><td><b>Precision</b></td><td>|CIS ∩ AIS| / |CIS|</td><td>Of everything we predicted, how much really changed?</td></tr><tr><td><b>Inclusiveness</b> (adequacy)</td><td>1 if AIS ⊆ CIS, otherwise 0</td><td>Did the CIS contain every affected element?</td></tr><tr><td><b>Sharpness</b> (change rate)</td><td>|CIS| / |System|</td><td>How small a share of the system did we flag? Lower flags less.</td></tr><tr><td><b>Adherence</b> (S-ratio)</td><td>|AIS| / |CIS|</td><td>How close is the CIS to the AIS?</td></tr></tbody></table></div><p class="ex"><b>Adequacy</b> is the ability to find all affected elements (ideally AIS ⊆ CIS). <b>Effectiveness</b> is the ability to produce results that actually help the maintenance task, and is expressed through sharpness and adherence.</p>
+</section>
+<section data-title="Worked example (lecture)">
+
+<p>From the previous page: |System| = 16, CIS = {R3, D2, D5, C1, T1, T4} (6), AIS = {R3, D2, C1, T1} (4), so CIS ∩ AIS has 4 elements.</p><div class="tbl-wrap"><table><thead><tr><th>Measure</th><th>Working</th><th>Result</th></tr></thead><tbody><tr><td>Recall</td><td>4 / 4</td><td>1 = 100%</td></tr><tr><td>Precision</td><td>4 / 6</td><td>0.67 = 67%</td></tr><tr><td>Inclusiveness</td><td>AIS ⊆ CIS, yes</td><td>1</td></tr><tr><td>Sharpness (change rate)</td><td>6 / 16</td><td>0.375 = 37.5%</td></tr><tr><td>Adherence (S-ratio)</td><td>4 / 6</td><td>0.67 = 67%</td></tr></tbody></table></div><div class="tip"><p><b>Slide rounding:</b> the slides write 4/6 as 0.66 = 66%. The exact value is 0.667, so 67%. Use whichever your instructor expects.</p></div>
+</section>
+<section data-title="Change propagation">
+
+<p>The same idea evaluates a <b>change propagation heuristic</b> (a tool that suggests which entities to change next).</p>
+<p><b>Story.</b> A developer must enhance a feature of a legacy system and starts by changing entity <b>A</b>. Asked about A, the tool suggests <b>B</b> and <b>X</b>. B is changed; X is judged unnecessary. Asked about B, the tool suggests <b>Y</b> and <b>W</b>; neither needs changing. A colleague says <b>C</b> should change and it does. Asked about C, the tool suggests <b>D</b>; D is changed. No more changes.</p>
+<ul><li>Change set = {A, B, C, D}</li><li>Predicted set (suggested by the tool) = {B, X, Y, W, D}</li><li>Occurred set = change set − initial entity = {B, C, D}. A is not included because nobody needed to predict it.</li></ul><div class="tbl-wrap"><table><thead><tr><th>Measure</th><th>Working</th><th>Result</th></tr></thead><tbody><tr><td>recall (tool only)</td><td>|predicted ∩ occurred| / |occurred| = |{B, D}| / |{B, C, D}|</td><td>2/3 = 66%</td></tr><tr><td>precision (tool only)</td><td>|predicted ∩ occurred| / |predicted| = 2 / 5</td><td>40%</td></tr></tbody></table></div><p>For the <b>whole</b> approach (the developer included): CIS = {A, B, X, Y, W, C, D}, AIS = {A, B, C, D}, FPIS = {X, Y, W}. Recall = 4/4 = 100%. Precision = 4/7 = 57%.</p>
+</section>
+<section data-title="Common mistakes">
+<div class="mist"><div><p><b>Swapping the denominators.</b> Recall divides by |AIS| (what really changed). Precision divides by |CIS| (what you predicted).</p></div><div><p><b>Leaving the starting entity in the occurred set.</b> For a tool, occurred = change set minus the initial entity.</p></div><div><p><b>Calling a low sharpness bad.</b> Sharpness here is |CIS| / |System|: a small value means the CIS is small, which is usually what you want, as long as recall is still high.</p></div></div>
+</section>
+<section data-title="Practice" data-kind="practice">
+<div class="q"><span class="qn">Q3</span><span class="tag">five measures</span>
+<p>|System| = 20. CIS = {R1, D1, D2, C1, C2, T1, T2, T3} and AIS = {R1, D1, C1, C3, T1, T2}. Compute recall, precision, inclusiveness, sharpness and adherence.</p>
+<details><summary>Answer</summary><div class="ans"><p>CIS ∩ AIS = {R1, D1, C1, T1, T2} → 5 elements. |CIS| = 8, |AIS| = 6.</p><p>Recall = 5/6 = 0.83. Precision = 5/8 = 0.63. Inclusiveness = 0 (C3 is in AIS but not in CIS). Sharpness = 8/20 = 0.40. Adherence = 6/8 = 0.75.</p><p class="final">recall 83%, precision 63%, inclusiveness 0, sharpness 40%, adherence 75%</p></div></details>
+</div>
+<div class="q"><span class="qn">Q4</span><span class="tag">change propagation</span>
+<p>A tool predicts {B, C, E}. The developer starts with A and the final change set is {A, B, D, E}. Find the occurred set, recall and precision of the tool.</p>
+<details><summary>Answer</summary><div class="ans"><p>Occurred = {B, D, E}. Predicted ∩ occurred = {B, E} → 2. Recall = 2/3 = 67%. Precision = 2/3 = 67%.</p><p class="final">occurred {B, D, E}; recall 2/3; precision 2/3</p></div></details>
+</div>
+
+</section>
+<section data-title="Check yourself" data-kind="quiz">
+<div class="quiz" data-quiz='[{"q": "Recall is computed as…", "o": ["|CIS ∩ AIS| / |AIS|", "|CIS ∩ AIS| / |CIS|", "|AIS| / |System|"], "a": 0, "w": "What changed that you caught."}, {"q": "Inclusiveness equals 1 when…", "o": ["AIS ⊆ CIS", "CIS ⊆ AIS", "CIS = System"], "a": 0, "w": "All affected elements were in the CIS."}, {"q": "Sharpness (change rate) is…", "o": ["|CIS| / |System|", "|AIS| / |CIS|", "|FPIS| / |AIS|"], "a": 0, "w": "The share of the system that was flagged."}]'></div>
+</section>
+<section data-title="Sources" class="deep" data-kind="sources">
+<ul><li>Course slides, Chapter 2.</li><li>Tripathy and Naik, <i>Software Evolution and Maintenance</i>, ch. 6.</li></ul>
+</section>

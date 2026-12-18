@@ -1,0 +1,36 @@
+<!--meta {"lede": "A <b>legacy system</b> is an old system that is still essential to the business. The question is what to do with it: scrap it, maintain it, re-engineer it or replace it.", "read": 8, "level": 2, "source": "Week 13 · Sommerville", "ghost": "⌛"} -->
+<section data-title="Why it matters" class="why-blk">
+<ul class="why"><li><span>It is the decision side of maintenance: the options and how to choose among them.</span></li><li><span>The business value vs quality assessment is a common exam diagram.</span></li></ul>
+</section>
+<section data-title="Before you read">
+<div class="tip"><p><b>Heads-up:</b> no slides were provided for this part of the syllabus (weeks 11 and 12). This page follows the standard COCOMO II and SMI definitions (Boehm et al., 2000; Pressman). If your lecturer's tables differ, use the lecturer's.</p></div>
+</section>
+<section data-title="What a legacy system is">
+
+<p>A legacy system is a socio-technical system, usually old, that still performs a business-critical job. It is more than software: it includes the hardware, the support software (operating system, utilities), the application software, the application data and the business processes that rely on it. Changing one layer often forces changes in the others.</p>
+</section>
+<section data-title="Problems">
+<ul><li>Obsolete languages and platforms; staff who know them are scarce.</li><li>Poor structure and missing or inconsistent documentation.</li><li>Inconsistent or duplicated data.</li><li>High maintenance cost, and a high chance that a change injects new bugs.</li><li>Business processes are embedded in code and are difficult to change.</li></ul>
+</section>
+<section data-title="Assessing a legacy system">
+<div class="tbl-wrap"><table><thead><tr><th></th><th>Low business value</th><th>High business value</th></tr></thead><tbody><tr><td><b>High quality</b></td><td>Replace with a commercial system, or maintain as it is (it costs little to keep).</td><td>Normal maintenance: keep it going.</td></tr><tr><td><b>Low quality</b></td><td><b>Scrap</b> it. It is not worth the effort.</td><td><b>Re-engineer</b> it to improve quality, or <b>replace</b> it if re-engineering is not cost effective.</td></tr></tbody></table></div><p>Business value asks how much the business depends on the system (how many users, how critical the processes). Quality is judged on the environment (supplier, platform), the application (reliability, maintenance effort) and the data.</p>
+</section>
+<section data-title="Replacement strategies" class="deep">
+<p>Replacing an old system means a replacement project, run either as a <b>big bang</b> (switch over all at once: risky) or <b>incrementally</b> (replace part by part, running old and new together for a time). Incremental replacement lowers the risk but needs interfaces between the old and new parts.</p>
+</section>
+<section data-title="Common mistakes">
+<div class="mist"><div><p><b>Treating legacy as simply "old".</b> It is old <b>and</b> still business critical. An old system nobody uses is just scrapped.</p></div><div><p><b>Re-engineering every legacy system.</b> Low value and low quality: scrap it.</p></div></div>
+</section>
+<section data-title="Practice" data-kind="practice">
+<div class="q"><span class="qn">Q4</span><span class="tag">decide</span>
+<p>Choose an option: (a) low quality, low value; (b) low quality, high value; (c) high quality, high value.</p>
+<details><summary>Answer</summary><div class="ans"><p>(a) Scrap. (b) Re-engineer, or replace if that is cheaper. (c) Keep maintaining it.</p></div></details>
+</div>
+
+</section>
+<section data-title="Check yourself" data-kind="quiz">
+<div class="quiz" data-quiz='[{"q": "A low-quality, high-value legacy system should be…", "o": ["re-engineered or replaced", "scrapped", "left alone"], "a": 0, "w": "It matters to the business but is hard to maintain."}]'></div>
+</section>
+<section data-title="Sources" class="deep" data-kind="sources">
+<ul><li>Course syllabus, week 13.</li><li>I. Sommerville, <i>Software Engineering</i>, 10th ed., 2016, chapter on legacy systems.</li></ul>
+</section>

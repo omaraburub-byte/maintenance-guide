@@ -1,0 +1,46 @@
+<!--meta {"lede": "Before changing a system, estimate <b>what the change will touch</b>: requirements, design, code, tests. The estimate is built in stages, and each stage has its own named set.", "read": 8, "level": 2, "source": "Ch. 2", "ghost": "ΔS"} -->
+<section data-title="Why it matters" class="why-blk">
+<ul class="why"><li><span>It tells you the cost of a change request and which code must be re-tested.</span></li><li><span>Five set names (SIS, CIS, DIS, AIS, FPIS) appear in nearly every exam question on this chapter.</span></li></ul>
+</section>
+<section data-title="What impact analysis is">
+
+<p><b>Impact analysis</b> is the assessment of the impact of a change to the source code of a module on the other modules of the system. A change request is analysed to <b>estimate its cost</b>, <b>record change history</b>, and <b>find the portion of the system that will be impacted and must be tested</b>.</p>
+<p>A system is a set of artifacts (items): requirements, design elements, code and tests.</p>
+<p class="mono">R = {R1, R2, …} requirements · D = {D1, D2, …} design elements (use cases, classes, UI, DB tables) · C = {C1, C2, …} code elements (functions, classes) · T = {T1, T2, …} test cases</p>
+</section>
+<section data-title="The impact sets">
+<div class="tbl-wrap"><table><thead><tr><th>Set</th><th>Meaning</th><th>When it exists</th></tr></thead><tbody><tr><td><b>SIS</b> Starting Impact Set</td><td>The initial, rough set of objects presumed to be impacted by the change request.</td><td>Before analysis</td></tr><tr><td><b>CIS</b> Candidate Impact Set</td><td>The objects estimated to be impacted, according to the chosen impact analysis approach.</td><td>After analysis</td></tr><tr><td><b>DIS</b> Discovered Impact Set</td><td>New objects, <b>not in the CIS</b>, found to be impacted while implementing the change.</td><td>During implementation</td></tr><tr><td><b>AIS</b> Actual Impact Set</td><td>The objects that were actually changed.</td><td>After implementation</td></tr><tr><td><b>FPIS</b> False Positive Impact Set</td><td>Objects estimated to be impacted but not actually impacted.</td><td>After implementation</td></tr></tbody></table></div><div class="rule"><div class="eq">FPIS = (CIS ∪ DIS) ∖ AIS</div><div class="terms"><div><var>∖</var>set difference: in the left set but not in the right set</div></div></div><p>Read it as: everything we <i>thought</i> would change (the CIS, plus anything discovered later), minus everything that <i>really</i> changed.</p><ol class="flow"><li><b>Change request</b></li><li><b>SIS</b> rough list</li><li><b>CIS</b> after tracing</li><li>Implement the change</li><li><b>AIS</b>, <b>DIS</b>, <b>FPIS</b></li><li>Close the CR</li></ol>
+</section>
+<section data-title="Worked example (lecture)">
+
+<p>System = {R1, R2, R3, R4, D1, D2, D3, D4, D5, C1, C2, C3, T1, T2, T3, T4}, so |System| = 16. A CR asks to change <b>R3</b>.</p>
+<ul><li>After initial analysis: SIS = {R3, R4, D2, D3, D5, C1, C3, T1, T2, T4}, |SIS| = 10.</li>
+<li>After tracing: CIS = {R3, D2, D5, C1, T1, T4}, |CIS| = 6.</li>
+<li>After implementing: AIS = {R3, D2, C1, T1}, |AIS| = 4.</li></ul>
+<p><b>DIS</b>: anything in AIS that is not in CIS? Every AIS element is in the CIS, so DIS = { } (empty).</p>
+<p><b>FPIS</b> = (CIS ∪ DIS) ∖ AIS = {R3, D2, D5, C1, T1, T4} ∖ {R3, D2, C1, T1} = <b>{D5, T4}</b>.</p><div class="tip"><p><b>Quick check:</b> |FPIS| = |CIS ∪ DIS| − |AIS| whenever AIS ⊆ CIS ∪ DIS. Here 6 − 4 = 2 ✓.</p></div>
+</section>
+<section data-title="Finding the starting set" class="deep">
+
+<p>Impact analysis begins by finding the SIS from the CR specification, the documentation and the source code. To find the code behind a feature, run the program twice, once with the feature and once without, and mark the code that ran only the first time. That code is probably in, or next to, the code that implements the feature.</p>
+</section>
+<section data-title="Common mistakes">
+<div class="mist"><div><p><b>Putting DIS elements inside the CIS.</b> By definition DIS holds objects <b>not</b> in the CIS. They are the things the analysis missed.</p></div><div><p><b>Computing FPIS as CIS ∖ AIS only.</b> Use (CIS ∪ DIS) ∖ AIS. When DIS is empty the two agree, but not otherwise.</p></div><div><p><b>Mixing up SIS and CIS.</b> The SIS is the rough first list. The CIS is the refined list after the chosen technique has been applied.</p></div></div>
+</section>
+<section data-title="Practice" data-kind="practice">
+<div class="q"><span class="qn">Q1</span><span class="tag">find DIS and FPIS</span>
+<p>System = {R1, R2, R3, D1, D2, D3, D4, C1, C2, C3, C4, T1, T2, T3}. A CR is raised on R2. CIS = {R2, D1, D2, C1, C2, T1}. After the change, AIS = {R2, D1, C1, C3, T1}. Find DIS and FPIS.</p>
+<details><summary>Answer</summary><div class="ans"><p>DIS = AIS ∖ CIS = {C3} (changed, but not predicted).<br>FPIS = (CIS ∪ DIS) ∖ AIS = {C2, D2}.</p><p class="final">DIS = {C3}; FPIS = {C2, D2}</p></div></details>
+</div>
+<div class="q"><span class="qn">Q2</span><span class="tag">which set is it</span>
+<p>(a) A function nobody expected to change needs editing during coding. (b) A test case was listed as affected but never needed to change. Which set does each belong to?</p>
+<details><summary>Answer</summary><div class="ans"><p>(a) DIS. (b) FPIS.</p></div></details>
+</div>
+
+</section>
+<section data-title="Check yourself" data-kind="quiz">
+<div class="quiz" data-quiz='[{"q": "The set of objects actually changed is the…", "o": ["CIS", "AIS", "FPIS"], "a": 1, "w": "A for actual."}, {"q": "An object changed during coding that was not in the CIS belongs to the…", "o": ["DIS", "FPIS", "SIS"], "a": 0, "w": "Discovered."}, {"q": "FPIS equals…", "o": ["(CIS ∪ DIS) ∖ AIS", "AIS ∖ CIS", "SIS ∩ AIS"], "a": 0, "w": "Predicted but not actually changed."}]'></div>
+</section>
+<section data-title="Sources" class="deep" data-kind="sources">
+<ul><li>Course slides, Chapter 2: Impact Analysis.</li><li>P. Tripathy and K. Naik, <i>Software Evolution and Maintenance</i>, Wiley, 2015, ch. 6.</li></ul>
+</section>

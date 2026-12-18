@@ -1,0 +1,41 @@
+<!--meta {"lede": "A <b>call graph</b> shows which function can call which. A change to one function can impact everything reachable from it, and an <b>execution trace</b> makes that estimate sharper.", "read": 7, "level": 2, "source": "Ch. 2", "ghost": "f()"} -->
+<section data-title="Why it matters" class="why-blk">
+<ul class="why"><li><span>Dependency-based impact analysis uses the code itself, not documents.</span></li><li><span>The trace-based method is a short, mechanical exam question.</span></li></ul>
+</section>
+<section data-title="Dependency-based impact analysis">
+<p>Source code is analysed to get <b>vertical traceability</b>. Dependency-based techniques identify the impact of a change by analysing <b>syntactic dependencies</b>, because syntactic dependencies are likely to cause semantic dependencies. A traditional technique is based on the <b>call graph</b>.</p>
+</section>
+<section data-title="Call graph">
+
+<p>A <b>call graph</b> is a directed graph in which a node is a function, component or method. An edge A → B means A <b>may invoke</b> B. Programmers use it to understand the potential impact of a change.</p>
+<p class="ex"><b>Key assumption:</b> a change in p has the potential to impact all nodes reachable from p in the graph.</p>
+<figure><svg viewBox="0 0 560 330" role="img" aria-label="Call graph with functions M, A, B, C, D, E, F and G" style="max-width:520px;display:block;margin:0 auto"><g fill="none" stroke-width="1.7"><path d="M119.6 142.8 L218.0 69.0" stroke="var(--ink)" marker-end="url(#arr)"/><path d="M119.6 157.2 L218.0 231.0" stroke="var(--ink)" marker-end="url(#arr)"/><path d="M239.9 66.8 L347.7 141.5" stroke="var(--ink)" marker-end="url(#arr)"/><path d="M239.9 233.2 L347.7 158.5" stroke="var(--ink)" marker-end="url(#arr)"/><path d="M240.9 245.0 L346.4 293.7" stroke="var(--ink)" marker-end="url(#arr)"/><path d="M370.1 143.5 L487.4 68.1" stroke="var(--ink)" marker-end="url(#arr)"/><path d="M372.0 150.0 L485.0 150.0" stroke="var(--ink)" marker-end="url(#arr)"/><path d="M370.1 156.5 L487.4 231.9" stroke="var(--ink)" marker-end="url(#arr)"/></g><circle cx="110" cy="150" r="12" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.7"/><text x="110" y="154" text-anchor="middle" font-size="12" fill="var(--ink)">M</text><circle cx="230" cy="60" r="12" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.7"/><text x="230" y="64" text-anchor="middle" font-size="12" fill="var(--ink)">A</text><circle cx="230" cy="240" r="12" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.7"/><text x="230" y="244" text-anchor="middle" font-size="12" fill="var(--ink)">B</text><circle cx="360" cy="150" r="12" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.7"/><text x="360" y="154" text-anchor="middle" font-size="12" fill="var(--ink)">C</text><circle cx="500" cy="60" r="12" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.7"/><text x="500" y="64" text-anchor="middle" font-size="12" fill="var(--ink)">D</text><circle cx="500" cy="150" r="12" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.7"/><text x="500" y="154" text-anchor="middle" font-size="12" fill="var(--ink)">E</text><circle cx="500" cy="240" r="12" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.7"/><text x="500" y="244" text-anchor="middle" font-size="12" fill="var(--ink)">F</text><circle cx="360" cy="300" r="12" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.7"/><text x="360" y="304" text-anchor="middle" font-size="12" fill="var(--ink)">G</text></svg><figcaption>Lecture call graph: M calls A and B; A and B call C; B calls G; C calls D, E and F.</figcaption></figure>
+</section>
+<section data-title="Using an execution trace">
+
+<p>The trace records the order in which functions are called and returned into: <span class="mono">M B M A C D C E C A M r x</span>. Here <b>r</b> means a function return and <b>x</b> is program exit. Reading it: M calls B, B returns into M, M calls A, A calls C, C calls D, D returns into C, C calls E, E returns into C, C returns into A, A returns into M, and the program ends.</p>
+<p>The impact of changing E, with respect to this trace, has two parts:</p>
+<ol><li><b>Forward search</b> in the trace for procedures invoked, directly or indirectly, by E. E calls nothing here.</li>
+<li><b>Backward search</b> for the procedures E <b>returns into</b> after it ends: first C, then A (C returns into A), then M (A returns into M).</li></ol>
+<p>So the potentially impacted set is <b>CIS = {M, A, C, E}</b>. Without a trace, the plain call graph would include everything reachable from E and everything that can call it, usually more.</p>
+</section>
+<section data-title="Common mistakes">
+<div class="mist"><div><p><b>Forgetting the callers.</b> The trace-based CIS includes the functions the changed function returns into, not only the ones it calls.</p></div><div><p><b>Reading r and x as functions.</b> They mean return and program exit.</p></div></div>
+</section>
+<section data-title="Practice" data-kind="practice">
+<div class="q"><span class="qn">Q8</span><span class="tag">reachability</span>
+<p>Using the call graph above and the reachability assumption, which functions can be impacted by a change in <b>B</b>?</p>
+<details><summary>Answer</summary><div class="ans"><p>Everything reachable from B: C, G, D, E, F (and B itself).</p><p class="final">{B, C, G, D, E, F}</p></div></details>
+</div>
+<div class="q"><span class="qn">Q9</span><span class="tag">trace</span>
+<p>With the same trace (M B M A C D C E C A M r x), find the potentially impacted set if <b>D</b> is modified.</p>
+<details><summary>Answer</summary><div class="ans"><p>D calls nothing. D returns into C, C returns into A, A returns into M. CIS = {D, C, A, M}.</p><p class="final">{D, C, A, M}</p></div></details>
+</div>
+
+</section>
+<section data-title="Check yourself" data-kind="quiz">
+<div class="quiz" data-quiz='[{"q": "An edge A → B in a call graph means…", "o": ["A may invoke B", "B may invoke A", "A and B share data"], "a": 0, "w": "A calls B."}, {"q": "In an execution trace, r means…", "o": ["a function return", "a read", "a recursion"], "a": 0, "w": "x means program exit."}]'></div>
+</section>
+<section data-title="Sources" class="deep" data-kind="sources">
+<ul><li>Course slides, Chapter 2.</li><li>Tripathy and Naik, <i>Software Evolution and Maintenance</i>, ch. 6.</li></ul>
+</section>

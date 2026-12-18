@@ -1,0 +1,47 @@
+<!--meta {"lede": "Maintenance cost is estimated with the <b>COCOMO II</b> model, from the size of the change, a set of <b>scale factors</b> and <b>effort multipliers</b>. The <b>Software Maturity Index</b> measures how stable a release is.", "read": 12, "level": 3, "source": "Weeks 11–12 · Boehm 2000", "ghost": "$"} -->
+<section data-title="Why it matters" class="why-blk">
+<ul class="why"><li><span>Maintenance often consumes more than half of a system's life-cycle cost, so it must be estimated.</span></li><li><span>The exam gives sizes and ratings and asks you to compute maintenance size, effort and SMI.</span></li></ul>
+</section>
+<section data-title="Before you read">
+<div class="tip"><p><b>Heads-up:</b> no slides were provided for this part of the syllabus (weeks 11 and 12). This page follows the standard COCOMO II and SMI definitions (Boehm et al., 2000; Pressman). If your lecturer's tables differ, use the lecturer's.</p></div>
+</section>
+<section data-title="Software Maturity Index (SMI)">
+<div class="rule"><div class="eq">SMI = [ M<sub>T</sub> − (F<sub>a</sub> + F<sub>c</sub> + F<sub>d</sub>) ] / M<sub>T</sub></div><div class="terms"><div><var>M<sub>T</sub></var>modules in the current release</div><div><var>F<sub>a</sub></var>modules <b>added</b> in the current release</div><div><var>F<sub>c</sub></var>modules <b>changed</b></div><div><var>F<sub>d</sub></var>modules from the preceding release <b>deleted</b></div></div></div><p>As SMI approaches 1.0 the product begins to stabilise: fewer changes between releases. Plotting SMI over releases shows when the product is ready for a stable release.</p><p><b>Example.</b> M<sub>T</sub> = 100, F<sub>a</sub> = 5, F<sub>c</sub> = 10, F<sub>d</sub> = 3: SMI = (100 − 18) / 100 = <b>0.82</b>.</p>
+</section>
+<section data-title="Step 1 · Maintenance size">
+<div class="rule"><div class="eq"><span>MCF = (added + modified) / base size</span><span class="or">then</span><span>MAF = 1 + (SU / 100) × UNFM</span><span class="or">then</span><span>Size = base × MCF × MAF</span></div><div class="terms"><div><var>MCF</var>maintenance change factor: the fraction of the existing code that changes</div><div><var>MAF</var>maintenance adjustment factor</div><div><var>SU</var>software understanding penalty, 10 to 50 (10 = well-structured code, 50 = very poor)</div><div><var>UNFM</var>programmer unfamiliarity with the software, 0 = completely familiar to 1 = completely unfamiliar</div></div></div><p>The more of the code you change, the less you understand it, and the less familiar you are with it, the larger the effective size.</p><p class="ex"><b>Annual change traffic (ACT)</b> is the same idea per year: the fraction of the code that is added or modified in a year. It is used in the older COCOMO form: annual maintenance effort = ACT × development effort.</p>
+</section>
+<section data-title="Step 2 · Effort">
+<div class="rule"><div class="eq"><span>PM = A × Size<sup>E</sup> × ∏ EM<sub>i</sub></span><span class="or">with</span><span>E = B + 0.01 × Σ SF<sub>j</sub></span></div><div class="terms"><div><var>PM</var>effort in person-months</div><div><var>Size</var>maintenance size in KSLOC (thousands of source lines)</div><div><var>A, B</var>calibration constants: A = 2.94, B = 0.91 (COCOMO II.2000)</div><div><var>SF<sub>j</sub></var>five scale factors</div><div><var>EM<sub>i</sub></var>effort multipliers (17 in the post-architecture model)</div></div></div><h4>Scale factors</h4><p>Each is rated from Very Low to Extra High and gives a number. The sum raises or lowers the exponent E, so it captures economies or diseconomies of scale.</p><div class="tbl-wrap"><table><thead><tr><th>Scale factor</th><th>VL</th><th>L</th><th>N</th><th>H</th><th>VH</th><th>XH</th></tr></thead><tbody><tr><td>PREC precedentedness</td><td>6.20</td><td>4.96</td><td>3.72</td><td>2.48</td><td>1.24</td><td>0.00</td></tr><tr><td>FLEX development flexibility</td><td>5.07</td><td>4.05</td><td>3.04</td><td>2.03</td><td>1.01</td><td>0.00</td></tr><tr><td>RESL architecture / risk resolution</td><td>7.07</td><td>5.65</td><td>4.24</td><td>2.83</td><td>1.41</td><td>0.00</td></tr><tr><td>TEAM team cohesion</td><td>5.48</td><td>4.38</td><td>3.29</td><td>2.19</td><td>1.10</td><td>0.00</td></tr><tr><td>PMAT process maturity</td><td>7.80</td><td>6.24</td><td>4.68</td><td>3.12</td><td>1.56</td><td>0.00</td></tr></tbody></table></div><h4>Effort multipliers</h4><p>Product, platform, personnel and project attributes. Nominal is always 1.00. Examples:</p><div class="tbl-wrap"><table><thead><tr><th>Multiplier</th><th>VL</th><th>L</th><th>N</th><th>H</th><th>VH</th><th>XH</th></tr></thead><tbody><tr><td>RELY required reliability</td><td>0.82</td><td>0.92</td><td>1.00</td><td>1.10</td><td>1.26</td><td>–</td></tr><tr><td>CPLX product complexity</td><td>0.73</td><td>0.87</td><td>1.00</td><td>1.17</td><td>1.34</td><td>1.74</td></tr><tr><td>PCAP programmer capability</td><td>1.34</td><td>1.15</td><td>1.00</td><td>0.88</td><td>0.76</td><td>–</td></tr></tbody></table></div>
+</section>
+<section data-title="Worked example (case study)">
+
+<p>An existing system has a base size of 50 KSLOC. This year 5 KSLOC are added and 3 KSLOC modified. The code is fairly hard to understand (SU = 30) and the team is partly unfamiliar (UNFM = 0.4). All five scale factors are Nominal. RELY is High (1.10) and CPLX is High (1.17); everything else is Nominal.</p>
+<ol><li><b>MCF</b> = (5 + 3) / 50 = 0.16</li><li><b>MAF</b> = 1 + (30/100) × 0.4 = 1.12</li><li><b>Maintenance size</b> = 50 × 0.16 × 1.12 = <b>8.96 KSLOC</b></li>
+<li><b>Σ SF</b> = 3.72 + 3.04 + 4.24 + 3.29 + 4.68 = 18.97 → E = 0.91 + 0.01 × 18.97 = <b>1.0997</b></li>
+<li><b>∏ EM</b> = 1.10 × 1.17 = 1.287</li><li><b>PM</b> = 2.94 × 8.96<sup>1.0997</sup> × 1.287 = <b>42.2 person-months</b></li></ol>
+</section>
+<section data-title="Common mistakes">
+<div class="mist"><div><p><b>Forgetting MAF.</b> Maintenance size is base × MCF × MAF, not base × MCF.</p></div><div><p><b>Using percentages for SU or UNFM incorrectly.</b> SU is on 10–50 and is divided by 100. UNFM is 0–1.</p></div><div><p><b>Adding the effort multipliers.</b> They are multiplied. Nominal ones are 1.00 and drop out.</p></div><div><p><b>Putting scale factors in the multipliers.</b> Scale factors change the exponent E, multipliers scale the result.</p></div></div>
+</section>
+<section data-title="Practice" data-kind="practice">
+<div class="q"><span class="qn">Q1</span><span class="tag">SMI</span>
+<p>A release has 80 modules. 4 are added, 6 changed and 2 deleted from the last release. Compute SMI.</p>
+<details><summary>Answer</summary><div class="ans"><p>SMI = (80 − (4 + 6 + 2)) / 80 = 68 / 80 = 0.85.</p><p class="final">0.85</p></div></details>
+</div>
+<div class="q"><span class="qn">Q2</span><span class="tag">maintenance size</span>
+<p>Base size 80 KSLOC, 4 KSLOC added, 4 KSLOC modified, SU = 40, UNFM = 0.5. Compute MCF, MAF and maintenance size.</p>
+<details><summary>Answer</summary><div class="ans"><p>MCF = 8/80 = 0.10. MAF = 1 + 0.40 × 0.5 = 1.20. Size = 80 × 0.10 × 1.20 = 9.6 KSLOC.</p><p class="final">9.6 KSLOC</p></div></details>
+</div>
+<div class="q"><span class="qn">Q3</span><span class="tag">exponent</span>
+<p>PREC = High (2.48), FLEX = Nominal (3.04), RESL = High (2.83), TEAM = Nominal (3.29), PMAT = Low (6.24). Compute E.</p>
+<details><summary>Answer</summary><div class="ans"><p>Σ = 2.48 + 3.04 + 2.83 + 3.29 + 6.24 = 17.88. E = 0.91 + 0.01 × 17.88 = 1.0888.</p></div></details>
+</div>
+
+</section>
+<section data-title="Check yourself" data-kind="quiz">
+<div class="quiz" data-quiz='[{"q": "As SMI approaches 1, the product is…", "o": ["stabilising", "unstable", "being replaced"], "a": 0, "w": "Fewer changes between releases."}, {"q": "In COCOMO II effort multipliers are…", "o": ["multiplied together", "added", "averaged"], "a": 0, "w": "∏ EM."}, {"q": "Scale factors affect…", "o": ["the exponent E", "the constant A", "SMI"], "a": 0, "w": "E = B + 0.01 Σ SF."}]'></div>
+</section>
+<section data-title="Sources" class="deep" data-kind="sources">
+<ul><li>B. Boehm et al., <i>Software Cost Estimation with COCOMO II</i>, Prentice Hall, 2000.</li><li>R. Pressman, <i>Software Engineering: A Practitioner's Approach</i> (SMI, IEEE Std 982.1).</li><li>Course syllabus, weeks 11–12.</li></ul>
+</section>

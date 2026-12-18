@@ -1,0 +1,23 @@
+<!--meta {"lede": "Five observations about how real software changes over its life. They explain <i>why</i> maintenance never ends.", "read": 4, "level": 1, "source": "Lehman, 1980 · Ch. 1 (reading only)", "ghost": "L"} -->
+<section data-title="Why it matters" class="why-blk">
+<ul class="why"><li><span>The slides mark these as reading only, but they are an easy exam definition question.</span></li><li><span>They give the reason behind perfective maintenance and degrading structure.</span></li></ul>
+</section>
+<section data-title="The five laws">
+<div class="tbl-wrap"><table><thead><tr><th>Law</th><th>What it says</th><th>In practice</th></tr></thead><tbody><tr><td><b>Continuing change</b></td><td>A program used in a real-world environment must change or it becomes less and less useful.</td><td>The system is never "finished".</td></tr><tr><td><b>Increasing complexity</b></td><td>As a program evolves its complexity increases unless work is done to reduce it.</td><td>Refactoring is needed to push back.</td></tr><tr><td><b>Large program evolution</b> (self-regulation)</td><td>Program evolution is a self-regulating process. Attributes such as size and error counts show clear trends and invariances.</td><td>Growth and defect counts follow predictable patterns.</td></tr><tr><td><b>Organizational stability</b></td><td>The rate of change stays roughly constant and independent of the resources put into development.</td><td>Adding people does not speed it up much.</td></tr><tr><td><b>Conservation of familiarity</b></td><td>The incremental change in each release is roughly constant over the lifetime.</td><td>Releases stay modest so the team keeps understanding the system.</td></tr></tbody></table></div>
+</section>
+<section data-title="Memory trick">
+<p>Change → complexity grows → size and defects follow trends → team size does not matter → release size stays steady.</p>
+</section>
+<section data-title="Practice" data-kind="practice">
+<div class="q"><span class="qn">Q6</span><span class="tag">match the law</span>
+<p>(a) "A real-world program that does not change becomes less useful." (b) "Each release adds roughly the same amount of change." (c) "A program grows more complex unless you work against it."</p>
+<details><summary>Answer</summary><div class="ans"><p>(a) Continuing change. (b) Conservation of familiarity. (c) Increasing complexity.</p></div></details>
+</div>
+
+</section>
+<section data-title="Check yourself" data-kind="quiz">
+<div class="quiz" data-quiz='[{"q": "Which law says that more staff does not change the rate of change?", "o": ["Organizational stability", "Continuing change", "Increasing complexity"], "a": 0, "w": "Rate of change is independent of resources."}]'></div>
+</section>
+<section data-title="Sources" class="deep" data-kind="sources">
+<ul><li>Course slides, Chapter 1.</li><li>M. Lehman, "Programs, life cycles, and laws of software evolution", Proc. IEEE, 1980.</li></ul>
+</section>

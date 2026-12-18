@@ -1,0 +1,55 @@
+<!--meta {"lede": "Software does not stop changing when it is delivered. <b>Maintenance</b> is everything done to it afterwards: fixing faults, keeping it running in a new environment, improving it and preparing it for the future.", "read": 7, "level": 1, "source": "Ch. 1 · IEEE definition", "ghost": "M"} -->
+<section data-title="Why it matters" class="why-blk">
+<ul class="why"><li><span>Most of a system's life, and most of its cost, comes <b>after</b> delivery.</span></li><li><span>Every change request is one of four types. The type decides what work it needs (coding only, or design and testing too).</span></li><li><span>The exam asks you to <b>classify</b> a change and say which activities it involves.</span></li></ul>
+</section>
+<section data-title="Maintenance and evolution">
+
+<p><b>Software maintenance</b> is the modification of a software product after delivery to correct faults, to improve performance or other attributes (IEEE definition).</p>
+<p><b>Software evolution</b> is a continuous change from a lesser, simpler or worse state to a higher or better state. A product evolves through releases: prototype, v0.1, v0.2, v1.0, …, v2.0, …, v100.</p>
+<div class="tip"><p><b>Maintenance is not only bug fixing.</b> Fixing faults is only about one fifth of all maintenance work.</p></div>
+</section>
+<section data-title="Causes of maintenance">
+
+<ul>
+<li><b>Failures.</b> Errors in the software: abnormal termination, invalid output, poor performance.</li>
+<li><b>Environmental changes.</b> The data environment or the process environment changes: a new programming language or operating system (Windows XP → 7 → 8 → 10).</li>
+<li><b>Users and maintainers.</b> The software does not meet 100% of the requirements, requirements change, users want new functionality, better security or lower cost.</li>
+</ul>
+</section>
+<section data-title="The four types">
+<div class="tbl-wrap"><table><thead><tr><th>Type</th><th>Share</th><th>What it is</th><th>Typical example</th><th>Work needed</th></tr></thead><tbody><tr><td><b>Corrective</b></td><td>≈&nbsp;21%</td><td>Fix errors seen while the software is in use: processing failures (abnormal termination), performance failures (slow response), implementation failures (incomplete design).</td><td>A crash on an empty input file</td><td>Coding + testing</td></tr><tr><td><b>Adaptive</b></td><td>≈&nbsp;25%</td><td>Make the software work in a new environment: a new OS, new operating circumstances, data environment changes.</td><td>Win 8 → Win 10, Oracle 10g → Oracle 18c</td><td>Design + coding + testing</td></tr><tr><td><b>Perfective</b></td><td>≈&nbsp;50%</td><td>Add new functionality and improve quality: restructure code, update documentation, improve reliability or efficiency.</td><td>Add a report the users asked for</td><td>Requirements + analysis + design + coding + testing</td></tr><tr><td><b>Preventive</b></td><td>≈&nbsp;4%</td><td>Change a program to improve its future maintainability and prevent errors.</td><td>Refactoring a tangled class</td><td>Coding + testing</td></tr></tbody></table></div><p class="ex">Remember the order of size: perfective is about half, then adaptive, then corrective, and preventive is the smallest.</p>
+</section>
+<section data-title="What affects maintainability" class="deep">
+
+<ul>
+<li><b>Application age</b> and <b>software size</b>: older and bigger is harder.</li>
+<li><b>Programming language</b>: 4GLs give more maintainable code than 3GLs.</li>
+<li><b>Processing environment</b>: file-based systems are harder to maintain than database-based ones.</li>
+<li><b>Analysis and design methods</b> used.</li>
+<li><b>Modularization</b>: implement a program as several modules, not one block, with interfaces for communication. Benefits: readable programs, easier error detection, reuse, lower cost, satisfied customers.</li>
+</ul>
+</section>
+<section data-title="Common mistakes">
+<div class="mist"><div><p><b>Mixing up adaptive and perfective.</b> Adaptive means the <b>environment</b> changed and the software must follow. Perfective means the software itself gets <b>better or bigger</b> (new features, quality).</p></div><div><p><b>Calling refactoring "perfective".</b> Refactoring improves structure without changing behaviour to make future changes easier. That is <b>preventive</b>.</p></div><div><p><b>Thinking maintenance is mostly bug fixing.</b> Corrective is only ≈&nbsp;21%. Perfective is ≈&nbsp;50%.</p></div></div>
+</section>
+<section data-title="Practice" data-kind="practice">
+<div class="q"><span class="qn">Q1</span><span class="tag">classify the change</span>
+<p>Classify each request as corrective, adaptive, perfective or preventive. (a) The app crashes when the username contains an apostrophe. (b) The company moves from Windows 10 to Windows 11. (c) Users ask for a PDF export. (d) A 600-line method is split into small methods before the next release.</p>
+<details><summary>Answer</summary><div class="ans"><p>(a) corrective: a failure in use. (b) adaptive: the environment changed. (c) perfective: new functionality. (d) preventive: restructuring to ease future change.</p><p class="final">corrective · adaptive · perfective · preventive</p></div></details>
+</div>
+<div class="q"><span class="qn">Q2</span><span class="tag">percentages</span>
+<p>A team did 200 maintenance tasks. Using the typical shares, about how many would you expect to be perfective, and how many corrective?</p>
+<details><summary>Answer</summary><div class="ans"><p>Perfective ≈&nbsp;50% of 200 = 100. Corrective ≈&nbsp;21% of 200 = 42.</p><p class="final">≈ 100 perfective, ≈ 42 corrective</p></div></details>
+</div>
+<div class="q"><span class="qn">Q3</span><span class="tag">work needed</span>
+<p>Which maintenance type needs requirements engineering and analysis in addition to design, coding and testing? Which two need only coding and testing?</p>
+<details><summary>Answer</summary><div class="ans"><p>Perfective needs RE + analysis + design + coding + testing. Corrective and preventive need coding + testing. Adaptive needs design + coding + testing.</p></div></details>
+</div>
+
+</section>
+<section data-title="Check yourself" data-kind="quiz">
+<div class="quiz" data-quiz='[{"q": "A program is moved to a new operating system. Which type of maintenance is this?", "o": ["Corrective", "Adaptive", "Perfective"], "a": 1, "w": "The environment changed, so the software adapts."}, {"q": "Which type is the largest share of maintenance work?", "o": ["Corrective", "Adaptive", "Perfective"], "a": 2, "w": "Perfective ≈&amp;nbsp;50%."}, {"q": "Refactoring to prevent future problems is…", "o": ["Preventive", "Corrective", "Adaptive"], "a": 0, "w": "It improves future maintainability."}]'></div>
+</section>
+<section data-title="Sources" class="deep" data-kind="sources">
+<ul><li>Course slides, Chapter 1: Fundamental Concepts.</li><li>IEEE Std 610.12 / 14764: definition of software maintenance.</li></ul>
+</section>

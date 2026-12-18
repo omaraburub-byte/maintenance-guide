@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Types of refactoring · Software Maintenance &amp; Re-engineering: a study guide</title>
+<meta name="description" content="Nine standard refactorings from the lecture, each with a before and an after . Know the problem each one solves.">
+<meta name="claude:search" content="A free study guide to software maintenance and re-engineering with one page per topic: impact analysis, control flow graphs, program slicing, regression testing, refactoring, maintenance cost and legacy systems, with worked examples, common mistakes, practice and a glossary. Minimal off-white design, like a modern textbook.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Math&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Maintenance.guide">
+<meta property="og:title" content="Types of refactoring · Software Maintenance &amp; Re-engineering: a study guide">
+<meta property="og:description" content="Nine standard refactorings from the lecture, each with a before and an after . Know the problem each one solves.">
+<meta property="og:image" content="https://ahmadrob.github.io/maintenance-guide/assets/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Maintenance.guide: Software maintenance, simply. A free study guide for Software Maintenance &amp; Re-engineering at ASU.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f7f6f3">
+<link rel="stylesheet" href="assets/site.css?v=3">
+<script>try{var t=localStorage.getItem('mg-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script><script>try{if(localStorage.getItem('mg-side')==='1')document.documentElement.classList.add('side-hidden')}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M1 1 L11 6 L1 11 Z" fill="var(--card)" stroke="var(--ink)" stroke-width="1.5"/></marker>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="var(--ink)" stroke-width="1.8"/></marker>
+<marker id="arrB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="var(--blue)" stroke-width="1.8"/></marker>
+<marker id="dia" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="12" markerHeight="9" orient="auto"><path d="M1 5 L7 1 L13 5 L7 9 Z" fill="var(--card)" stroke="var(--ink)" stroke-width="1.4"/></marker>
+</defs></svg>
+<div class="ruler" aria-hidden="true"><i id="prog"></i></div>
+<header class="top">
+  <button class="iconbtn menu-btn" id="menuBtn" aria-label="Open topics" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+  <a class="brand" href="index.html"><b>Maintenance<em>.</em>guide</b><span class="mono">software maintenance, simply</span></a>
+  <nav class="topnav" aria-label="Guide pages"><a href="glossary.html">Glossary</a><a href="formulas.html">Formulas</a><a href="practice.html">Practice</a><a href="flashcards.html">Flashcards</a></nav>
+  <div class="search" role="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search topics and terms…" autocomplete="off" aria-label="Search the guide"><div class="results" id="res"></div></div>
+  <button class="iconbtn" id="theme" aria-label="Switch light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></button>
+</header>
+<div class="scrim" id="scrim"></div>
+<div class="shell has-toc">
+  <nav class="side" id="side" aria-label="All topics"><div class="side-links"><a href="index.html">Home</a><a href="glossary.html">Glossary</a><a href="formulas.html">Formulas</a><a href="practice.html">Practice</a><a href="flashcards.html">Flashcards</a></div><div class="part"><h4><span class="mono">Part 1</span>Maintenance fundamentals</h4><ul><li><a href="maintenance-basics.html">What maintenance is</a></li><li><a href="maintenance-problems.html">Why maintenance is hard and costly</a></li><li><a href="lehmans-laws.html">Lehman's laws</a></li><li><a href="maintenance-process.html">The seven-step process</a></li></ul></div><div class="part"><h4><span class="mono">Part 2</span>Impact analysis</h4><ul><li><a href="impact-analysis.html">Impact analysis and its sets</a></li><li><a href="impact-metrics.html">Impact analysis metrics</a></li><li><a href="traceability-graph.html">Traceability and distance</a></li><li><a href="call-graph-impact.html">Call graphs and execution traces</a></li></ul></div><div class="part"><h4><span class="mono">Part 3</span>Program static analysis</h4><ul><li><a href="graphs-and-cfg.html">Graphs and control flow graphs</a></li><li><a href="cyclomatic-paths.html">Cyclomatic complexity and paths</a></li></ul></div><div class="part"><h4><span class="mono">Part 4</span>Program slicing</h4><ul><li><a href="slicing-basics.html">What slicing is</a></li><li><a href="static-slicing.html">Static slicing and the PDG</a></li><li><a href="dynamic-slicing.html">Dynamic slicing</a></li></ul></div><div class="part"><h4><span class="mono">Part 5</span>Regression testing</h4><ul><li><a href="regression-basics.html">Regression testing and test selection</a></li><li><a href="select-tests.html">The SelectTests method</a></li></ul></div><div class="part"><h4><span class="mono">Part 6</span>Code refactoring</h4><ul><li><a href="refactoring-basics.html">Refactoring and code smells</a></li><li><a href="refactoring-catalogue.html" aria-current="page">Types of refactoring</a></li></ul></div><div class="part"><h4><span class="mono">Part 7</span>Cost, legacy systems and re-engineering</h4><ul><li><a href="maintenance-cost.html">Maintenance cost: COCOMO II and SMI</a></li><li><a href="legacy-systems.html">Legacy systems</a></li><li><a href="reengineering.html">Re-engineering</a></li></ul></div><p class="note">Based on the course <b>1302485 Software Maintenance & Re-engineering</b> taught by <b>Dr. Suhair Alhaj Hassan</b> at Applied Science Private University (ASU), Amman. Prepared by Ahmed Abu Alrob.</p></nav>
+  <main id="main" tabindex="-1"><div class="col"><div class="hero"><div class="ghost" aria-hidden="true">R↻</div><div class="crumb"><span class="mono">Part 6</span><span class="mono">Code refactoring</span></div><h1>Types of refactoring</h1><p class="lede">Nine standard refactorings from the lecture, each with a <b>before</b> and an <b>after</b>. Know the problem each one solves.</p><div class="meta"><span class="mono">≈ 9 min read</span><span class="mono dots" aria-label="Difficulty 2 of 3"><i class="f"></i><i class="f"></i><i class=""></i> difficulty</span><span class="mono">Ch. 5</span></div><div class="layers" role="group" aria-label="Reading depth"><button type="button" id="lvQuick" aria-pressed="false">Quick revision</button><button type="button" id="lvFull" aria-pressed="true">Full guide</button></div></div><section class="blk reveal why-blk deep" id="why-it-matters"><div class="sh"><span class="mono">01</span><h2>Why it matters</h2></div>
+<ul class="why"><li><span>Exam questions give you a smelly fragment and ask for the <dfn data-g="g-refactoring">refactoring</dfn>, or name a refactoring and ask for the result.</span></li></ul>
+</section><section class="blk reveal" id="1-switch-statements-subclasses"><div class="sh"><span class="mono">02</span><h2>1 · Switch statements → subclasses</h2></div>
+<h4>Replace a switch on type with subclasses</h4><p class="ex">A switch that distinguishes kinds of object is a <dfn data-g="g-code-smell">smell</dfn> in good OO code. The simplest cure is to create subclasses.</p><div class="two"><div><p class="mono">Before</p><pre>class Animal {
+  final int MAMMAL = 0, BIRD = 1, REPTILE = 2;
+  int myKind;
+  String getSkin() {
+    switch (myKind) {
+      case MAMMAL: return &quot;hair&quot;;
+      case BIRD: return &quot;feathers&quot;;
+      case REPTILE: return &quot;scales&quot;;
+      default: return &quot;skin&quot;;
+    }
+  }
+}</pre></div><div><p class="mono">After</p><pre>class Animal { String getSkin() { return &quot;skin&quot;; } }
+class Mammal extends Animal { String getSkin() { return &quot;hair&quot;; } }
+class Bird extends Animal { String getSkin() { return &quot;feathers&quot;; } }
+class Reptile extends Animal { String getSkin() { return &quot;scales&quot;; } }</pre></div></div><p class="ex">Not every switch is bad. The smell is a switch used to tell kinds of objects apart.</p>
+</section><section class="blk reveal" id="2-encapsulate-field"><div class="sh"><span class="mono">03</span><h2>2 · Encapsulate field</h2></div>
+<h4>Make the data private, expose get and set</h4><p class="ex">Un-encapsulated data is a no-no in OO design.</p><div class="two"><div><p class="mono">Before</p><pre>public class Course {
+  public List students;
+}
+int classSize = course.students.size();</pre></div><div><p class="mono">After</p><pre>public class Course {
+  private List students;
+  public List getStudents() { return students; }
+  public void setStudents(List s) { students = s; }
+}
+int classSize = course.getStudents().size();</pre></div></div><p class="ex">IDEs generate the accessors for you, which helps when a class has ten fields.</p>
+</section><section class="blk reveal" id="3-extract-class"><div class="sh"><span class="mono">04</span><h2>3 · Extract class</h2></div>
+<h4>Break one class into two</h4><p class="ex">Phone details inside Customer break the Single Responsibility principle.</p><div class="two"><div><p class="mono">Before</p><pre>public class Customer {
+  private String name;
+  private String workPhoneAreaCode;
+  private String workPhoneNumber;
+}</pre></div><div><p class="mono">After</p><pre>public class Customer {
+  private String name;
+  private Phone workPhone;
+}
+public class Phone {
+  private String areaCode;
+  private String number;
+}</pre></div></div>
+</section><section class="blk reveal" id="4-extract-subclass"><div class="sh"><span class="mono">05</span><h2>4 · Extract subclass</h2></div>
+<h4>Move specialised features down</h4><p class="ex">Features useful only in specialised instances go into a subclass, making the original class more abstract.</p><div class="two"><div><p class="mono">Before</p><pre>public class Person {
+  private String name;
+  private String jobTitle;
+}</pre></div><div><p class="mono">After</p><pre>public class Person {
+  protected String name;
+}
+public class Employee extends Person {
+  private String jobTitle;
+}</pre></div></div>
+</section><section class="blk reveal" id="5-extract-superclass"><div class="sh"><span class="mono">06</span><h2>5 · Extract superclass</h2></div>
+<h4>Pull shared features up</h4><p class="ex">Two or more classes share features: abstract them into a superclass. This removes duplicate code and lets clients bind to an abstraction.</p><div class="two"><div><p class="mono">Before</p><pre>public class Employee { private String name; private String jobTitle; }
+public class Student  { private String name; private Course course; }</pre></div><div><p class="mono">After</p><pre>public abstract class Person { protected String name; }
+public class Employee extends Person { private String jobTitle; }
+public class Student extends Person { private Course course; }</pre></div></div>
+</section><section class="blk reveal" id="6-pull-up-method-and-7-push-down-method"><div class="sh"><span class="mono">07</span><h2>6 · Pull up method and 7 · Push down method</h2></div>
+
+<p><b><dfn data-g="g-pull-up">Pull up method</dfn>.</b> Problem: subclasses have methods that perform similar work. Solution: make the methods identical, then move them to the superclass.</p>
+<p><b><dfn data-g="g-push-down">Push down method</dfn>.</b> Problem: behaviour in a superclass is used by only one (or a few) subclasses. Solution: move it down to those subclasses.</p>
+<p class="ex">They are opposites. Pull up removes duplication; push down removes a method from classes that do not need it.</p>
+</section><section class="blk reveal" id="8-rename-variable-or-method"><div class="sh"><span class="mono">08</span><h2>8 · Rename variable or method</h2></div>
+<h4>Make the name reveal the purpose</h4><p class="ex">One of the simplest and most useful.</p><div class="two"><div><p class="mono">Before</p><pre>public class Customer {
+  public double getinvcdtlmt();
+}</pre></div><div><p class="mono">After</p><pre>public class Customer {
+  public double getInvoiceCreditLimit();
+}</pre></div></div>
+</section><section class="blk reveal" id="9-inline"><div class="sh"><span class="mono">09</span><h2>9 · Inline</h2></div>
+<p><b>Problem:</b> a temporary variable is assigned the result of a simple expression and nothing more. <b>Solution:</b> replace references to the variable with the expression itself.</p><div class="two"><div><p class="mono">Before</p><pre>boolean isBig = order.total() &gt; 1000;
+return isBig;</pre></div><div><p class="mono">After</p><pre>return order.total() &gt; 1000;</pre></div></div>
+</section><section class="blk reveal" id="summary"><div class="sh"><span class="mono">10</span><h2>Summary</h2></div>
+<div class="tbl-wrap"><table><thead><tr><th>Refactoring</th><th>Use when</th></tr></thead><tbody><tr><td>Switch statements → subclasses</td><td>a switch distinguishes kinds of object</td></tr><tr><td><dfn data-g="g-encapsulate-field">Encapsulate field</dfn></td><td>a field is public</td></tr><tr><td><dfn data-g="g-extract-class">Extract class</dfn></td><td>a class has more than one responsibility</td></tr><tr><td>Extract subclass</td><td>some features are used only in special cases</td></tr><tr><td>Extract superclass</td><td>classes share features</td></tr><tr><td>Pull up method</td><td>subclasses have similar methods</td></tr><tr><td>Push down method</td><td>only some subclasses use an inherited method</td></tr><tr><td>Rename</td><td>a name hides the purpose</td></tr><tr><td>Inline</td><td>a temporary only holds a simple expression</td></tr></tbody></table></div>
+</section><section class="blk reveal" id="common-mistakes"><div class="sh"><span class="mono">11</span><h2>Common mistakes</h2></div>
+<div class="mist"><div><p><b>Pull up before making the methods identical.</b> First make the methods identical, then move them.</p></div><div><p><b>Using Extract subclass when classes share features.</b> Shared features need Extract superclass. Extract subclass is for features only some objects use.</p></div></div>
+</section><section class="blk reveal deep" id="practice"><div class="sh"><span class="mono">12</span><h2>Practice</h2><span class="toolbar" style="margin:0 0 0 auto"><button class="chip" type="button" data-open-all="1">Show all answers</button><button class="chip" type="button" data-open-all="0">Hide all</button></span></div>
+<div class="q"><span class="qn">Q3</span><span class="tag">which refactoring</span>
+<p class="ex">(a) Employee and Student both declare name. (b) Customer holds area code and number of a phone. (c) A public field students. (d) getinvcdtlmt().</p>
+<details><summary>Answer</summary><div class="ans"><p class="ex">(a) Extract superclass (Person). (b) Extract class (Phone). (c) Encapsulate field. (d) Rename method.</p></div></details>
+</div>
+<div class="q"><span class="qn">Q4</span><span class="tag">refactor</span>
+<p class="ex">Refactor: <code>class Shape { int kind; double area() { switch(kind) { case 0: return w*h; case 1: return 3.14*r*r; } return 0; } }</code></p>
+<details><summary>Answer</summary><div class="ans"><p class="ex">Replace the switch with subclasses: Shape.area() returns 0 (or is abstract), Rectangle overrides area() as w*h, Circle as 3.14*r*r. The kind field is no longer needed.</p></div></details>
+</div>
+
+</section><section class="blk reveal deep" id="check-yourself"><div class="sh"><span class="mono">13</span><h2>Check yourself</h2><span class="score"></span></div>
+<div class="quiz" data-quiz='[{"q": "Problem: subclasses have methods that do similar work. Solution?", "o": ["Pull up method", "Push down method", "Inline"], "a": 0, "w": "Make them identical and move them up."}, {"q": "Replacing switch on type with subclasses uses…", "o": ["polymorphism", "encapsulation only", "renaming"], "a": 0, "w": "Each subclass supplies its own behaviour."}]'></div>
+</section><section class="blk reveal deep" id="sources"><div class="sh"><span class="mono">14</span><h2>Sources</h2></div>
+<ul><li>Course slides, Chapter 5.</li><li>M. Fowler, <i>Refactoring</i>, 1999.</li></ul>
+</section><nav class="pager" aria-label="Previous and next topic"><a href="refactoring-basics.html"><span class="mono">← Previous</span><b>Refactoring and code smells</b></a><a class="nx" href="maintenance-cost.html"><span class="mono">Next →</span><b>Maintenance cost: COCOMO II and SMI</b></a></nav><footer class="foot"><p class="credit">Based on the course <b>1302485 Software Maintenance & Re-engineering</b> taught by <b>Dr. Suhair Alhaj Hassan</b> at Applied Science Private University (ASU), Amman. Prepared by Ahmed Abu Alrob.</p><div class="links"><a href="index.html">Maintenance.guide</a><a href="glossary.html">Glossary</a><a href="formulas.html">Formulas</a><a href="practice.html">Practice</a><a href="about.html">About</a></div></footer></div></main>
+  <aside class="toc" id="toc" aria-label="On this page"><div class="mono" style="margin-bottom:10px">On this page</div><a href="#why-it-matters" class=deep>Why it matters</a><a href="#1-switch-statements-subclasses">1 · Switch statements → subclasses</a><a href="#2-encapsulate-field">2 · Encapsulate field</a><a href="#3-extract-class">3 · Extract class</a><a href="#4-extract-subclass">4 · Extract subclass</a><a href="#5-extract-superclass">5 · Extract superclass</a><a href="#6-pull-up-method-and-7-push-down-method">6 · Pull up method and 7 · Push down method</a><a href="#8-rename-variable-or-method">8 · Rename variable or method</a><a href="#9-inline">9 · Inline</a><a href="#summary">Summary</a><a href="#common-mistakes">Common mistakes</a><a href="#practice" class=deep>Practice</a><a href="#check-yourself" class=deep>Check yourself</a><a href="#sources" class=deep>Sources</a></aside>
+</div>
+<script>window.MG={base:"",lang:"en",t:{"more": "More", "right": "Correct.", "wrong": "Not quite.", "noHits": "No match for “%s”.", "k_topic": "TOPIC", "k_section": "SECTION", "k_term": "TERM", "k_page": "PAGE"}}</script>
+<script src="assets/data.en.js?v=3"></script>
+<script src="assets/site.js?v=3"></script>
+</body>
+</html>

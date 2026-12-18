@@ -1,0 +1,123 @@
+<!--meta {"lede": "A <b>static</b> slice is computed from the program text alone. You find it by following <b>data</b> and <b>control dependences</b> in a program dependence graph.", "read": 11, "level": 3, "source": "Ch. 4", "ghost": "S(s,v)"} -->
+<section data-title="Why it matters" class="why-blk">
+<ul class="why"><li><span>Backward and forward static slices are exam calculations: given code and a criterion, list the lines.</span></li><li><span>The PDG turns slicing into simple graph reachability.</span></li></ul>
+</section>
+<section data-title="Backward slicing">
+
+<p>The backward slice of a program with respect to a program point p and a set of variables V is all statements and predicates that <b>may affect</b> the values of the variables in V at p. It answers <i>what program components might affect a selected computation?</i> It preserves the meaning of the criterion variables for <b>all possible inputs</b>, and it is useful in debugging.</p>
+<div class="tip"><p><b>How to do it by hand.</b> Start at the criterion line. Add every statement that defines a variable used there. Add the predicate that controls each of those statements (the enclosing if or while). Repeat for every statement added until nothing new appears.</p></div>
+</section>
+<section data-title="Dependences and the PDG">
+
+<p>A <b>program dependence graph</b> has one node per statement, like a CFG, and two kinds of edges:</p>
+<ul><li><b>Control dependence</b> (solid): between a predicate and the statements it controls. Conditional statements decide whether the current statement runs.</li>
+<li><b>Data dependence</b> (dashed): between a statement that defines a variable and a statement that may use that value. A definition of v at s1 <i>reaches</i> a use of v at s2.</li></ul>
+<p>A backward slice = every node that can <b>reach</b> the criterion node. A forward slice = every node <b>reachable</b> from it.</p>
+</section>
+<section data-title="Example 1">
+
+<div class="two"><div><pre><span class="n"> 1</span>  main()
+<span class="n"> 2</span>  {
+<span class="n"> 3</span>  int i, sum;
+<span class="n"> 4</span>  sum = 0;
+<span class="n"> 5</span>  i = 1;
+<span class="n"> 6</span>  while (i &lt;= 10)
+<span class="n"> 7</span>  {
+<span class="n"> 8</span>  sum = sum + 1;
+<span class="n"> 9</span>  ++i;
+<span class="n">10</span>  }
+<span class="n">11</span>  cout &lt;&lt; sum;
+<span class="n">12</span>  cout &lt;&lt; i;
+<span class="n">13</span>  }</pre><p>Slicing criterion ⟨12, i⟩.</p></div><figure><svg viewBox="0 0 380 250" role="img" aria-label="Program dependence graph of the loop example" style="max-width:400px;display:block;margin:0 auto"><g fill="none" stroke-width="1.7"><path d="M169.6 26.0 L53.0 92.6" stroke="var(--ink)" marker-end="url(#arr)"/><path d="M171.5 28.5 L110.6 89.4" stroke="var(--ink)" marker-end="url(#arr)"/><path d="M177.1 31.6 L163.6 85.4" stroke="var(--ink)" marker-end="url(#arr)"/><path d="M185.4 30.7 L213.3 86.6" stroke="var(--ink)" marker-end="url(#arr)"/><path d="M189.4 27.5 L268.3 90.6" stroke="var(--ink)" marker-end="url(#arr)"/><path d="M190.7 25.4 L326.6 93.3" stroke="var(--ink)" marker-end="url(#arr)"/><path d="M211.2 108.1 L111.1 199.9" stroke="var(--ink)" marker-end="url(#arr)"/><path d="M220.0 112.0 L220.0 195.0" stroke="var(--ink)" marker-end="url(#arr)"/><path d="M95.5 111.1 Q78.0 155.0 94.4 196.1" stroke="var(--ink)" stroke-dasharray="5 4" marker-end="url(#arr)"/><path d="M111.7 102.8 Q190.0 122.0 265.4 103.6" stroke="var(--ink)" stroke-dasharray="5 4" marker-end="url(#arr)"/><path d="M111.3 206.0 Q201.5 173.8 269.1 110.3" stroke="var(--ink)" stroke-dasharray="5 4" marker-end="url(#arr)"/><path d="M169.7 107.1 Q190.0 122.0 207.9 108.9" stroke="var(--ink)" stroke-dasharray="5 4" marker-end="url(#arr)"/><path d="M161.9 111.8 Q170.7 165.5 208.9 200.0" stroke="var(--ink)" stroke-dasharray="5 4" marker-end="url(#arr)"/><path d="M171.7 102.8 Q250.0 122.0 325.4 103.6" stroke="var(--ink)" stroke-dasharray="5 4" marker-end="url(#arr)"/><path d="M224.5 198.9 Q242.0 155.0 225.6 113.9" stroke="var(--ink)" stroke-dasharray="5 4" marker-end="url(#arr)"/><path d="M230.7 204.5 Q294.9 171.2 332.0 112.7" stroke="var(--ink)" stroke-dasharray="5 4" marker-end="url(#arr)"/></g><circle cx="180" cy="20" r="12" fill="var(--blue-soft,#dfe9f7)" stroke="var(--ink)" stroke-width="1.7"/><text x="180" y="24" text-anchor="middle" font-size="11" fill="var(--ink)">1</text><circle cx="40" cy="100" r="12" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.7"/><text x="40" y="104" text-anchor="middle" font-size="11" fill="var(--ink)">3</text><circle cx="100" cy="100" r="12" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.7"/><text x="100" y="104" text-anchor="middle" font-size="11" fill="var(--ink)">4</text><circle cx="160" cy="100" r="12" fill="var(--blue-soft,#dfe9f7)" stroke="var(--ink)" stroke-width="1.7"/><text x="160" y="104" text-anchor="middle" font-size="11" fill="var(--ink)">5</text><circle cx="220" cy="100" r="12" fill="var(--blue-soft,#dfe9f7)" stroke="var(--ink)" stroke-width="1.7"/><text x="220" y="104" text-anchor="middle" font-size="11" fill="var(--ink)">6</text><circle cx="280" cy="100" r="12" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.7"/><text x="280" y="104" text-anchor="middle" font-size="11" fill="var(--ink)">11</text><circle cx="340" cy="100" r="12" fill="var(--blue-soft,#dfe9f7)" stroke="var(--ink)" stroke-width="1.7"/><text x="340" y="104" text-anchor="middle" font-size="11" fill="var(--ink)">12</text><circle cx="100" cy="210" r="12" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.7"/><text x="100" y="214" text-anchor="middle" font-size="11" fill="var(--ink)">8</text><circle cx="220" cy="210" r="12" fill="var(--blue-soft,#dfe9f7)" stroke="var(--ink)" stroke-width="1.7"/><text x="220" y="214" text-anchor="middle" font-size="11" fill="var(--ink)">9</text></svg><figcaption>PDG of the loop. Solid lines: control dependence from node 1 and from the while (node 6). Dashed lines: data dependence. Shaded nodes are in the slice.</figcaption></figure></div>
+<p>Reverse reachability from node 12: data edges bring in 5 (i = 1) and 9 (++i); node 9 is controlled by 6 (the while); 6 depends on 5 and 9 for i and on 1 for control.</p>
+<p class="final">Slice ⟨12, i⟩ = lines 1, 5, 6, 9, 12 (with the braces they need).</p>
+<p>The statements with <b>sum</b> (lines 3 declaration of sum, 4, 8, 11) do not affect i and are left out.</p>
+
+</section>
+<section data-title="Example 2">
+
+<div class="two"><div><pre><span class="n"> 1</span>  read(n);
+<span class="n"> 2</span>  k := 1;
+<span class="n"> 3</span>  sum := 0;
+<span class="n"> 4</span>  product := 1;
+<span class="n"> 5</span>  while k &lt;= n do
+<span class="n"> 6</span>  { sum := sum + k;
+<span class="n"> 7</span>    product := product * k;
+<span class="n"> 8</span>    k := k + 1; }
+<span class="n"> 9</span>  write(sum);
+<span class="n">10</span>  write(product);</pre></div><div><p>Slicing criterion ⟨last line, product⟩.</p><pre><span class="n"> 1</span>  read(n);
+<span class="n"> 2</span>  k := 1;
+<span class="n"> 3</span>  product := 1;
+<span class="n"> 4</span>  while k &lt;= n do
+<span class="n"> 5</span>  { product := product * k;
+<span class="n"> 6</span>    k := k + 1; }
+<span class="n"> 7</span>  write(product);</pre></div></div>
+<p>sum never influences product, so lines 3, the sum update, and write(sum) disappear. read(n) and k := 1 stay because the loop condition (which controls the product update) uses them.</p>
+</section>
+<section data-title="Example 3: three criteria on one program">
+
+<pre><span class="n"> 1</span>  begin
+<span class="n"> 2</span>  read(x, y)
+<span class="n"> 3</span>  total := 0.0
+<span class="n"> 4</span>  sum := 0.0
+<span class="n"> 5</span>  if x &lt;= 1
+<span class="n"> 6</span>    then sum := y
+<span class="n"> 7</span>    else begin
+<span class="n"> 8</span>      read(z)
+<span class="n"> 9</span>      total := x * y
+<span class="n">10</span>    end
+<span class="n">11</span>  write(total, sum)
+<span class="n">12</span>  end</pre>
+<ul><li><b>⟨12, z⟩</b> (z at the end): z is defined only at line 8 (read(z)), which is controlled by the if at line 5, which uses x from line 2. Slice: <span class="mono">read(x, y); if x &lt;= 1 then else read(z)</span>.</li>
+<li><b>⟨9, x⟩</b> (x before line 9): only read(x, y) defines x. Slice: <span class="mono">read(x, y)</span>.</li>
+<li><b>⟨12, total⟩</b>: total is defined at line 3 and line 9, line 9 is controlled by the if at line 5 which needs x. Slice: <span class="mono">read(x, y); total := 0; if x &lt;= 1 then else total := x * y</span>. (y is needed by line 9, so read(x, y) is already there.)</li></ul>
+<p>Notice that empty <span class="mono">then</span> branches stay in the slice to keep it syntactically correct.</p>
+</section>
+<section data-title="Forward slicing">
+
+<p>The forward slice of a program with respect to a program point s and a set of variables V is all statements and predicates that may be <b>affected</b> by the values of V at s. It answers <i>what program components might be affected by a selected computation?</i> and is useful for finding every statement a change in v at statement s can affect.</p>
+<pre><span class="n"> 1</span>  n = 0; product = 1; sum = 0;
+<span class="n"> 2</span>  scanf(&quot;%d&quot;, &amp;x);
+<span class="n"> 3</span>  while (x &gt;= 0)
+<span class="n"> 4</span>  { sum = sum + x;
+<span class="n"> 5</span>    product = product * x;
+<span class="n"> 6</span>    n = n + 1;
+<span class="n"> 7</span>    scanf(&quot;%d&quot;, &amp;x); }
+<span class="n"> 8</span>  average = (sum - 1) / n;
+<span class="n"> 9</span>  printf(&quot;total %d&quot;, sum);
+<span class="n">10</span>  printf(&quot;product %d&quot;, product);
+<span class="n">11</span>  printf(&quot;average %d&quot;, average);</pre>
+<p><b>Question:</b> which lines are affected when the value of <b>sum</b> changes (its initial assignment)? <b>Answer:</b> the update <span class="mono">sum = sum + x</span>, the line <span class="mono">average = (sum − 1) / n</span>, <span class="mono">printf total</span> (it prints sum) and <span class="mono">printf average</span> (it prints average, which depends on sum). product and n are untouched.</p>
+<div class="tip"><p><b>Not always executable.</b> The forward slice is just a set of affected lines. Unlike a backward slice it need not form a runnable program.</p></div>
+</section>
+<section data-title="Common mistakes">
+<div class="mist"><div><p><b>Leaving out the controlling predicate.</b> If a statement is in the slice, the if or while that controls it is too.</p></div><div><p><b>Adding statements that only share a name with the criterion.</b> <code>sum</code> and <code>i</code> in example 1 are separate computations.</p></div><div><p><b>Running a backward slice forward.</b> Backward follows arrows <b>into</b> the criterion; forward follows arrows <b>out of</b> it.</p></div></div>
+</section>
+<section data-title="Practice" data-kind="practice">
+<div class="q"><span class="qn">Q2</span><span class="tag">backward slice</span>
+<pre>1  read(a, b);
+2  c = 0;
+3  d = a * 2;
+4  if (b &gt; 0)
+5      c = d + 1;
+6  e = b - 1;
+7  write(c);
+8  write(e);</pre><p>Find the static backward slice for ⟨7, c⟩.</p>
+<details><summary>Answer</summary><div class="ans"><p>c is used at 7, defined at 2 and 5. Line 5 is controlled by line 4, which uses b (line 1). Line 5 uses d (line 3), which uses a (line 1). Line 6 (e) is not involved.</p><p class="final">lines 1, 2, 3, 4, 5, 7</p></div></details>
+</div>
+<div class="q"><span class="qn">Q3</span><span class="tag">forward slice</span>
+<p>Using the same program, find the forward slice for the value of b read at line 1.</p>
+<details><summary>Answer</summary><div class="ans"><p>b is used at line 4 (the condition), which controls line 5, so 5 is affected and then c at line 7. b is also used at line 6 (e = b − 1), which affects write(e) at line 8.</p><p class="final">lines 4, 5, 6, 7, 8</p></div></details>
+</div>
+<div class="q"><span class="qn">Q4</span><span class="tag">PDG edges</span>
+<p>In the loop example, name the control-dependence and data-dependence edges into node 9 (++i).</p>
+<details><summary>Answer</summary><div class="ans"><p>Control: 6 → 9 (the while controls the body). Data: 5 → 9 (i = 1) and 9 → 9 (i from the previous iteration).</p></div></details>
+</div>
+
+</section>
+<section data-title="Check yourself" data-kind="quiz">
+<div class="quiz" data-quiz='[{"q": "A backward slice contains…", "o": ["statements that may affect the criterion", "statements affected by the criterion", "only the criterion line"], "a": 0, "w": "Backward = causes."}, {"q": "Data dependence means…", "o": ["a definition reaches a use", "a predicate controls a statement", "two lines are adjacent"], "a": 0, "w": "Def → use."}, {"q": "A forward slice is…", "o": ["not always executable", "always executable", "always the whole program"], "a": 0, "w": "It is only a set of affected lines."}]'></div>
+</section>
+<section data-title="Sources" class="deep" data-kind="sources">
+<ul><li>Course slides, Chapter 4.</li><li>Tripathy and Naik, <i>Software Evolution and Maintenance</i>, ch. 6 (slicing).</li></ul>
+</section>

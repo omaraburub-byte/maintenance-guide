@@ -1,0 +1,103 @@
+<!--meta {"lede": "Nine standard refactorings from the lecture, each with a <b>before</b> and an <b>after</b>. Know the problem each one solves.", "read": 9, "level": 2, "source": "Ch. 5", "ghost": "R↻"} -->
+<section data-title="Why it matters" class="why-blk">
+<ul class="why"><li><span>Exam questions give you a smelly fragment and ask for the refactoring, or name a refactoring and ask for the result.</span></li></ul>
+</section>
+<section data-title="1 · Switch statements → subclasses">
+<h4>Replace a switch on type with subclasses</h4><p>A switch that distinguishes kinds of object is a smell in good OO code. The simplest cure is to create subclasses.</p><div class="two"><div><p class="mono">Before</p><pre>class Animal {
+  final int MAMMAL = 0, BIRD = 1, REPTILE = 2;
+  int myKind;
+  String getSkin() {
+    switch (myKind) {
+      case MAMMAL: return &quot;hair&quot;;
+      case BIRD: return &quot;feathers&quot;;
+      case REPTILE: return &quot;scales&quot;;
+      default: return &quot;skin&quot;;
+    }
+  }
+}</pre></div><div><p class="mono">After</p><pre>class Animal { String getSkin() { return &quot;skin&quot;; } }
+class Mammal extends Animal { String getSkin() { return &quot;hair&quot;; } }
+class Bird extends Animal { String getSkin() { return &quot;feathers&quot;; } }
+class Reptile extends Animal { String getSkin() { return &quot;scales&quot;; } }</pre></div></div><p class="ex">Not every switch is bad. The smell is a switch used to tell kinds of objects apart.</p>
+</section>
+<section data-title="2 · Encapsulate field">
+<h4>Make the data private, expose get and set</h4><p>Un-encapsulated data is a no-no in OO design.</p><div class="two"><div><p class="mono">Before</p><pre>public class Course {
+  public List students;
+}
+int classSize = course.students.size();</pre></div><div><p class="mono">After</p><pre>public class Course {
+  private List students;
+  public List getStudents() { return students; }
+  public void setStudents(List s) { students = s; }
+}
+int classSize = course.getStudents().size();</pre></div></div><p class="ex">IDEs generate the accessors for you, which helps when a class has ten fields.</p>
+</section>
+<section data-title="3 · Extract class">
+<h4>Break one class into two</h4><p>Phone details inside Customer break the Single Responsibility principle.</p><div class="two"><div><p class="mono">Before</p><pre>public class Customer {
+  private String name;
+  private String workPhoneAreaCode;
+  private String workPhoneNumber;
+}</pre></div><div><p class="mono">After</p><pre>public class Customer {
+  private String name;
+  private Phone workPhone;
+}
+public class Phone {
+  private String areaCode;
+  private String number;
+}</pre></div></div>
+</section>
+<section data-title="4 · Extract subclass">
+<h4>Move specialised features down</h4><p>Features useful only in specialised instances go into a subclass, making the original class more abstract.</p><div class="two"><div><p class="mono">Before</p><pre>public class Person {
+  private String name;
+  private String jobTitle;
+}</pre></div><div><p class="mono">After</p><pre>public class Person {
+  protected String name;
+}
+public class Employee extends Person {
+  private String jobTitle;
+}</pre></div></div>
+</section>
+<section data-title="5 · Extract superclass">
+<h4>Pull shared features up</h4><p>Two or more classes share features: abstract them into a superclass. This removes duplicate code and lets clients bind to an abstraction.</p><div class="two"><div><p class="mono">Before</p><pre>public class Employee { private String name; private String jobTitle; }
+public class Student  { private String name; private Course course; }</pre></div><div><p class="mono">After</p><pre>public abstract class Person { protected String name; }
+public class Employee extends Person { private String jobTitle; }
+public class Student extends Person { private Course course; }</pre></div></div>
+</section>
+<section data-title="6 · Pull up method and 7 · Push down method">
+
+<p><b>Pull up method.</b> Problem: subclasses have methods that perform similar work. Solution: make the methods identical, then move them to the superclass.</p>
+<p><b>Push down method.</b> Problem: behaviour in a superclass is used by only one (or a few) subclasses. Solution: move it down to those subclasses.</p>
+<p class="ex">They are opposites. Pull up removes duplication; push down removes a method from classes that do not need it.</p>
+</section>
+<section data-title="8 · Rename variable or method">
+<h4>Make the name reveal the purpose</h4><p>One of the simplest and most useful.</p><div class="two"><div><p class="mono">Before</p><pre>public class Customer {
+  public double getinvcdtlmt();
+}</pre></div><div><p class="mono">After</p><pre>public class Customer {
+  public double getInvoiceCreditLimit();
+}</pre></div></div>
+</section>
+<section data-title="9 · Inline">
+<p><b>Problem:</b> a temporary variable is assigned the result of a simple expression and nothing more. <b>Solution:</b> replace references to the variable with the expression itself.</p><div class="two"><div><p class="mono">Before</p><pre>boolean isBig = order.total() &gt; 1000;
+return isBig;</pre></div><div><p class="mono">After</p><pre>return order.total() &gt; 1000;</pre></div></div>
+</section>
+<section data-title="Summary">
+<div class="tbl-wrap"><table><thead><tr><th>Refactoring</th><th>Use when</th></tr></thead><tbody><tr><td>Switch statements → subclasses</td><td>a switch distinguishes kinds of object</td></tr><tr><td>Encapsulate field</td><td>a field is public</td></tr><tr><td>Extract class</td><td>a class has more than one responsibility</td></tr><tr><td>Extract subclass</td><td>some features are used only in special cases</td></tr><tr><td>Extract superclass</td><td>classes share features</td></tr><tr><td>Pull up method</td><td>subclasses have similar methods</td></tr><tr><td>Push down method</td><td>only some subclasses use an inherited method</td></tr><tr><td>Rename</td><td>a name hides the purpose</td></tr><tr><td>Inline</td><td>a temporary only holds a simple expression</td></tr></tbody></table></div>
+</section>
+<section data-title="Common mistakes">
+<div class="mist"><div><p><b>Pull up before making the methods identical.</b> First make the methods identical, then move them.</p></div><div><p><b>Using Extract subclass when classes share features.</b> Shared features need Extract superclass. Extract subclass is for features only some objects use.</p></div></div>
+</section>
+<section data-title="Practice" data-kind="practice">
+<div class="q"><span class="qn">Q3</span><span class="tag">which refactoring</span>
+<p>(a) Employee and Student both declare name. (b) Customer holds area code and number of a phone. (c) A public field students. (d) getinvcdtlmt().</p>
+<details><summary>Answer</summary><div class="ans"><p>(a) Extract superclass (Person). (b) Extract class (Phone). (c) Encapsulate field. (d) Rename method.</p></div></details>
+</div>
+<div class="q"><span class="qn">Q4</span><span class="tag">refactor</span>
+<p>Refactor: <code>class Shape { int kind; double area() { switch(kind) { case 0: return w*h; case 1: return 3.14*r*r; } return 0; } }</code></p>
+<details><summary>Answer</summary><div class="ans"><p>Replace the switch with subclasses: Shape.area() returns 0 (or is abstract), Rectangle overrides area() as w*h, Circle as 3.14*r*r. The kind field is no longer needed.</p></div></details>
+</div>
+
+</section>
+<section data-title="Check yourself" data-kind="quiz">
+<div class="quiz" data-quiz='[{"q": "Problem: subclasses have methods that do similar work. Solution?", "o": ["Pull up method", "Push down method", "Inline"], "a": 0, "w": "Make them identical and move them up."}, {"q": "Replacing switch on type with subclasses uses…", "o": ["polymorphism", "encapsulation only", "renaming"], "a": 0, "w": "Each subclass supplies its own behaviour."}]'></div>
+</section>
+<section data-title="Sources" class="deep" data-kind="sources">
+<ul><li>Course slides, Chapter 5.</li><li>M. Fowler, <i>Refactoring</i>, 1999.</li></ul>
+</section>

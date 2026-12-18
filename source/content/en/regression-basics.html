@@ -1,0 +1,37 @@
+<!--meta {"lede": "After you change a program, <b>re-run tests</b> to confirm the old behaviour still works. The question is which tests to run when you cannot run them all.", "read": 7, "level": 2, "source": "Ch. 6 · Mathur", "ghost": "T′"} -->
+<section data-title="Why it matters" class="why-blk">
+<ul class="why"><li><span>Maintenance changes inject new bugs (a known difficulty). Regression testing is how you catch them.</span></li><li><span>Test-all vs test selection, and the definition of Tr, are standard exam questions.</span></li></ul>
+</section>
+<section data-title="What regression testing is">
+<p><b>Regression testing</b> re-runs tests to ensure that previously developed and tested software still performs after a change. Step 6 of the maintenance process is regression testing: existing tests plus new tests for the change, compared against the previous results.</p>
+</section>
+<section data-title="Idea 1: the test-all approach">
+<div class="tbl-wrap"><table><thead><tr><th>Strength</th><th>Limitation</th></tr></thead><tbody><tr><td>You are certain the new version passes <b>every</b> test written for the old version and every new test.</td><td>Needs resources and time. If a deadline or a limited budget makes running everything impossible, you cannot use it.</td></tr></tbody></table></div><p class="ex">It is the best option when you can afford it. The rest of this chapter is about what to do when you cannot.</p>
+</section>
+<section data-title="Idea 2: test selection">
+
+<p>Select a subset <b>T<sub>r</sub></b> of the original test set T so that a successful run of the modified program P′ on T<sub>r</sub> implies that all the functionality carried over from P to P′ is intact.</p><div class="tip"><p><b>Goal:</b> find T<sub>r</sub> ⊆ T such that if P′ passes T<sub>r</sub>, the modified or new code in P′ has not broken the code carried over from P.</p></div><p>Some tests become <b>obsolete</b> when P changes into P′. They are not included in T<sub>r</sub>. Finding them is called <b>test revalidation</b>. The set of tests still valid for P′ is T<sub>no</sub>.</p><p>T<sub>r</sub> can be found by several methods. The chapter names <b>test minimization</b> (drop redundant tests) and <b>test prioritization</b> (run the most valuable tests first), and then develops one selection method, SelectTests.</p>
+</section>
+<section data-title="The regression test process">
+<ol class="flow"><li><b>Test selection</b></li><li>Test setup</li><li>Test sequencing</li><li>Test execution</li><li>Output analysis</li><li>Error correction</li></ol><p class="ex">This chapter is about the first step: how to select tests.</p>
+</section>
+<section data-title="Common mistakes">
+<div class="mist"><div><p><b>Treating test selection as skipping tests at random.</b> The aim is a subset that gives the same assurance for the changed program, not a smaller guess.</p></div><div><p><b>Re-running obsolete tests.</b> A test that is no longer valid for P′ must be removed (revalidation), not run.</p></div></div>
+</section>
+<section data-title="Practice" data-kind="practice">
+<div class="q"><span class="qn">Q1</span><span class="tag">test-all</span>
+<p>Give one strength and one limitation of the test-all approach.</p>
+<details><summary>Answer</summary><div class="ans"><p>Strength: complete assurance the new version passes all old and new tests. Limitation: it may be too expensive or too slow to run within a deadline.</p></div></details>
+</div>
+<div class="q"><span class="qn">Q2</span><span class="tag">what is Tr</span>
+<p>Define the regression test selection problem in one sentence, and say what is meant by an obsolete test.</p>
+<details><summary>Answer</summary><div class="ans"><p>Find Tr ⊆ T such that successfully running P′ on Tr shows the modified or new code has not broken what was carried over from P. An obsolete test is one that is no longer valid for P′; identifying it is test revalidation.</p></div></details>
+</div>
+
+</section>
+<section data-title="Check yourself" data-kind="quiz">
+<div class="quiz" data-quiz='[{"q": "Tr is…", "o": ["a subset of the original tests", "all new tests only", "a list of bugs"], "a": 0, "w": "Selected from T."}, {"q": "Test revalidation means…", "o": ["identifying obsolete tests", "running the test-all approach", "fixing errors"], "a": 0, "w": "Find tests no longer valid for P′."}]'></div>
+</section>
+<section data-title="Sources" class="deep" data-kind="sources">
+<ul><li>Course slides, Chapter 6 (after A. Mathur, <i>Foundations of Software Testing</i>, 2009).</li></ul>
+</section>

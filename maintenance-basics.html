@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What maintenance is · Software Maintenance &amp; Re-engineering: a study guide</title>
+<meta name="description" content="Software does not stop changing when it is delivered. Maintenance is everything done to it afterwards: fixing faults, keeping it running in a new environment, i">
+<meta name="claude:search" content="A free study guide to software maintenance and re-engineering with one page per topic: impact analysis, control flow graphs, program slicing, regression testing, refactoring, maintenance cost and legacy systems, with worked examples, common mistakes, practice and a glossary. Minimal off-white design, like a modern textbook.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Math&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Maintenance.guide">
+<meta property="og:title" content="What maintenance is · Software Maintenance &amp; Re-engineering: a study guide">
+<meta property="og:description" content="Software does not stop changing when it is delivered. Maintenance is everything done to it afterwards: fixing faults, keeping it running in a new environment, i">
+<meta property="og:image" content="https://ahmadrob.github.io/maintenance-guide/assets/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Maintenance.guide: Software maintenance, simply. A free study guide for Software Maintenance &amp; Re-engineering at ASU.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f7f6f3">
+<link rel="stylesheet" href="assets/site.css?v=3">
+<script>try{var t=localStorage.getItem('mg-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script><script>try{if(localStorage.getItem('mg-side')==='1')document.documentElement.classList.add('side-hidden')}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M1 1 L11 6 L1 11 Z" fill="var(--card)" stroke="var(--ink)" stroke-width="1.5"/></marker>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="var(--ink)" stroke-width="1.8"/></marker>
+<marker id="arrB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="var(--blue)" stroke-width="1.8"/></marker>
+<marker id="dia" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="12" markerHeight="9" orient="auto"><path d="M1 5 L7 1 L13 5 L7 9 Z" fill="var(--card)" stroke="var(--ink)" stroke-width="1.4"/></marker>
+</defs></svg>
+<div class="ruler" aria-hidden="true"><i id="prog"></i></div>
+<header class="top">
+  <button class="iconbtn menu-btn" id="menuBtn" aria-label="Open topics" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+  <a class="brand" href="index.html"><b>Maintenance<em>.</em>guide</b><span class="mono">software maintenance, simply</span></a>
+  <nav class="topnav" aria-label="Guide pages"><a href="glossary.html">Glossary</a><a href="formulas.html">Formulas</a><a href="practice.html">Practice</a><a href="flashcards.html">Flashcards</a></nav>
+  <div class="search" role="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search topics and terms…" autocomplete="off" aria-label="Search the guide"><div class="results" id="res"></div></div>
+  <button class="iconbtn" id="theme" aria-label="Switch light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></button>
+</header>
+<div class="scrim" id="scrim"></div>
+<div class="shell has-toc">
+  <nav class="side" id="side" aria-label="All topics"><div class="side-links"><a href="index.html">Home</a><a href="glossary.html">Glossary</a><a href="formulas.html">Formulas</a><a href="practice.html">Practice</a><a href="flashcards.html">Flashcards</a></div><div class="part"><h4><span class="mono">Part 1</span>Maintenance fundamentals</h4><ul><li><a href="maintenance-basics.html" aria-current="page">What maintenance is</a></li><li><a href="maintenance-problems.html">Why maintenance is hard and costly</a></li><li><a href="lehmans-laws.html">Lehman's laws</a></li><li><a href="maintenance-process.html">The seven-step process</a></li></ul></div><div class="part"><h4><span class="mono">Part 2</span>Impact analysis</h4><ul><li><a href="impact-analysis.html">Impact analysis and its sets</a></li><li><a href="impact-metrics.html">Impact analysis metrics</a></li><li><a href="traceability-graph.html">Traceability and distance</a></li><li><a href="call-graph-impact.html">Call graphs and execution traces</a></li></ul></div><div class="part"><h4><span class="mono">Part 3</span>Program static analysis</h4><ul><li><a href="graphs-and-cfg.html">Graphs and control flow graphs</a></li><li><a href="cyclomatic-paths.html">Cyclomatic complexity and paths</a></li></ul></div><div class="part"><h4><span class="mono">Part 4</span>Program slicing</h4><ul><li><a href="slicing-basics.html">What slicing is</a></li><li><a href="static-slicing.html">Static slicing and the PDG</a></li><li><a href="dynamic-slicing.html">Dynamic slicing</a></li></ul></div><div class="part"><h4><span class="mono">Part 5</span>Regression testing</h4><ul><li><a href="regression-basics.html">Regression testing and test selection</a></li><li><a href="select-tests.html">The SelectTests method</a></li></ul></div><div class="part"><h4><span class="mono">Part 6</span>Code refactoring</h4><ul><li><a href="refactoring-basics.html">Refactoring and code smells</a></li><li><a href="refactoring-catalogue.html">Types of refactoring</a></li></ul></div><div class="part"><h4><span class="mono">Part 7</span>Cost, legacy systems and re-engineering</h4><ul><li><a href="maintenance-cost.html">Maintenance cost: COCOMO II and SMI</a></li><li><a href="legacy-systems.html">Legacy systems</a></li><li><a href="reengineering.html">Re-engineering</a></li></ul></div><p class="note">Based on the course <b>1302485 Software Maintenance & Re-engineering</b> taught by <b>Dr. Suhair Alhaj Hassan</b> at Applied Science Private University (ASU), Amman. Prepared by Ahmed Abu Alrob.</p></nav>
+  <main id="main" tabindex="-1"><div class="col"><div class="hero"><div class="ghost" aria-hidden="true">M</div><div class="crumb"><span class="mono">Part 1</span><span class="mono">Maintenance fundamentals</span></div><h1>What maintenance is</h1><p class="lede">Software does not stop changing when it is delivered. <b>Maintenance</b> is everything done to it afterwards: fixing faults, keeping it running in a new environment, improving it and preparing it for the future.</p><div class="meta"><span class="mono">≈ 7 min read</span><span class="mono dots" aria-label="Difficulty 1 of 3"><i class="f"></i><i class=""></i><i class=""></i> difficulty</span><span class="mono">Ch. 1 · IEEE definition</span></div><div class="layers" role="group" aria-label="Reading depth"><button type="button" id="lvQuick" aria-pressed="false">Quick revision</button><button type="button" id="lvFull" aria-pressed="true">Full guide</button></div></div><section class="blk reveal why-blk deep" id="why-it-matters"><div class="sh"><span class="mono">01</span><h2>Why it matters</h2></div>
+<ul class="why"><li><span>Most of a system's life, and most of its cost, comes <b>after</b> delivery.</span></li><li><span>Every <dfn data-g="g-cr">change request</dfn> is one of four types. The type decides what work it needs (coding only, or design and testing too).</span></li><li><span>The exam asks you to <b>classify</b> a change and say which activities it involves.</span></li></ul>
+</section><section class="blk reveal" id="maintenance-and-evolution"><div class="sh"><span class="mono">02</span><h2>Maintenance and evolution</h2></div>
+
+<p><b>Software maintenance</b> is the modification of a software product after delivery to correct faults, to improve performance or other attributes (IEEE definition).</p>
+<p><b><dfn data-g="g-software-evolution">Software evolution</dfn></b> is a continuous change from a lesser, simpler or worse state to a higher or better state. A product evolves through releases: prototype, v0.1, v0.2, v1.0, …, v2.0, …, v100.</p>
+<div class="tip"><p><b>Maintenance is not only bug fixing.</b> Fixing faults is only about one fifth of all maintenance work.</p></div>
+</section><section class="blk reveal" id="causes-of-maintenance"><div class="sh"><span class="mono">03</span><h2>Causes of maintenance</h2></div>
+
+<ul>
+<li><b>Failures.</b> Errors in the software: abnormal termination, invalid output, poor performance.</li>
+<li><b>Environmental changes.</b> The data environment or the process environment changes: a new programming language or operating system (Windows XP → 7 → 8 → 10).</li>
+<li><b>Users and maintainers.</b> The software does not meet 100% of the requirements, requirements change, users want new functionality, better security or lower cost.</li>
+</ul>
+</section><section class="blk reveal" id="the-four-types"><div class="sh"><span class="mono">04</span><h2>The four types</h2></div>
+<div class="tbl-wrap"><table><thead><tr><th>Type</th><th>Share</th><th>What it is</th><th>Typical example</th><th>Work needed</th></tr></thead><tbody><tr><td><b><dfn data-g="g-corrective">Corrective</dfn></b></td><td>≈&nbsp;21%</td><td>Fix errors seen while the software is in use: processing failures (abnormal termination), performance failures (slow response), implementation failures (incomplete design).</td><td>A crash on an empty input file</td><td>Coding + testing</td></tr><tr><td><b><dfn data-g="g-adaptive">Adaptive</dfn></b></td><td>≈&nbsp;25%</td><td>Make the software work in a new environment: a new OS, new operating circumstances, data environment changes.</td><td>Win 8 → Win 10, Oracle 10g → Oracle 18c</td><td>Design + coding + testing</td></tr><tr><td><b><dfn data-g="g-perfective">Perfective</dfn></b></td><td>≈&nbsp;50%</td><td>Add new functionality and improve quality: restructure code, update documentation, improve reliability or efficiency.</td><td>Add a report the users asked for</td><td>Requirements + analysis + design + coding + testing</td></tr><tr><td><b><dfn data-g="g-preventive">Preventive</dfn></b></td><td>≈&nbsp;4%</td><td>Change a program to improve its future maintainability and prevent errors.</td><td><dfn data-g="g-refactoring">Refactoring</dfn> a tangled class</td><td>Coding + testing</td></tr></tbody></table></div><p class="ex">Remember the order of size: perfective is about half, then adaptive, then corrective, and preventive is the smallest.</p>
+</section><section class="blk reveal deep" id="what-affects-maintainability"><div class="sh"><span class="mono">05</span><h2>What affects maintainability</h2></div>
+
+<ul>
+<li><b>Application age</b> and <b>software size</b>: older and bigger is harder.</li>
+<li><b>Programming language</b>: 4GLs give more maintainable code than 3GLs.</li>
+<li><b>Processing environment</b>: file-based systems are harder to maintain than database-based ones.</li>
+<li><b>Analysis and design methods</b> used.</li>
+<li><b><dfn data-g="g-modularization">Modularization</dfn></b>: implement a program as several modules, not one block, with interfaces for communication. Benefits: readable programs, easier error detection, reuse, lower cost, satisfied customers.</li>
+</ul>
+</section><section class="blk reveal" id="common-mistakes"><div class="sh"><span class="mono">06</span><h2>Common mistakes</h2></div>
+<div class="mist"><div><p><b>Mixing up adaptive and perfective.</b> Adaptive means the <b>environment</b> changed and the software must follow. Perfective means the software itself gets <b>better or bigger</b> (new features, quality).</p></div><div><p><b>Calling refactoring "perfective".</b> Refactoring improves structure without changing behaviour to make future changes easier. That is <b>preventive</b>.</p></div><div><p><b>Thinking maintenance is mostly bug fixing.</b> Corrective is only ≈&nbsp;21%. Perfective is ≈&nbsp;50%.</p></div></div>
+</section><section class="blk reveal deep" id="practice"><div class="sh"><span class="mono">07</span><h2>Practice</h2><span class="toolbar" style="margin:0 0 0 auto"><button class="chip" type="button" data-open-all="1">Show all answers</button><button class="chip" type="button" data-open-all="0">Hide all</button></span></div>
+<div class="q"><span class="qn">Q1</span><span class="tag">classify the change</span>
+<p class="ex">Classify each request as corrective, adaptive, perfective or preventive. (a) The app crashes when the username contains an apostrophe. (b) The company moves from Windows 10 to Windows 11. (c) Users ask for a PDF export. (d) A 600-line method is split into small methods before the next release.</p>
+<details><summary>Answer</summary><div class="ans"><p class="ex">(a) corrective: a failure in use. (b) adaptive: the environment changed. (c) perfective: new functionality. (d) preventive: restructuring to ease future change.</p><p class="final">corrective · adaptive · perfective · preventive</p></div></details>
+</div>
+<div class="q"><span class="qn">Q2</span><span class="tag">percentages</span>
+<p class="ex">A team did 200 maintenance tasks. Using the typical shares, about how many would you expect to be perfective, and how many corrective?</p>
+<details><summary>Answer</summary><div class="ans"><p class="ex">Perfective ≈&nbsp;50% of 200 = 100. Corrective ≈&nbsp;21% of 200 = 42.</p><p class="final">≈ 100 perfective, ≈ 42 corrective</p></div></details>
+</div>
+<div class="q"><span class="qn">Q3</span><span class="tag">work needed</span>
+<p class="ex">Which maintenance type needs requirements engineering and analysis in addition to design, coding and testing? Which two need only coding and testing?</p>
+<details><summary>Answer</summary><div class="ans"><p class="ex">Perfective needs RE + analysis + design + coding + testing. Corrective and preventive need coding + testing. Adaptive needs design + coding + testing.</p></div></details>
+</div>
+
+</section><section class="blk reveal deep" id="check-yourself"><div class="sh"><span class="mono">08</span><h2>Check yourself</h2><span class="score"></span></div>
+<div class="quiz" data-quiz='[{"q": "A program is moved to a new operating system. Which type of maintenance is this?", "o": ["Corrective", "Adaptive", "Perfective"], "a": 1, "w": "The environment changed, so the software adapts."}, {"q": "Which type is the largest share of maintenance work?", "o": ["Corrective", "Adaptive", "Perfective"], "a": 2, "w": "Perfective ≈&amp;nbsp;50%."}, {"q": "Refactoring to prevent future problems is…", "o": ["Preventive", "Corrective", "Adaptive"], "a": 0, "w": "It improves future maintainability."}]'></div>
+</section><section class="blk reveal deep" id="sources"><div class="sh"><span class="mono">09</span><h2>Sources</h2></div>
+<ul><li>Course slides, Chapter 1: Fundamental Concepts.</li><li>IEEE Std 610.12 / 14764: definition of software maintenance.</li></ul>
+</section><nav class="pager" aria-label="Previous and next topic"><a class="nx" href="maintenance-problems.html"><span class="mono">Next →</span><b>Why maintenance is hard and costly</b></a></nav><footer class="foot"><p class="credit">Based on the course <b>1302485 Software Maintenance & Re-engineering</b> taught by <b>Dr. Suhair Alhaj Hassan</b> at Applied Science Private University (ASU), Amman. Prepared by Ahmed Abu Alrob.</p><div class="links"><a href="index.html">Maintenance.guide</a><a href="glossary.html">Glossary</a><a href="formulas.html">Formulas</a><a href="practice.html">Practice</a><a href="about.html">About</a></div></footer></div></main>
+  <aside class="toc" id="toc" aria-label="On this page"><div class="mono" style="margin-bottom:10px">On this page</div><a href="#why-it-matters" class=deep>Why it matters</a><a href="#maintenance-and-evolution">Maintenance and evolution</a><a href="#causes-of-maintenance">Causes of maintenance</a><a href="#the-four-types">The four types</a><a href="#what-affects-maintainability" class=deep>What affects maintainability</a><a href="#common-mistakes">Common mistakes</a><a href="#practice" class=deep>Practice</a><a href="#check-yourself" class=deep>Check yourself</a><a href="#sources" class=deep>Sources</a></aside>
+</div>
+<script>window.MG={base:"",lang:"en",t:{"more": "More", "right": "Correct.", "wrong": "Not quite.", "noHits": "No match for “%s”.", "k_topic": "TOPIC", "k_section": "SECTION", "k_term": "TERM", "k_page": "PAGE"}}</script>
+<script src="assets/data.en.js?v=3"></script>
+<script src="assets/site.js?v=3"></script>
+</body>
+</html>

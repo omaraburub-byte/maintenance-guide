@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The SelectTests method · Software Maintenance &amp; Re-engineering: a study guide</title>
+<meta name="description" content="SelectTests compares the old and the new program node by node. Whenever a node differs, every test that passed through that node is selected.">
+<meta name="claude:search" content="A free study guide to software maintenance and re-engineering with one page per topic: impact analysis, control flow graphs, program slicing, regression testing, refactoring, maintenance cost and legacy systems, with worked examples, common mistakes, practice and a glossary. Minimal off-white design, like a modern textbook.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Math&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Maintenance.guide">
+<meta property="og:title" content="The SelectTests method · Software Maintenance &amp; Re-engineering: a study guide">
+<meta property="og:description" content="SelectTests compares the old and the new program node by node. Whenever a node differs, every test that passed through that node is selected.">
+<meta property="og:image" content="https://ahmadrob.github.io/maintenance-guide/assets/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Maintenance.guide: Software maintenance, simply. A free study guide for Software Maintenance &amp; Re-engineering at ASU.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f7f6f3">
+<link rel="stylesheet" href="assets/site.css?v=3">
+<script>try{var t=localStorage.getItem('mg-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script><script>try{if(localStorage.getItem('mg-side')==='1')document.documentElement.classList.add('side-hidden')}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M1 1 L11 6 L1 11 Z" fill="var(--card)" stroke="var(--ink)" stroke-width="1.5"/></marker>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="var(--ink)" stroke-width="1.8"/></marker>
+<marker id="arrB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="var(--blue)" stroke-width="1.8"/></marker>
+<marker id="dia" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="12" markerHeight="9" orient="auto"><path d="M1 5 L7 1 L13 5 L7 9 Z" fill="var(--card)" stroke="var(--ink)" stroke-width="1.4"/></marker>
+</defs></svg>
+<div class="ruler" aria-hidden="true"><i id="prog"></i></div>
+<header class="top">
+  <button class="iconbtn menu-btn" id="menuBtn" aria-label="Open topics" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+  <a class="brand" href="index.html"><b>Maintenance<em>.</em>guide</b><span class="mono">software maintenance, simply</span></a>
+  <nav class="topnav" aria-label="Guide pages"><a href="glossary.html">Glossary</a><a href="formulas.html">Formulas</a><a href="practice.html">Practice</a><a href="flashcards.html">Flashcards</a></nav>
+  <div class="search" role="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search topics and terms…" autocomplete="off" aria-label="Search the guide"><div class="results" id="res"></div></div>
+  <button class="iconbtn" id="theme" aria-label="Switch light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></button>
+</header>
+<div class="scrim" id="scrim"></div>
+<div class="shell has-toc">
+  <nav class="side" id="side" aria-label="All topics"><div class="side-links"><a href="index.html">Home</a><a href="glossary.html">Glossary</a><a href="formulas.html">Formulas</a><a href="practice.html">Practice</a><a href="flashcards.html">Flashcards</a></div><div class="part"><h4><span class="mono">Part 1</span>Maintenance fundamentals</h4><ul><li><a href="maintenance-basics.html">What maintenance is</a></li><li><a href="maintenance-problems.html">Why maintenance is hard and costly</a></li><li><a href="lehmans-laws.html">Lehman's laws</a></li><li><a href="maintenance-process.html">The seven-step process</a></li></ul></div><div class="part"><h4><span class="mono">Part 2</span>Impact analysis</h4><ul><li><a href="impact-analysis.html">Impact analysis and its sets</a></li><li><a href="impact-metrics.html">Impact analysis metrics</a></li><li><a href="traceability-graph.html">Traceability and distance</a></li><li><a href="call-graph-impact.html">Call graphs and execution traces</a></li></ul></div><div class="part"><h4><span class="mono">Part 3</span>Program static analysis</h4><ul><li><a href="graphs-and-cfg.html">Graphs and control flow graphs</a></li><li><a href="cyclomatic-paths.html">Cyclomatic complexity and paths</a></li></ul></div><div class="part"><h4><span class="mono">Part 4</span>Program slicing</h4><ul><li><a href="slicing-basics.html">What slicing is</a></li><li><a href="static-slicing.html">Static slicing and the PDG</a></li><li><a href="dynamic-slicing.html">Dynamic slicing</a></li></ul></div><div class="part"><h4><span class="mono">Part 5</span>Regression testing</h4><ul><li><a href="regression-basics.html">Regression testing and test selection</a></li><li><a href="select-tests.html" aria-current="page">The SelectTests method</a></li></ul></div><div class="part"><h4><span class="mono">Part 6</span>Code refactoring</h4><ul><li><a href="refactoring-basics.html">Refactoring and code smells</a></li><li><a href="refactoring-catalogue.html">Types of refactoring</a></li></ul></div><div class="part"><h4><span class="mono">Part 7</span>Cost, legacy systems and re-engineering</h4><ul><li><a href="maintenance-cost.html">Maintenance cost: COCOMO II and SMI</a></li><li><a href="legacy-systems.html">Legacy systems</a></li><li><a href="reengineering.html">Re-engineering</a></li></ul></div><p class="note">Based on the course <b>1302485 Software Maintenance & Re-engineering</b> taught by <b>Dr. Suhair Alhaj Hassan</b> at Applied Science Private University (ASU), Amman. Prepared by Ahmed Abu Alrob.</p></nav>
+  <main id="main" tabindex="-1"><div class="col"><div class="hero"><div class="ghost" aria-hidden="true">ΔCFG</div><div class="crumb"><span class="mono">Part 5</span><span class="mono">Regression testing</span></div><h1>The SelectTests method</h1><p class="lede"><b>SelectTests</b> compares the old and the new program node by node. Whenever a node differs, every test that passed through that node is selected.</p><div class="meta"><span class="mono">≈ 11 min read</span><span class="mono dots" aria-label="Difficulty 3 of 3"><i class="f"></i><i class="f"></i><i class="f"></i> difficulty</span><span class="mono">Ch. 6 · Mathur</span></div><div class="layers" role="group" aria-label="Reading depth"><button type="button" id="lvQuick" aria-pressed="false">Quick revision</button><button type="button" id="lvFull" aria-pressed="true">Full guide</button></div></div><section class="blk reveal why-blk deep" id="why-it-matters"><div class="sh"><span class="mono">01</span><h2>Why it matters</h2></div>
+<ul class="why"><li><span>It is the only concrete regression selection algorithm in the course, and it combines CFGs, traces and syntax trees.</span></li><li><span>A full worked example (select T′ after g1 is modified) is the standard exam question.</span></li></ul>
+</section><section class="blk reveal" id="overview-four-steps"><div class="sh"><span class="mono">02</span><h2>Overview: four steps</h2></div>
+<ol><li>Given P and the test set T, find the <b><dfn data-g="g-execution-trace">execution trace</dfn></b> of P for each test.</li><li>From the traces, extract a <b><dfn data-g="g-test-vector">test vector</dfn></b> for each node of the <dfn data-g="g-cfg">CFG</dfn> of P.</li><li>Build a <b><dfn data-g="g-syntax-tree">syntax tree</dfn></b> for each node of the CFGs of P and P′.</li><li><b>Traverse</b> the two CFGs in parallel and select the tests.</li></ol>
+</section><section class="blk reveal" id="the-example-program"><div class="sh"><span class="mono">03</span><h2>The example program</h2></div>
+
+<div class="two"><div><p><b>main</b></p><pre><span class="n"> 1</span>  main(){
+<span class="n"> 2</span>  int x,y,p;
+<span class="n"> 3</span>  input(x,y);
+<span class="n"> 4</span>  if (x&lt;y)
+<span class="n"> 5</span>    p=g1(x,y);
+<span class="n"> 6</span>  else
+<span class="n"> 7</span>    p=g2(x,y);
+<span class="n"> 8</span>  endif
+<span class="n"> 9</span>  output(p);
+<span class="n">10</span>  end
+<span class="n">11</span>  }</pre></div><div><p><b>g1</b></p><pre><span class="n"> 1</span>  int g1(int a, b){
+<span class="n"> 2</span>  int a,b;
+<span class="n"> 3</span>  if (a+1==b)
+<span class="n"> 4</span>    return(a*a);
+<span class="n"> 5</span>  else
+<span class="n"> 6</span>    return(b*b);
+<span class="n"> 7</span>  }</pre><p><b>g2</b></p><pre><span class="n"> 1</span>  int g2(int a, b){
+<span class="n"> 2</span>  int a,b;
+<span class="n"> 3</span>  if (a==(b+1))
+<span class="n"> 4</span>    return(b*b);
+<span class="n"> 5</span>  else
+<span class="n"> 6</span>    return(a*a);
+<span class="n"> 7</span>  }</pre></div></div>
+<p class="ex">The CFG of each function has a Start and End node. In main, node 1 is the input (and line 3 of the code), 2 is the call to g1, 3 is the call to g2, and 4 is the output. In g1 and g2, node 1 is the condition, 2 the first return and 3 the second.</p>
+<div class="two"><figure><svg viewBox="0 0 200 280" role="img" aria-label="CFG of main" style="max-width:200px;display:block;margin:0 auto"><g fill="none" stroke-width="1.7"><path d="M100.0 32.0 L100.0 60.0" stroke="var(--ink)" marker-end="url(#arr)"/><path d="M92.8 84.6 L64.0 123.0" stroke="var(--ink)" marker-end="url(#arr)"/><text x="84.4" y="99.8" font-size="11" fill="var(--muted)" stroke="none">t</text><path d="M107.2 84.6 L136.0 123.0" stroke="var(--ink)" marker-end="url(#arr)"/><text x="127.6" y="99.8" font-size="11" fill="var(--muted)" stroke="none">f</text><path d="M62.2 144.6 L91.0 183.0" stroke="var(--ink)" marker-end="url(#arr)"/><path d="M137.8 144.6 L109.0 183.0" stroke="var(--ink)" marker-end="url(#arr)"/><path d="M100.0 207.0 L100.0 235.0" stroke="var(--ink)" marker-end="url(#arr)"/></g><circle cx="100" cy="20" r="18" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.7"/><text x="100" y="24" text-anchor="middle" font-size="11" fill="var(--ink)">Start</text><circle cx="100" cy="75" r="12" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.7"/><text x="100" y="79" text-anchor="middle" font-size="11" fill="var(--ink)">1</text><circle cx="55" cy="135" r="12" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.7"/><text x="55" y="139" text-anchor="middle" font-size="11" fill="var(--ink)">2</text><circle cx="145" cy="135" r="12" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.7"/><text x="145" y="139" text-anchor="middle" font-size="11" fill="var(--ink)">3</text><circle cx="100" cy="195" r="12" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.7"/><text x="100" y="199" text-anchor="middle" font-size="11" fill="var(--ink)">4</text><circle cx="100" cy="250" r="18" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.7"/><text x="100" y="254" text-anchor="middle" font-size="11" fill="var(--ink)">End</text></svg><figcaption>CFG(main): input and condition 1, branch 2 (call g1) or 3 (call g2), join and output 4.</figcaption></figure><figure><svg viewBox="0 0 130 230" role="img" aria-label="CFG of g1 or g2" style="max-width:130px;display:block;margin:0 auto"><g fill="none" stroke-width="1.7"><path d="M60.0 32.0 L60.0 60.0" stroke="var(--ink)" marker-end="url(#arr)"/><path d="M54.0 85.4 L32.6 122.0" stroke="var(--ink)" marker-end="url(#arr)"/><path d="M66.0 85.4 L87.4 122.0" stroke="var(--ink)" marker-end="url(#arr)"/><path d="M30.7 145.6 L52.9 186.8" stroke="var(--ink)" marker-end="url(#arr)"/><path d="M89.3 145.6 L67.1 186.8" stroke="var(--ink)" marker-end="url(#arr)"/></g><circle cx="60" cy="20" r="18" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.7"/><text x="60" y="24" text-anchor="middle" font-size="11" fill="var(--ink)">Start</text><circle cx="60" cy="75" r="12" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.7"/><text x="60" y="79" text-anchor="middle" font-size="11" fill="var(--ink)">1</text><circle cx="25" cy="135" r="12" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.7"/><text x="25" y="139" text-anchor="middle" font-size="11" fill="var(--ink)">2</text><circle cx="95" cy="135" r="12" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.7"/><text x="95" y="139" text-anchor="middle" font-size="11" fill="var(--ink)">3</text><circle cx="60" cy="200" r="18" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.7"/><text x="60" y="204" text-anchor="middle" font-size="11" fill="var(--ink)">End</text></svg><figcaption>CFG(g1) and CFG(g2): condition 1, return 2, return 3.</figcaption></figure></div>
+</section><section class="blk reveal" id="step-1-execution-traces"><div class="sh"><span class="mono">04</span><h2>Step 1: execution traces</h2></div>
+
+<p class="ex">Let G = (N, E) be the CFG of P with special nodes Start and End. The <b>execution trace</b> of P for a test t is the sequence of nodes traversed when P runs on t. Tests that have become obsolete are discarded first, leaving T<sub>no</sub>, the valid tests for P′.</p>
+<p class="ex">Three tests: t<sub>1</sub> = ⟨x = 1, y = 3⟩, t<sub>2</sub> = ⟨x = 2, y = 1⟩, t<sub>3</sub> = ⟨x = 3, y = 4⟩.</p><div class="tbl-wrap"><table><thead><tr><th>Test</th><th>Execution trace</th></tr></thead><tbody><tr><td>t<sub>1</sub></td><td>main.Start, main.1, main.2, g1.Start, g1.1, g1.3, g1.End, main.2, main.4, main.End</td></tr><tr><td>t<sub>2</sub></td><td>main.Start, main.1, main.3, g2.Start, g2.1, g2.2, g2.End, main.3, main.4, main.End</td></tr><tr><td>t<sub>3</sub></td><td>main.Start, main.1, main.2, g1.Start, g1.1, g1.2, g1.End, main.2, main.4, main.End</td></tr></tbody></table></div><p class="ex">Why t<sub>1</sub> goes through g1.3: x &lt; y so g1 runs, and a + 1 = 2 ≠ 3 = b, so the else branch (return b*b) executes. t<sub>3</sub> has 3 + 1 = 4, so it takes g1.2.</p>
+</section><section class="blk reveal" id="step-2-test-vectors"><div class="sh"><span class="mono">05</span><h2>Step 2: test vectors</h2></div>
+<p class="ex">The <b>test vector</b> test(n) of a node n is the set of tests that pass through n.</p><div class="tbl-wrap"><table><thead><tr><th>Function</th><th>node 1</th><th>node 2</th><th>node 3</th><th>node 4</th></tr></thead><tbody><tr><td>main</td><td>t<sub>1</sub>, t<sub>2</sub>, t<sub>3</sub></td><td>t<sub>1</sub>, t<sub>3</sub></td><td>t<sub>2</sub></td><td>t<sub>1</sub>, t<sub>2</sub>, t<sub>3</sub></td></tr><tr><td>g1</td><td>t<sub>1</sub>, t<sub>3</sub></td><td>t<sub>3</sub></td><td>t<sub>1</sub></td><td>–</td></tr><tr><td>g2</td><td>t<sub>2</sub></td><td>t<sub>2</sub></td><td>none</td><td>–</td></tr></tbody></table></div>
+</section><section class="blk reveal" id="step-3-syntax-trees"><div class="sh"><span class="mono">06</span><h2>Step 3: syntax trees</h2></div>
+<p class="ex">A syntax tree is built for each node of CFG(P) and CFG(P′), since each node is a basic block. Two nodes are <b>syntactically equal</b> if their trees are the same. For example the node <span class="mono">g1.1</span> (condition <span class="mono">a + 1 == b</span>) has the tree <span class="mono">== ( + (a, 1), b )</span>. Changing the condition to <span class="mono">a − 1 == b</span> changes the tree, so the nodes differ.</p>
+</section><section class="blk reveal" id="step-4-select-tests"><div class="sh"><span class="mono">07</span><h2>Step 4: select tests</h2></div>
+
+<p class="ex">Idea: traverse the two CFGs from their Start nodes with a recursive descent, <b>in parallel</b>, comparing corresponding nodes N (in P) and N′ (in P′).</p>
+<ul><li>If N and N′ are syntactically different, add <b>all tests in test(N)</b> to T′ and stop going deeper along that route.</li><li>If they are equal, continue with their successors (and into called functions).</li></ul>
+<div class="tip"><p class="ex">Nothing below a differing node needs to be compared: every test that reaches the change has already been selected.</p></div>
+</section><section class="blk reveal" id="worked-example"><div class="sh"><span class="mono">08</span><h2>Worked example</h2></div>
+
+<p class="ex">Suppose g1 is modified so that node g1.1 changes from <span class="mono">a + 1 == b</span> to <span class="mono">a − 1 == b</span>.</p><pre><span class="n"> 1</span>  int g1(int a, b){
+<span class="n"> 2</span>  int a,b;
+<span class="hi"><span class="n"> 3</span>  if (a-1==b)</span>
+<span class="n"> 4</span>    return(a*a);
+<span class="n"> 5</span>  else
+<span class="n"> 6</span>    return(b*b);
+<span class="n"> 7</span>  }</pre>
+<ul><li>Compare main with main′: all nodes equal, including the call nodes.</li><li>Descend into g1: Start equal; g1.1 differs → add test(g1.1) = {t<sub>1</sub>, t<sub>3</sub>}.</li><li>g2 is unchanged: nothing added.</li></ul>
+<p class="final">T′ = {t<sub>1</sub>, t<sub>3</sub>}. Test t<sub>2</sub> only runs g2, so it is not selected.</p>
+</section><section class="blk reveal deep" id="issues-and-slicing"><div class="sh"><span class="mono">09</span><h2>Issues and slicing</h2></div>
+<p class="ex"><dfn data-g="g-selecttests">SelectTests</dfn> picks every test through a changed node. If <b>only one declaration</b> is modified, all tests that pass through that node are still selected, even those that never use the changed variable. Selecting only tests related to the variables in the modified declaration needs <b>program <dfn data-g="g-slice">slicing</dfn></b> (the previous chapter): tests whose traces are not in the <dfn data-g="g-forward-slice">forward slice</dfn> of the changed variable can be dropped.</p>
+</section><section class="blk reveal" id="common-mistakes"><div class="sh"><span class="mono">10</span><h2>Common mistakes</h2></div>
+<div class="mist"><div><p><b>Selecting tests by function instead of by node.</b> Only the tests that traverse a node that differs are selected. Tests that merely call the function are not.</p></div><div><p><b>Comparing node numbers instead of syntax trees.</b> Two nodes are different only if their content (syntax tree) differs.</p></div><div><p><b>Forgetting the descent stops.</b> Once a node differs, you add its test vector and do not need to compare its successors on that route.</p></div></div>
+</section><section class="blk reveal deep" id="practice"><div class="sh"><span class="mono">11</span><h2>Practice</h2><span class="toolbar" style="margin:0 0 0 auto"><button class="chip" type="button" data-open-all="1">Show all answers</button><button class="chip" type="button" data-open-all="0">Hide all</button></span></div>
+<div class="q"><span class="qn">Q3</span><span class="tag">select tests</span>
+<p class="ex">With the lecture tests, suppose only the statement <span class="mono">return(b*b)</span> in g2 (node g2.2) is changed. Which tests are selected?</p>
+<details><summary>Answer</summary><div class="ans"><p class="ex">test(g2.2) = {t<sub>2</sub>}. Everything else is equal, so T′ = {t<sub>2</sub>}.</p><p class="final">T′ = {t<sub>2</sub>}</p></div></details>
+</div>
+<div class="q"><span class="qn">Q4</span><span class="tag">test vector</span>
+<p class="ex">If the output statement main.4 changes, which tests are selected and what does this show about the method?</p>
+<details><summary>Answer</summary><div class="ans"><p class="ex">test(main.4) = {t<sub>1</sub>, t<sub>2</sub>, t<sub>3</sub>}, so all three tests are selected. A change on a node every test crosses selects the whole test set: SelectTests is safe but may select a lot.</p></div></details>
+</div>
+<div class="q"><span class="qn">Q5</span><span class="tag">find the trace</span>
+<p class="ex">Write the trace for a new test t<sub>4</sub> = ⟨x = 5, y = 2⟩.</p>
+<details><summary>Answer</summary><div class="ans"><p class="ex">x &lt; y is false, so main.3 calls g2. In g2, a = 5, b = 2: a == b + 1? 5 ≠ 3, so the else branch (g2.3). Trace: main.Start, main.1, main.3, g2.Start, g2.1, g2.3, g2.End, main.3, main.4, main.End.</p></div></details>
+</div>
+
+</section><section class="blk reveal deep" id="check-yourself"><div class="sh"><span class="mono">12</span><h2>Check yourself</h2><span class="score"></span></div>
+<div class="quiz" data-quiz='[{"q": "A test vector test(n) is…", "o": ["the tests that pass through node n", "the nodes a test visits", "the failing tests"], "a": 0, "w": "Tests through the node."}, {"q": "SelectTests adds test(N) to T′ when…", "o": ["N and N′ are syntactically different", "N is a call node", "N is the End node"], "a": 0, "w": "A change was found."}, {"q": "What can refine the selection when only a declaration changes?", "o": ["Program slicing", "More tests", "Test-all"], "a": 0, "w": "Restrict to tests affected by the changed variable."}]'></div>
+</section><section class="blk reveal deep" id="sources"><div class="sh"><span class="mono">13</span><h2>Sources</h2></div>
+<ul><li>Course slides, Chapter 6 (after A. Mathur, <i>Foundations of Software Testing</i>, 2009).</li></ul>
+</section><nav class="pager" aria-label="Previous and next topic"><a href="regression-basics.html"><span class="mono">← Previous</span><b>Regression testing and test selection</b></a><a class="nx" href="refactoring-basics.html"><span class="mono">Next →</span><b>Refactoring and code smells</b></a></nav><footer class="foot"><p class="credit">Based on the course <b>1302485 Software Maintenance & Re-engineering</b> taught by <b>Dr. Suhair Alhaj Hassan</b> at Applied Science Private University (ASU), Amman. Prepared by Ahmed Abu Alrob.</p><div class="links"><a href="index.html">Maintenance.guide</a><a href="glossary.html">Glossary</a><a href="formulas.html">Formulas</a><a href="practice.html">Practice</a><a href="about.html">About</a></div></footer></div></main>
+  <aside class="toc" id="toc" aria-label="On this page"><div class="mono" style="margin-bottom:10px">On this page</div><a href="#why-it-matters" class=deep>Why it matters</a><a href="#overview-four-steps">Overview: four steps</a><a href="#the-example-program">The example program</a><a href="#step-1-execution-traces">Step 1: execution traces</a><a href="#step-2-test-vectors">Step 2: test vectors</a><a href="#step-3-syntax-trees">Step 3: syntax trees</a><a href="#step-4-select-tests">Step 4: select tests</a><a href="#worked-example">Worked example</a><a href="#issues-and-slicing" class=deep>Issues and slicing</a><a href="#common-mistakes">Common mistakes</a><a href="#practice" class=deep>Practice</a><a href="#check-yourself" class=deep>Check yourself</a><a href="#sources" class=deep>Sources</a></aside>
+</div>
+<script>window.MG={base:"",lang:"en",t:{"more": "More", "right": "Correct.", "wrong": "Not quite.", "noHits": "No match for “%s”.", "k_topic": "TOPIC", "k_section": "SECTION", "k_term": "TERM", "k_page": "PAGE"}}</script>
+<script src="assets/data.en.js?v=3"></script>
+<script src="assets/site.js?v=3"></script>
+</body>
+</html>

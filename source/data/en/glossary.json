@@ -1,0 +1,797 @@
+[
+{
+"id": "g-software-maintenance",
+"term": "Software maintenance",
+"full": "",
+"def": "Modification of a software product after delivery to correct faults, improve performance or other attributes (IEEE).",
+"u": "maintenance-basics.html",
+"ut": "What maintenance is",
+"aliases": [],
+"auto": false
+},
+{
+"id": "g-software-evolution",
+"term": "Software evolution",
+"full": "",
+"def": "Continuous change of software from a lesser, simpler or worse state to a higher or better state, release after release.",
+"u": "maintenance-basics.html",
+"ut": "What maintenance is",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-corrective",
+"term": "Corrective maintenance",
+"full": "",
+"def": "Fixing errors observed while the software is in use. About 21% of maintenance.",
+"u": "maintenance-basics.html",
+"ut": "What maintenance is",
+"aliases": [
+"corrective"
+],
+"auto": true
+},
+{
+"id": "g-adaptive",
+"term": "Adaptive maintenance",
+"full": "",
+"def": "Changing software so it works in a new environment (new OS, platform or data environment). About 25%.",
+"u": "maintenance-basics.html",
+"ut": "What maintenance is",
+"aliases": [
+"adaptive"
+],
+"auto": true
+},
+{
+"id": "g-perfective",
+"term": "Perfective maintenance",
+"full": "",
+"def": "Adding functionality and improving quality, restructuring and documentation. About 50% of maintenance.",
+"u": "maintenance-basics.html",
+"ut": "What maintenance is",
+"aliases": [
+"perfective"
+],
+"auto": true
+},
+{
+"id": "g-preventive",
+"term": "Preventive maintenance",
+"full": "",
+"def": "Changing a program to improve its future maintainability, for example by refactoring. About 4%.",
+"u": "maintenance-basics.html",
+"ut": "What maintenance is",
+"aliases": [
+"preventive",
+"preventative"
+],
+"auto": true
+},
+{
+"id": "g-modularization",
+"term": "Modularization",
+"full": "",
+"def": "Implementing a program as several modules that communicate through interfaces, rather than a single block.",
+"u": "maintenance-basics.html",
+"ut": "What maintenance is",
+"aliases": [
+"modularisation"
+],
+"auto": true
+},
+{
+"id": "g-cr",
+"term": "Change request",
+"full": "CR",
+"def": "A recorded request to change the system. It is tracked through all stages of the maintenance process.",
+"u": "maintenance-process.html",
+"ut": "The seven-step process",
+"aliases": [
+"change requests",
+"CR"
+],
+"auto": true
+},
+{
+"id": "g-lehman",
+"term": "Lehman's laws",
+"full": "",
+"def": "Five laws of software evolution: continuing change, increasing complexity, large program evolution, organizational stability, conservation of familiarity.",
+"u": "lehmans-laws.html",
+"ut": "Lehman's laws",
+"aliases": [
+"Lehman's law"
+],
+"auto": true
+},
+{
+"id": "g-impact-analysis",
+"term": "Impact analysis",
+"full": "",
+"def": "Assessing the impact of a change to one part of the system on the other parts, to estimate cost and find what to test.",
+"u": "impact-analysis.html",
+"ut": "Impact analysis and its sets",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-sis",
+"term": "Starting Impact Set",
+"full": "SIS",
+"def": "The initial, rough set of objects presumed impacted by a change request.",
+"u": "impact-analysis.html",
+"ut": "Impact analysis and its sets",
+"aliases": [
+"SIS"
+],
+"auto": true
+},
+{
+"id": "g-cis",
+"term": "Candidate Impact Set",
+"full": "CIS",
+"def": "The set of objects estimated to be impacted, according to a chosen impact analysis approach.",
+"u": "impact-analysis.html",
+"ut": "Impact analysis and its sets",
+"aliases": [
+"CIS"
+],
+"auto": true
+},
+{
+"id": "g-dis",
+"term": "Discovered Impact Set",
+"full": "DIS",
+"def": "New objects, not in the CIS, found to be impacted during implementation.",
+"u": "impact-analysis.html",
+"ut": "Impact analysis and its sets",
+"aliases": [
+"DIS"
+],
+"auto": true
+},
+{
+"id": "g-ais",
+"term": "Actual Impact Set",
+"full": "AIS",
+"def": "The set of objects that were actually changed.",
+"u": "impact-analysis.html",
+"ut": "Impact analysis and its sets",
+"aliases": [
+"AIS"
+],
+"auto": true
+},
+{
+"id": "g-fpis",
+"term": "False Positive Impact Set",
+"full": "FPIS",
+"def": "Objects estimated to be impacted but not actually changed: (CIS ∪ DIS) ∖ AIS.",
+"u": "impact-analysis.html",
+"ut": "Impact analysis and its sets",
+"aliases": [
+"FPIS"
+],
+"auto": true
+},
+{
+"id": "g-recall",
+"term": "Recall",
+"full": "",
+"def": "|CIS ∩ AIS| / |AIS|: the share of really changed objects that were predicted.",
+"u": "impact-metrics.html",
+"ut": "Impact analysis metrics",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-precision",
+"term": "Precision",
+"full": "",
+"def": "|CIS ∩ AIS| / |CIS|: the share of predicted objects that really changed.",
+"u": "impact-metrics.html",
+"ut": "Impact analysis metrics",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-inclusiveness",
+"term": "Inclusiveness",
+"full": "",
+"def": "1 if AIS ⊆ CIS, otherwise 0. The measure of adequacy of an impact analysis.",
+"u": "impact-metrics.html",
+"ut": "Impact analysis metrics",
+"aliases": [
+"adequacy"
+],
+"auto": true
+},
+{
+"id": "g-sharpness",
+"term": "Sharpness",
+"full": "",
+"def": "Ability to avoid putting unneeded objects in the CIS. Measured by change rate = |CIS| / |System|.",
+"u": "impact-metrics.html",
+"ut": "Impact analysis metrics",
+"aliases": [
+"change rate"
+],
+"auto": true
+},
+{
+"id": "g-adherence",
+"term": "Adherence",
+"full": "",
+"def": "How close the CIS is to the AIS. Measured by S-ratio = |AIS| / |CIS|.",
+"u": "impact-metrics.html",
+"ut": "Impact analysis metrics",
+"aliases": [
+"S-ratio"
+],
+"auto": true
+},
+{
+"id": "g-traceability",
+"term": "Traceability",
+"full": "",
+"def": "Links between software artifacts (requirements, design, code, tests) that show how they relate.",
+"u": "traceability-graph.html",
+"ut": "Traceability and distance",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-horizontal-trace",
+"term": "Horizontal traceability",
+"full": "",
+"def": "Traceability between artifacts of different models (external traceability).",
+"u": "traceability-graph.html",
+"ut": "Traceability and distance",
+"aliases": [
+"external traceability"
+],
+"auto": true
+},
+{
+"id": "g-vertical-trace",
+"term": "Vertical traceability",
+"full": "",
+"def": "Traceability between dependent artifacts within the same model (internal traceability).",
+"u": "traceability-graph.html",
+"ut": "Traceability and distance",
+"aliases": [
+"internal traceability"
+],
+"auto": true
+},
+{
+"id": "g-indegree",
+"term": "In-degree",
+"full": "",
+"def": "Number of edges ending at a node. In impact graphs, the nodes it depends on.",
+"u": "traceability-graph.html",
+"ut": "Traceability and distance",
+"aliases": [
+"indegree"
+],
+"auto": true
+},
+{
+"id": "g-outdegree",
+"term": "Out-degree",
+"full": "",
+"def": "Number of edges starting at a node. In impact graphs, a measure of how many nodes are likely modified when it changes.",
+"u": "traceability-graph.html",
+"ut": "Traceability and distance",
+"aliases": [
+"outdegree"
+],
+"auto": true
+},
+{
+"id": "g-connectivity-matrix",
+"term": "Connectivity matrix",
+"full": "",
+"def": "A matrix with a mark in cell (i, j) when there is a direct edge from i to j.",
+"u": "traceability-graph.html",
+"ut": "Traceability and distance",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-distance-based",
+"term": "Distance-based approach",
+"full": "",
+"def": "Impact analysis that leaves out objects farther than a threshold distance from the changed one.",
+"u": "traceability-graph.html",
+"ut": "Traceability and distance",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-call-graph",
+"term": "Call graph",
+"full": "",
+"def": "A directed graph where an edge A → B means function A may invoke B.",
+"u": "call-graph-impact.html",
+"ut": "Call graphs and execution traces",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-execution-trace",
+"term": "Execution trace",
+"full": "",
+"def": "The sequence of nodes (or functions) traversed when a program runs on a test.",
+"u": "call-graph-impact.html",
+"ut": "Call graphs and execution traces",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-cfg",
+"term": "Control flow graph",
+"full": "CFG",
+"def": "A graph G = (N, E) whose nodes are statements or blocks and whose edges are possible transfers of control.",
+"u": "graphs-and-cfg.html",
+"ut": "Graphs and control flow graphs",
+"aliases": [
+"CFG",
+"flow graph"
+],
+"auto": true
+},
+{
+"id": "g-predicate-node",
+"term": "Predicate node",
+"full": "",
+"def": "A node containing a condition (if, while …).",
+"u": "graphs-and-cfg.html",
+"ut": "Graphs and control flow graphs",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-cycle",
+"term": "Cycle",
+"full": "",
+"def": "A path whose first and last nodes are the same.",
+"u": "graphs-and-cfg.html",
+"ut": "Graphs and control flow graphs",
+"aliases": [],
+"auto": false
+},
+{
+"id": "g-source-sink",
+"term": "Source and sink",
+"full": "",
+"def": "A source has indegree 0; a sink has outdegree 0.",
+"u": "graphs-and-cfg.html",
+"ut": "Graphs and control flow graphs",
+"aliases": [],
+"auto": false
+},
+{
+"id": "g-cyclomatic",
+"term": "Cyclomatic complexity",
+"full": "",
+"def": "V(G) = E − N + 2 = P + 1 = number of regions: the number of independent paths in a flow graph.",
+"u": "cyclomatic-paths.html",
+"ut": "Cyclomatic complexity and paths",
+"aliases": [
+"V(G)"
+],
+"auto": true
+},
+{
+"id": "g-independent-path",
+"term": "Independent path",
+"full": "",
+"def": "A path that introduces at least one new edge not in the previously chosen paths.",
+"u": "cyclomatic-paths.html",
+"ut": "Cyclomatic complexity and paths",
+"aliases": [
+"distinct path"
+],
+"auto": true
+},
+{
+"id": "g-basic-set",
+"term": "Basic set",
+"full": "",
+"def": "A set of V(G) independent paths. Testing them covers every statement and takes every condition both ways. Not unique.",
+"u": "cyclomatic-paths.html",
+"ut": "Cyclomatic complexity and paths",
+"aliases": [
+"basic set of paths"
+],
+"auto": true
+},
+{
+"id": "g-slice",
+"term": "Program slice",
+"full": "",
+"def": "The statements of a program relevant to the value of a variable at a point, obtained by deleting other statements.",
+"u": "slicing-basics.html",
+"ut": "What slicing is",
+"aliases": [
+"slicing",
+"slice"
+],
+"auto": true
+},
+{
+"id": "g-slicing-criterion",
+"term": "Slicing criterion",
+"full": "",
+"def": "⟨s, v⟩ for static slicing (statement and variable); ⟨i, p, v⟩ for dynamic slicing (input, point, variable).",
+"u": "slicing-basics.html",
+"ut": "What slicing is",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-backward-slice",
+"term": "Backward slice",
+"full": "",
+"def": "All statements that may affect the value of the criterion variable at the criterion point.",
+"u": "static-slicing.html",
+"ut": "Static slicing and the PDG",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-forward-slice",
+"term": "Forward slice",
+"full": "",
+"def": "All statements that may be affected by the value of the criterion variable at the criterion point.",
+"u": "static-slicing.html",
+"ut": "Static slicing and the PDG",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-static-slice",
+"term": "Static slice",
+"full": "",
+"def": "A slice computed from the code without running it; valid for all inputs.",
+"u": "static-slicing.html",
+"ut": "Static slicing and the PDG",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-dynamic-slice",
+"term": "Dynamic slice",
+"full": "",
+"def": "A slice computed for one particular input and execution.",
+"u": "dynamic-slicing.html",
+"ut": "Dynamic slicing",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-pdg",
+"term": "Program dependence graph",
+"full": "PDG",
+"def": "A graph of statements with control-dependence and data-dependence edges, used for slicing.",
+"u": "static-slicing.html",
+"ut": "Static slicing and the PDG",
+"aliases": [
+"PDG"
+],
+"auto": true
+},
+{
+"id": "g-data-dependence",
+"term": "Data dependence",
+"full": "",
+"def": "A definition of v at one statement reaches a use of v at another.",
+"u": "static-slicing.html",
+"ut": "Static slicing and the PDG",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-control-dependence",
+"term": "Control dependence",
+"full": "",
+"def": "A predicate decides whether another statement executes.",
+"u": "static-slicing.html",
+"ut": "Static slicing and the PDG",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-regression-testing",
+"term": "Regression testing",
+"full": "",
+"def": "Re-running tests to check that previously working software still works after a change.",
+"u": "regression-basics.html",
+"ut": "Regression testing and test selection",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-test-all",
+"term": "Test-all approach",
+"full": "",
+"def": "Re-run every valid test from the previous version plus the new ones.",
+"u": "regression-basics.html",
+"ut": "Regression testing and test selection",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-test-selection",
+"term": "Test selection",
+"full": "",
+"def": "Choosing a subset Tr of the tests so that passing Tr shows the carried-over functionality is intact.",
+"u": "regression-basics.html",
+"ut": "Regression testing and test selection",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-obsolete-test",
+"term": "Obsolete test",
+"full": "",
+"def": "A test no longer valid for the modified program. Finding them is test revalidation.",
+"u": "regression-basics.html",
+"ut": "Regression testing and test selection",
+"aliases": [
+"test revalidation"
+],
+"auto": true
+},
+{
+"id": "g-test-vector",
+"term": "Test vector",
+"full": "",
+"def": "test(n): the set of tests that traverse node n of the CFG.",
+"u": "select-tests.html",
+"ut": "The SelectTests method",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-syntax-tree",
+"term": "Syntax tree",
+"full": "",
+"def": "A tree representing the structure of the code in a CFG node, used to compare nodes of P and P′.",
+"u": "select-tests.html",
+"ut": "The SelectTests method",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-selecttests",
+"term": "SelectTests",
+"full": "",
+"def": "Procedure that walks the CFGs of P and P′ in parallel and selects the tests through every node that differs.",
+"u": "select-tests.html",
+"ut": "The SelectTests method",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-refactoring",
+"term": "Refactoring",
+"full": "",
+"def": "Improving internal structure without changing external behaviour.",
+"u": "refactoring-basics.html",
+"ut": "Refactoring and code smells",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-code-smell",
+"term": "Code smell",
+"full": "",
+"def": "A symptom in source code that possibly indicates a deeper problem.",
+"u": "refactoring-basics.html",
+"ut": "Refactoring and code smells",
+"aliases": [
+"smell",
+"smells"
+],
+"auto": true
+},
+{
+"id": "g-shotgun",
+"term": "Shotgun surgery",
+"full": "",
+"def": "A smell: one change forces many small changes in many classes.",
+"u": "refactoring-basics.html",
+"ut": "Refactoring and code smells",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-refused-bequest",
+"term": "Refused bequest",
+"full": "",
+"def": "A smell: a subclass does not use much of what it inherits.",
+"u": "refactoring-basics.html",
+"ut": "Refactoring and code smells",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-robustness",
+"term": "Robustness",
+"full": "",
+"def": "How well a system copes with invalid input or unexpected interaction.",
+"u": "refactoring-basics.html",
+"ut": "Refactoring and code smells",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-extract-class",
+"term": "Extract class",
+"full": "",
+"def": "Split one class into two to give each a single responsibility.",
+"u": "refactoring-catalogue.html",
+"ut": "Types of refactoring",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-pull-up",
+"term": "Pull up method",
+"full": "",
+"def": "Move identical methods of subclasses up into the superclass.",
+"u": "refactoring-catalogue.html",
+"ut": "Types of refactoring",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-push-down",
+"term": "Push down method",
+"full": "",
+"def": "Move behaviour used by only some subclasses down into them.",
+"u": "refactoring-catalogue.html",
+"ut": "Types of refactoring",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-encapsulate-field",
+"term": "Encapsulate field",
+"full": "",
+"def": "Make a field private and provide get and set methods.",
+"u": "refactoring-catalogue.html",
+"ut": "Types of refactoring",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-smi",
+"term": "Software Maturity Index",
+"full": "SMI",
+"def": "[MT − (Fa + Fc + Fd)] / MT: how stable a release is. Near 1 means stable.",
+"u": "maintenance-cost.html",
+"ut": "Maintenance cost: COCOMO II and SMI",
+"aliases": [
+"SMI"
+],
+"auto": true
+},
+{
+"id": "g-cocomo",
+"term": "COCOMO II",
+"full": "",
+"def": "A cost model: effort = A × Size^E × ∏ EM, with E = B + 0.01 Σ SF.",
+"u": "maintenance-cost.html",
+"ut": "Maintenance cost: COCOMO II and SMI",
+"aliases": [
+"COCOMO"
+],
+"auto": true
+},
+{
+"id": "g-mcf",
+"term": "Maintenance change factor",
+"full": "MCF",
+"def": "(size added + size modified) / base code size.",
+"u": "maintenance-cost.html",
+"ut": "Maintenance cost: COCOMO II and SMI",
+"aliases": [
+"MCF"
+],
+"auto": true
+},
+{
+"id": "g-maf",
+"term": "Maintenance adjustment factor",
+"full": "MAF",
+"def": "1 + (SU / 100) × UNFM. Adjusts maintenance size for understanding and familiarity.",
+"u": "maintenance-cost.html",
+"ut": "Maintenance cost: COCOMO II and SMI",
+"aliases": [
+"MAF"
+],
+"auto": true
+},
+{
+"id": "g-scale-factor",
+"term": "Scale factor",
+"full": "SF",
+"def": "One of five COCOMO II ratings (PREC, FLEX, RESL, TEAM, PMAT) that set the exponent E.",
+"u": "maintenance-cost.html",
+"ut": "Maintenance cost: COCOMO II and SMI",
+"aliases": [
+"scale factors"
+],
+"auto": true
+},
+{
+"id": "g-effort-multiplier",
+"term": "Effort multiplier",
+"full": "EM",
+"def": "A COCOMO II rating that scales effort; nominal = 1.00. Multipliers are multiplied together.",
+"u": "maintenance-cost.html",
+"ut": "Maintenance cost: COCOMO II and SMI",
+"aliases": [
+"effort multipliers"
+],
+"auto": true
+},
+{
+"id": "g-legacy",
+"term": "Legacy system",
+"full": "",
+"def": "An old system that is still business critical.",
+"u": "legacy-systems.html",
+"ut": "Legacy systems",
+"aliases": [
+"legacy systems"
+],
+"auto": true
+},
+{
+"id": "g-reengineering",
+"term": "Re-engineering",
+"full": "",
+"def": "Restructuring or rewriting part or all of a system without changing its functionality.",
+"u": "reengineering.html",
+"ut": "Re-engineering",
+"aliases": [
+"re-engineering"
+],
+"auto": true
+},
+{
+"id": "g-reverse-eng",
+"term": "Reverse engineering",
+"full": "",
+"def": "Analysing code to recover its design and specification.",
+"u": "reengineering.html",
+"ut": "Re-engineering",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-forward-eng",
+"term": "Forward engineering",
+"full": "",
+"def": "Developing a system from requirements through design to code.",
+"u": "reengineering.html",
+"ut": "Re-engineering",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-data-reeng",
+"term": "Data re-engineering",
+"full": "",
+"def": "Cleaning and restructuring the data used by a system.",
+"u": "reengineering.html",
+"ut": "Re-engineering",
+"aliases": [],
+"auto": true
+}
+]

@@ -1,0 +1,46 @@
+<!--meta {"lede": "Changing code you did not write, with little documentation, is slow and risky. That is why maintenance costs more than the same change made during development.", "read": 6, "level": 1, "source": "Ch. 1", "ghost": "$"} -->
+<section data-title="Why it matters" class="why-blk">
+<ul class="why"><li><span>Decisions such as <i>fix it, keep maintaining it, or start again?</i> rest on understanding these costs.</span></li><li><span>The cost factors (team stability, staff skills, program age) are standard exam questions.</span></li></ul>
+</section>
+<section data-title="Technical difficulties">
+<ul>
+<li>Tracing changes through the versions of the software.</li><li>Reading someone else's code.</li><li>Understanding a system without documentation.</li>
+<li>Changing code without a modification strategy.</li><li>Repairs and enhancements often <b>inject new bugs</b> that must be repaired later.</li></ul>
+<p>Comments help. All of it needs time, effort and resources.</p>
+</section>
+<section data-title="Problems in managing maintenance">
+<ul><li>Changing priorities.</li><li>Inadequate testing methods.</li><li>Performance measurement difficulties.</li>
+<li>System documentation incomplete or missing.</li><li>Maintenance occurs as a group of <b>many small projects</b>, not one big one.</li></ul>
+</section>
+<section data-title="Decision theory">
+<p>In maintenance you keep having to decide:</p><ul><li>Do we have to fix this error?</li><li>Should we continue maintaining the existing system?</li><li>Should we start development again from scratch?</li></ul><p class="view">The last two are the legacy-system decisions you will meet again in the Legacy systems page.</p>
+</section>
+<section data-title="Maintenance cost">
+
+<p>The relative cost of maintenance and new development differs from one application domain to another. It is usually cost effective to invest effort in design and implementation to <b>reduce the cost of future change</b>.</p>
+<p>Adding functionality after delivery is expensive because you must first spend time learning the system and analysing the impact of the change. Precise specification, object-oriented development and configuration management all reduce maintenance cost.</p>
+<div class="tip"><p><b>Worked idea (slide notes).</b> For System 1, an extra $25,000 of development cost spent on maintainability saves $100,000 of maintenance cost over the system's life. Understanding, analysis and testing all get cheaper.</p></div>
+</section>
+<section data-title="Maintenance cost factors">
+<div class="tbl-wrap"><table><thead><tr><th>Factor</th><th>Why it matters</th></tr></thead><tbody><tr><td><b>Team stability</b></td><td>Costs fall when the same staff keep maintaining the system. After delivery the development team usually breaks up and the new team does not know the design decisions.</td></tr><tr><td><b>Staff skills</b></td><td>Maintenance staff are often inexperienced and new to the domain. Maintenance has a poor image and goes to junior staff. Old systems may use obsolete languages.</td></tr><tr><td><b>Program age and structure</b></td><td>Each change degrades the structure. Older programs are harder to understand and change, and documentation may be lost or inconsistent.</td></tr></tbody></table></div><p class="ex">There is also a contract effect: maintenance is often a separate contract, possibly with another company, so nobody has an incentive to write maintainable software.</p>
+</section>
+<section data-title="Common mistakes">
+<div class="mist"><div><p><b>Saying maintenance is cheap because the code already exists.</b> Understanding old code and its impact is what makes later change expensive.</p></div><div><p><b>Forgetting the people factors.</b> Team stability and skills are cost factors just like program age.</p></div></div>
+</section>
+<section data-title="Practice" data-kind="practice">
+<div class="q"><span class="qn">Q4</span><span class="tag">cost factors</span>
+<p>Name the three maintenance cost factors from the lecture and give a one-line reason for each.</p>
+<details><summary>Answer</summary><div class="ans"><p>Team stability (same staff know the system), staff skills (juniors, domain knowledge, obsolete languages), program age and structure (structure degrades with every change).</p></div></details>
+</div>
+<div class="q"><span class="qn">Q5</span><span class="tag">saving</span>
+<p>Spending an extra $25,000 in development saves $100,000 in maintenance. What is the net saving over the life of the system?</p>
+<details><summary>Answer</summary><div class="ans"><p>$100,000 − $25,000 = $75,000.</p><p class="final">$75,000</p></div></details>
+</div>
+
+</section>
+<section data-title="Check yourself" data-kind="quiz">
+<div class="quiz" data-quiz='[{"q": "Which is a cost factor?", "o": ["Team stability", "Number of screens", "Font size"], "a": 0, "w": "Along with staff skills and program age."}, {"q": "Why is adding functionality after delivery costly?", "o": ["You must learn the system and analyse impact first", "The code is always larger", "Testing is not needed"], "a": 0, "w": "Learning and impact analysis come first."}]'></div>
+</section>
+<section data-title="Sources" class="deep" data-kind="sources">
+<ul><li>Course slides, Chapter 1.</li><li>I. Sommerville, <i>Software Engineering</i>, chapter on software evolution.</li></ul>
+</section>

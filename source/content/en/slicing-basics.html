@@ -1,0 +1,30 @@
+<!--meta {"lede": "A <b>slice</b> is the part of a program that matters for one variable at one place. Slicing answers questions such as <i>what affects this value?</i> and <i>what does this change affect?</i>", "read": 6, "level": 2, "source": "Ch. 4", "ghost": "S"} -->
+<section data-title="Why it matters" class="why-blk">
+<ul class="why"><li><span>Large programs are hard to understand, maintain and test. Slicing reduces the amount of code you need to look at.</span></li><li><span>It helps debugging, and limits regression testing to tests that exercise the changed code.</span></li><li><span>Unlike most methods, slicing is applied to programs <b>after</b> they are written, so it is a maintenance tool (mainly corrective).</span></li></ul>
+</section>
+<section data-title="Questions a maintainer asks">
+<ul><li>If I change this statement, what pieces of the program are going to be affected?</li><li>Where are the values that flow into this statement coming from?</li><li>How can I limit the functionality to only what I need?</li></ul>
+</section>
+<section data-title="Definition">
+
+<p>A <b>program slice</b> is a decomposition technique that extracts the statements relevant to a particular computation. It is defined by a <b>slicing criterion</b>:</p><div class="rule"><div class="eq">criterion = ⟨ s, v ⟩</div><div class="terms"><div><var>s</var>a location: statement (line) number</div><div><var>v</var>a variable (or a set of variables)</div></div></div><p>All statements affecting, or affected by, the variables in the criterion become part of the slice. A slice S(s, v) must satisfy three conditions:</p><ol><li>It is obtained from the program P by <b>deleting statements</b> from P.</li><li>It is <b>syntactically correct</b>.</li><li>For every execution of P, the value of v just before location s in S equals the value of v just before s in P.</li></ol>
+</section>
+<section data-title="Kinds of slicing">
+<div class="tbl-wrap"><table><thead><tr><th></th><th>Backward</th><th>Forward</th></tr></thead><tbody><tr><td>Question</td><td>Which statements <b>affect</b> the criterion?</td><td>Which statements will be <b>affected by</b> the criterion?</td></tr><tr><td>Result</td><td>Executable program (in backward slicing)</td><td>Not always executable</td></tr><tr><td>Typical use</td><td>Debugging</td><td>Impact of a change</td></tr></tbody></table></div><div class="tbl-wrap"><table><thead><tr><th></th><th>Static</th><th>Dynamic</th></tr></thead><tbody><tr><td>Based on</td><td>The code as written, without running it: valid for all inputs</td><td>A particular execution: one input</td></tr><tr><td>Criterion</td><td>⟨line, variable⟩</td><td>⟨input, line, variable⟩</td></tr><tr><td>Result</td><td>Larger, safe for every input</td><td>Smaller, easier to localise a bug</td></tr></tbody></table></div>
+</section>
+<section data-title="Common mistakes">
+<div class="mist"><div><p><b>Forgetting which way backward goes.</b> Backward looks <b>toward the start</b> of the program for causes. Forward looks <b>toward the end</b> for effects.</p></div><div><p><b>Confusing static and dynamic.</b> Static needs no input. Dynamic needs a specific input and an execution.</p></div></div>
+</section>
+<section data-title="Practice" data-kind="practice">
+<div class="q"><span class="qn">Q1</span><span class="tag">choose the slice</span>
+<p>(a) A variable has the wrong value at line 40 and you want the lines responsible. (b) You are changing line 12 and want the lines that may be affected. Which slice for each?</p>
+<details><summary>Answer</summary><div class="ans"><p>(a) backward slice on ⟨40, v⟩. (b) forward slice on the variable defined at line 12.</p></div></details>
+</div>
+
+</section>
+<section data-title="Check yourself" data-kind="quiz">
+<div class="quiz" data-quiz='[{"q": "Slicing criterion ⟨s, v⟩ means…", "o": ["a line and a variable", "an input and a line", "two variables"], "a": 0, "w": "Static slicing needs a location and a variable."}, {"q": "Slicing is mainly used for…", "o": ["corrective maintenance", "requirements", "design"], "a": 0, "w": "Debugging after the code exists."}]'></div>
+</section>
+<section data-title="Sources" class="deep" data-kind="sources">
+<ul><li>Course slides, Chapter 4: Program Slicing.</li><li>M. Weiser, "Program Slicing", IEEE TSE, 1984.</li></ul>
+</section>

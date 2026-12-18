@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regression testing and test selection · Software Maintenance &amp; Re-engineering: a study guide</title>
+<meta name="description" content="After you change a program, re-run tests to confirm the old behaviour still works. The question is which tests to run when you cannot run them all.">
+<meta name="claude:search" content="A free study guide to software maintenance and re-engineering with one page per topic: impact analysis, control flow graphs, program slicing, regression testing, refactoring, maintenance cost and legacy systems, with worked examples, common mistakes, practice and a glossary. Minimal off-white design, like a modern textbook.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Math&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Maintenance.guide">
+<meta property="og:title" content="Regression testing and test selection · Software Maintenance &amp; Re-engineering: a study guide">
+<meta property="og:description" content="After you change a program, re-run tests to confirm the old behaviour still works. The question is which tests to run when you cannot run them all.">
+<meta property="og:image" content="https://ahmadrob.github.io/maintenance-guide/assets/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Maintenance.guide: Software maintenance, simply. A free study guide for Software Maintenance &amp; Re-engineering at ASU.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f7f6f3">
+<link rel="stylesheet" href="assets/site.css?v=3">
+<script>try{var t=localStorage.getItem('mg-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script><script>try{if(localStorage.getItem('mg-side')==='1')document.documentElement.classList.add('side-hidden')}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M1 1 L11 6 L1 11 Z" fill="var(--card)" stroke="var(--ink)" stroke-width="1.5"/></marker>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="var(--ink)" stroke-width="1.8"/></marker>
+<marker id="arrB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="var(--blue)" stroke-width="1.8"/></marker>
+<marker id="dia" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="12" markerHeight="9" orient="auto"><path d="M1 5 L7 1 L13 5 L7 9 Z" fill="var(--card)" stroke="var(--ink)" stroke-width="1.4"/></marker>
+</defs></svg>
+<div class="ruler" aria-hidden="true"><i id="prog"></i></div>
+<header class="top">
+  <button class="iconbtn menu-btn" id="menuBtn" aria-label="Open topics" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+  <a class="brand" href="index.html"><b>Maintenance<em>.</em>guide</b><span class="mono">software maintenance, simply</span></a>
+  <nav class="topnav" aria-label="Guide pages"><a href="glossary.html">Glossary</a><a href="formulas.html">Formulas</a><a href="practice.html">Practice</a><a href="flashcards.html">Flashcards</a></nav>
+  <div class="search" role="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search topics and terms…" autocomplete="off" aria-label="Search the guide"><div class="results" id="res"></div></div>
+  <button class="iconbtn" id="theme" aria-label="Switch light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></button>
+</header>
+<div class="scrim" id="scrim"></div>
+<div class="shell has-toc">
+  <nav class="side" id="side" aria-label="All topics"><div class="side-links"><a href="index.html">Home</a><a href="glossary.html">Glossary</a><a href="formulas.html">Formulas</a><a href="practice.html">Practice</a><a href="flashcards.html">Flashcards</a></div><div class="part"><h4><span class="mono">Part 1</span>Maintenance fundamentals</h4><ul><li><a href="maintenance-basics.html">What maintenance is</a></li><li><a href="maintenance-problems.html">Why maintenance is hard and costly</a></li><li><a href="lehmans-laws.html">Lehman's laws</a></li><li><a href="maintenance-process.html">The seven-step process</a></li></ul></div><div class="part"><h4><span class="mono">Part 2</span>Impact analysis</h4><ul><li><a href="impact-analysis.html">Impact analysis and its sets</a></li><li><a href="impact-metrics.html">Impact analysis metrics</a></li><li><a href="traceability-graph.html">Traceability and distance</a></li><li><a href="call-graph-impact.html">Call graphs and execution traces</a></li></ul></div><div class="part"><h4><span class="mono">Part 3</span>Program static analysis</h4><ul><li><a href="graphs-and-cfg.html">Graphs and control flow graphs</a></li><li><a href="cyclomatic-paths.html">Cyclomatic complexity and paths</a></li></ul></div><div class="part"><h4><span class="mono">Part 4</span>Program slicing</h4><ul><li><a href="slicing-basics.html">What slicing is</a></li><li><a href="static-slicing.html">Static slicing and the PDG</a></li><li><a href="dynamic-slicing.html">Dynamic slicing</a></li></ul></div><div class="part"><h4><span class="mono">Part 5</span>Regression testing</h4><ul><li><a href="regression-basics.html" aria-current="page">Regression testing and test selection</a></li><li><a href="select-tests.html">The SelectTests method</a></li></ul></div><div class="part"><h4><span class="mono">Part 6</span>Code refactoring</h4><ul><li><a href="refactoring-basics.html">Refactoring and code smells</a></li><li><a href="refactoring-catalogue.html">Types of refactoring</a></li></ul></div><div class="part"><h4><span class="mono">Part 7</span>Cost, legacy systems and re-engineering</h4><ul><li><a href="maintenance-cost.html">Maintenance cost: COCOMO II and SMI</a></li><li><a href="legacy-systems.html">Legacy systems</a></li><li><a href="reengineering.html">Re-engineering</a></li></ul></div><p class="note">Based on the course <b>1302485 Software Maintenance & Re-engineering</b> taught by <b>Dr. Suhair Alhaj Hassan</b> at Applied Science Private University (ASU), Amman. Prepared by Ahmed Abu Alrob.</p></nav>
+  <main id="main" tabindex="-1"><div class="col"><div class="hero"><div class="ghost" aria-hidden="true">T′</div><div class="crumb"><span class="mono">Part 5</span><span class="mono">Regression testing</span></div><h1>Regression testing and test selection</h1><p class="lede">After you change a program, <b>re-run tests</b> to confirm the old behaviour still works. The question is which tests to run when you cannot run them all.</p><div class="meta"><span class="mono">≈ 7 min read</span><span class="mono dots" aria-label="Difficulty 2 of 3"><i class="f"></i><i class="f"></i><i class=""></i> difficulty</span><span class="mono">Ch. 6 · Mathur</span></div><div class="layers" role="group" aria-label="Reading depth"><button type="button" id="lvQuick" aria-pressed="false">Quick revision</button><button type="button" id="lvFull" aria-pressed="true">Full guide</button></div></div><section class="blk reveal why-blk deep" id="why-it-matters"><div class="sh"><span class="mono">01</span><h2>Why it matters</h2></div>
+<ul class="why"><li><span>Maintenance changes inject new bugs (a known difficulty). <dfn data-g="g-regression-testing">Regression testing</dfn> is how you catch them.</span></li><li><span>Test-all vs <dfn data-g="g-test-selection">test selection</dfn>, and the definition of Tr, are standard exam questions.</span></li></ul>
+</section><section class="blk reveal" id="what-regression-testing-is"><div class="sh"><span class="mono">02</span><h2>What regression testing is</h2></div>
+<p><b>Regression testing</b> re-runs tests to ensure that previously developed and tested software still performs after a change. Step 6 of the maintenance process is regression testing: existing tests plus new tests for the change, compared against the previous results.</p>
+</section><section class="blk reveal" id="idea-1-the-test-all-approach"><div class="sh"><span class="mono">03</span><h2>Idea 1: the test-all approach</h2></div>
+<div class="tbl-wrap"><table><thead><tr><th>Strength</th><th>Limitation</th></tr></thead><tbody><tr><td>You are certain the new version passes <b>every</b> test written for the old version and every new test.</td><td>Needs resources and time. If a deadline or a limited budget makes running everything impossible, you cannot use it.</td></tr></tbody></table></div><p class="ex">It is the best option when you can afford it. The rest of this chapter is about what to do when you cannot.</p>
+</section><section class="blk reveal" id="idea-2-test-selection"><div class="sh"><span class="mono">04</span><h2>Idea 2: test selection</h2></div>
+
+<p class="ex">Select a subset <b>T<sub>r</sub></b> of the original test set T so that a successful run of the modified program P′ on T<sub>r</sub> implies that all the functionality carried over from P to P′ is intact.</p><div class="tip"><p><b>Goal:</b> find T<sub>r</sub> ⊆ T such that if P′ passes T<sub>r</sub>, the modified or new code in P′ has not broken the code carried over from P.</p></div><p class="ex">Some tests become <b>obsolete</b> when P changes into P′. They are not included in T<sub>r</sub>. Finding them is called <b><dfn data-g="g-obsolete-test">test revalidation</dfn></b>. The set of tests still valid for P′ is T<sub>no</sub>.</p><p class="ex">T<sub>r</sub> can be found by several methods. The chapter names <b>test minimization</b> (drop redundant tests) and <b>test prioritization</b> (run the most valuable tests first), and then develops one selection method, <dfn data-g="g-selecttests">SelectTests</dfn>.</p>
+</section><section class="blk reveal" id="the-regression-test-process"><div class="sh"><span class="mono">05</span><h2>The regression test process</h2></div>
+<ol class="flow"><li><b>Test selection</b></li><li>Test setup</li><li>Test sequencing</li><li>Test execution</li><li>Output analysis</li><li>Error correction</li></ol><p class="ex">This chapter is about the first step: how to select tests.</p>
+</section><section class="blk reveal" id="common-mistakes"><div class="sh"><span class="mono">06</span><h2>Common mistakes</h2></div>
+<div class="mist"><div><p><b>Treating test selection as skipping tests at random.</b> The aim is a subset that gives the same assurance for the changed program, not a smaller guess.</p></div><div><p><b>Re-running obsolete tests.</b> A test that is no longer valid for P′ must be removed (revalidation), not run.</p></div></div>
+</section><section class="blk reveal deep" id="practice"><div class="sh"><span class="mono">07</span><h2>Practice</h2><span class="toolbar" style="margin:0 0 0 auto"><button class="chip" type="button" data-open-all="1">Show all answers</button><button class="chip" type="button" data-open-all="0">Hide all</button></span></div>
+<div class="q"><span class="qn">Q1</span><span class="tag">test-all</span>
+<p class="ex">Give one strength and one limitation of the <dfn data-g="g-test-all">test-all approach</dfn>.</p>
+<details><summary>Answer</summary><div class="ans"><p class="ex">Strength: complete assurance the new version passes all old and new tests. Limitation: it may be too expensive or too slow to run within a deadline.</p></div></details>
+</div>
+<div class="q"><span class="qn">Q2</span><span class="tag">what is Tr</span>
+<p class="ex">Define the regression test selection problem in one sentence, and say what is meant by an obsolete test.</p>
+<details><summary>Answer</summary><div class="ans"><p class="ex">Find Tr ⊆ T such that successfully running P′ on Tr shows the modified or new code has not broken what was carried over from P. An obsolete test is one that is no longer valid for P′; identifying it is test revalidation.</p></div></details>
+</div>
+
+</section><section class="blk reveal deep" id="check-yourself"><div class="sh"><span class="mono">08</span><h2>Check yourself</h2><span class="score"></span></div>
+<div class="quiz" data-quiz='[{"q": "Tr is…", "o": ["a subset of the original tests", "all new tests only", "a list of bugs"], "a": 0, "w": "Selected from T."}, {"q": "Test revalidation means…", "o": ["identifying obsolete tests", "running the test-all approach", "fixing errors"], "a": 0, "w": "Find tests no longer valid for P′."}]'></div>
+</section><section class="blk reveal deep" id="sources"><div class="sh"><span class="mono">09</span><h2>Sources</h2></div>
+<ul><li>Course slides, Chapter 6 (after A. Mathur, <i>Foundations of Software Testing</i>, 2009).</li></ul>
+</section><nav class="pager" aria-label="Previous and next topic"><a href="dynamic-slicing.html"><span class="mono">← Previous</span><b>Dynamic slicing</b></a><a class="nx" href="select-tests.html"><span class="mono">Next →</span><b>The SelectTests method</b></a></nav><footer class="foot"><p class="credit">Based on the course <b>1302485 Software Maintenance & Re-engineering</b> taught by <b>Dr. Suhair Alhaj Hassan</b> at Applied Science Private University (ASU), Amman. Prepared by Ahmed Abu Alrob.</p><div class="links"><a href="index.html">Maintenance.guide</a><a href="glossary.html">Glossary</a><a href="formulas.html">Formulas</a><a href="practice.html">Practice</a><a href="about.html">About</a></div></footer></div></main>
+  <aside class="toc" id="toc" aria-label="On this page"><div class="mono" style="margin-bottom:10px">On this page</div><a href="#why-it-matters" class=deep>Why it matters</a><a href="#what-regression-testing-is">What regression testing is</a><a href="#idea-1-the-test-all-approach">Idea 1: the test-all approach</a><a href="#idea-2-test-selection">Idea 2: test selection</a><a href="#the-regression-test-process">The regression test process</a><a href="#common-mistakes">Common mistakes</a><a href="#practice" class=deep>Practice</a><a href="#check-yourself" class=deep>Check yourself</a><a href="#sources" class=deep>Sources</a></aside>
+</div>
+<script>window.MG={base:"",lang:"en",t:{"more": "More", "right": "Correct.", "wrong": "Not quite.", "noHits": "No match for “%s”.", "k_topic": "TOPIC", "k_section": "SECTION", "k_term": "TERM", "k_page": "PAGE"}}</script>
+<script src="assets/data.en.js?v=3"></script>
+<script src="assets/site.js?v=3"></script>
+</body>
+</html>

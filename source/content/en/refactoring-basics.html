@@ -1,0 +1,48 @@
+<!--meta {"lede": "<b>Refactoring</b> improves the internal structure of code <b>without changing what it does</b>. It is an investment: a little effort now, easier change later.", "read": 8, "level": 1, "source": "Ch. 5 · Fowler", "ghost": "R"} -->
+<section data-title="Why it matters" class="why-blk">
+<ul class="why"><li><span>Refactoring is the standard example of preventive maintenance.</span></li><li><span>You must tell refactoring apart from adding features, debugging and rewriting, and recognise common code smells.</span></li></ul>
+</section>
+<section data-title="What refactoring is">
+
+<p><b>Refactoring</b> is improving a piece of software's internal structure without altering its external behaviour. It costs time now and pays back over the long term: it is a long-term investment in the overall quality of the system. It is preventive maintenance, used to fix spaghetti code and improve structure.</p>
+<p>Refactoring is <b>not</b>: adding features, debugging code, or rewriting code.</p>
+<p>Why do it? Source code is restructured to improve non-functional qualities: readability, extensibility, maintainability and modularity. Informally it makes software <b>easier to understand, easier to change, easier to document</b>, and <b>less susceptible to faults</b> when changes are made.</p>
+</section>
+<section data-title="When to refactor">
+<p>Refactor when you identify an area of the system that:</p><ul><li>is not well designed,</li><li>is not thoroughly tested but seems to work so far, and</li><li>now needs new features to be added.</li></ul>
+</section>
+<section data-title="Effects on quality">
+<div class="tbl-wrap"><table><thead><tr><th>Internal qualities</th><th>External qualities</th></tr></thead><tbody><tr><td>size, complexity, coupling, cohesion, testability</td><td>performance, reusability, maintainability, extensibility, robustness, scalability</td></tr></tbody></table></div><p class="ex">Refactoring affects both. <b>Robustness</b> is how well a system copes with invalid inputs or unexpected user interaction: a robust system keeps working correctly in the face of them.</p>
+</section>
+<section data-title="Code smells: what to refactor">
+
+<p>A <b>code smell</b> is any symptom in source code that possibly indicates a deeper problem. Smells show you what to refactor. The lecture's catalogue:</p>
+<div class="smells"><span class="chip">Duplicated code</span> <span class="chip">Long method</span> <span class="chip">Large class</span> <span class="chip">Long parameter list</span> <span class="chip">Divergent change</span> <span class="chip">Shotgun surgery</span> <span class="chip">Feature envy</span> <span class="chip">Data clumps</span> <span class="chip">Primitive obsession</span> <span class="chip">Switch statements</span> <span class="chip">Parallel inheritance hierarchies</span> <span class="chip">Lazy class</span> <span class="chip">Speculative generality</span> <span class="chip">Temporary field</span> <span class="chip">Message chains</span> <span class="chip">Middleman</span> <span class="chip">Inappropriate intimacy</span> <span class="chip">Alternative classes with different interfaces</span> <span class="chip">Incomplete library class</span> <span class="chip">Data class</span> <span class="chip">Refused bequest</span> <span class="chip">Comments</span> </div>
+<p>Examples to know: <b>shotgun surgery</b> (one change forces changes in many places), <b>refused bequest</b> (a subclass does not use much of what it inherits), <b>divergent change</b> (one class changes for many different reasons), <b>feature envy</b> (a method uses another class's data more than its own).</p>
+</section>
+<section data-title="Signs you should refactor" class="deep">
+<ul><li>code is duplicated</li><li>a routine is too long</li><li>a loop is too long or deeply nested</li><li>a class has poor cohesion</li><li>a class uses too much coupling</li><li>inconsistent level of abstraction</li><li>too many parameters</li><li>a change in one place forces changes elsewhere (compartmentalise changes)</li><li>you must modify an inheritance hierarchy in parallel</li><li>related data should be grouped into a class</li><li>data that should be private is poorly encapsulated</li><li>a weak subclass does not use its inherited functionality</li><li>a class contains unused code</li></ul>
+</section>
+<section data-title="Tool support" class="deep">
+<p>Eclipse, Visual Studio and NetBeans support: renaming variables, methods and classes; extracting methods or constants; extracting redundant code snippets; changing a method signature; extracting an interface from a type; inlining methods; warnings about inconsistent parameters in method calls; and help with self-documenting code through auto-completion.</p>
+</section>
+<section data-title="Common mistakes">
+<div class="mist"><div><p><b>Calling any code change refactoring.</b> If behaviour changes, it is a new feature or a bug fix, not refactoring.</p></div><div><p><b>Refactoring without tests.</b> You need tests to prove the behaviour is unchanged. That is why regression testing follows every refactoring.</p></div><div><p><b>Calling it "rewriting".</b> Refactoring is a series of small, behaviour-preserving steps. Rewriting throws code away and starts again.</p></div></div>
+</section>
+<section data-title="Practice" data-kind="practice">
+<div class="q"><span class="qn">Q1</span><span class="tag">is it refactoring?</span>
+<p>Which of these is refactoring? (a) Renaming <code>getinvcdtlmt()</code> to <code>getInvoiceCreditLimit()</code>. (b) Adding a discount feature. (c) Fixing a crash. (d) Splitting a 300-line method into five methods with the same behaviour.</p>
+<details><summary>Answer</summary><div class="ans"><p>(a) and (d). Both change structure only. (b) is perfective, (c) is corrective.</p></div></details>
+</div>
+<div class="q"><span class="qn">Q2</span><span class="tag">name the smell</span>
+<p>Name the smell: (a) the same ten lines pasted in four classes; (b) adding one field forces edits in eleven classes; (c) a subclass ignores almost everything it inherits.</p>
+<details><summary>Answer</summary><div class="ans"><p>(a) Duplicated code. (b) Shotgun surgery. (c) Refused bequest.</p></div></details>
+</div>
+
+</section>
+<section data-title="Check yourself" data-kind="quiz">
+<div class="quiz" data-quiz='[{"q": "Refactoring changes…", "o": ["internal structure only", "external behaviour", "requirements"], "a": 0, "w": "Behaviour stays the same."}, {"q": "Refactoring is which type of maintenance?", "o": ["Preventive", "Corrective", "Adaptive"], "a": 0, "w": "It prepares for future change."}, {"q": "Changing one place forces changes in many others is…", "o": ["shotgun surgery", "lazy class", "data class"], "a": 0, "w": "A classic smell."}]'></div>
+</section>
+<section data-title="Sources" class="deep" data-kind="sources">
+<ul><li>Course slides, Chapter 5: Code Refactoring.</li><li>M. Fowler, <i>Refactoring: Improving the Design of Existing Code</i>, 1999.</li></ul>
+</section>

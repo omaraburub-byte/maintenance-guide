@@ -1,0 +1,30 @@
+<!--meta {"lede": "Every change request goes through the same seven steps, from being recorded to being released.", "read": 6, "level": 2, "source": "Ch. 1", "ghost": "7"} -->
+<section data-title="Why it matters" class="why-blk">
+<ul class="why"><li><span>The seven steps in order are a standard exam question.</span></li><li><span>It shows where impact analysis, regression testing and refactoring fit in the larger process.</span></li></ul>
+</section>
+<section data-title="The seven steps">
+<ol class="flow"><li><b>Change management</b></li><li><b>Impact analysis</b></li><li><b>System release planning</b></li><li><b>Design changes</b></li><li><b>Coding</b></li><li><b>Testing</b></li><li><b>System release</b></li></ol><p class="ex">A change request (CR) enters at step 1. Depending on its type it follows corrective (fault repair), adaptive (platform adaptation) or perfective (system enhancement) work.</p>
+</section>
+<section data-title="What each step does">
+<div class="tbl-wrap"><table><thead><tr><th>Step</th><th>Aim</th></tr></thead><tbody><tr><td>1 · Change management</td><td>Uniquely identify, describe and track the status of every requested change, in a change management tracking system such as Bugzilla. The record is updated throughout, and used to analyse the types and frequency of defects.</td></tr><tr><td>2 · Impact analysis</td><td>Identify everything affected by the CR and estimate the resources needed. Determine the scope, estimate accurately, and analyse cost and benefit (decide whether to do it).</td></tr><tr><td>3 · System release planning</td><td>Set the schedule of releases (for example a Gantt chart) and decide what each release contains.</td></tr><tr><td>4 · Design changes</td><td>Revise the logical (system level) and physical (program level) design. Update the documentation, the configuration management system and the change request. Depends on the maintenance type.</td></tr><tr><td>5 · Coding</td><td>Clarify the existing code and simplify changing it. Re-engineering source code (for example for adaptive maintenance): restructuring, redesign and rewriting.</td></tr><tr><td>6 · Testing</td><td>For all types of maintenance. Review only the changes, develop new test cases for the changes, run existing and new tests, and compare results with the previous results: <b>regression testing</b>.</td></tr><tr><td>7 · System release</td><td>Package documentation, software, training and other products; deliver and install with backup procedures; close the CR.</td></tr></tbody></table></div>
+</section>
+<section data-title="Common mistakes">
+<div class="mist"><div><p><b>Putting design before impact analysis.</b> You cannot plan a release or design a change until you know what the change touches. Impact analysis is step 2.</p></div><div><p><b>Skipping change management.</b> Step 1 is what lets you track and later analyse defects.</p></div></div>
+</section>
+<section data-title="Practice" data-kind="practice">
+<div class="q"><span class="qn">Q7</span><span class="tag">order</span>
+<p>Put in order: coding, system release, impact analysis, testing, change management, design changes, release planning.</p>
+<details><summary>Answer</summary><div class="ans"><p>Change management → impact analysis → release planning → design changes → coding → testing → system release.</p></div></details>
+</div>
+<div class="q"><span class="qn">Q8</span><span class="tag">where does it go</span>
+<p>At which step do (a) Bugzilla records, (b) regression testing, (c) estimating the resources for a change, (d) closing the CR happen?</p>
+<details><summary>Answer</summary><div class="ans"><p>(a) Step 1. (b) Step 6. (c) Step 2. (d) Step 7.</p></div></details>
+</div>
+
+</section>
+<section data-title="Check yourself" data-kind="quiz">
+<div class="quiz" data-quiz='[{"q": "Which step estimates the resources needed for a change?", "o": ["Impact analysis", "Coding", "System release"], "a": 0, "w": "Step 2."}, {"q": "Regression testing belongs to step…", "o": ["4", "6", "7"], "a": 1, "w": "Testing is step 6."}]'></div>
+</section>
+<section data-title="Sources" class="deep" data-kind="sources">
+<ul><li>Course slides, Chapter 1: Software Maintenance Process.</li></ul>
+</section>

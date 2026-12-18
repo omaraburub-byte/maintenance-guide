@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Static slicing and the PDG · Software Maintenance &amp; Re-engineering: a study guide</title>
+<meta name="description" content="A static slice is computed from the program text alone. You find it by following data and control dependences in a program dependence graph.">
+<meta name="claude:search" content="A free study guide to software maintenance and re-engineering with one page per topic: impact analysis, control flow graphs, program slicing, regression testing, refactoring, maintenance cost and legacy systems, with worked examples, common mistakes, practice and a glossary. Minimal off-white design, like a modern textbook.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Math&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Maintenance.guide">
+<meta property="og:title" content="Static slicing and the PDG · Software Maintenance &amp; Re-engineering: a study guide">
+<meta property="og:description" content="A static slice is computed from the program text alone. You find it by following data and control dependences in a program dependence graph.">
+<meta property="og:image" content="https://ahmadrob.github.io/maintenance-guide/assets/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Maintenance.guide: Software maintenance, simply. A free study guide for Software Maintenance &amp; Re-engineering at ASU.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f7f6f3">
+<link rel="stylesheet" href="assets/site.css?v=3">
+<script>try{var t=localStorage.getItem('mg-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script><script>try{if(localStorage.getItem('mg-side')==='1')document.documentElement.classList.add('side-hidden')}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M1 1 L11 6 L1 11 Z" fill="var(--card)" stroke="var(--ink)" stroke-width="1.5"/></marker>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="var(--ink)" stroke-width="1.8"/></marker>
+<marker id="arrB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="var(--blue)" stroke-width="1.8"/></marker>
+<marker id="dia" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="12" markerHeight="9" orient="auto"><path d="M1 5 L7 1 L13 5 L7 9 Z" fill="var(--card)" stroke="var(--ink)" stroke-width="1.4"/></marker>
+</defs></svg>
+<div class="ruler" aria-hidden="true"><i id="prog"></i></div>
+<header class="top">
+  <button class="iconbtn menu-btn" id="menuBtn" aria-label="Open topics" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+  <a class="brand" href="index.html"><b>Maintenance<em>.</em>guide</b><span class="mono">software maintenance, simply</span></a>
+  <nav class="topnav" aria-label="Guide pages"><a href="glossary.html">Glossary</a><a href="formulas.html">Formulas</a><a href="practice.html">Practice</a><a href="flashcards.html">Flashcards</a></nav>
+  <div class="search" role="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search topics and terms…" autocomplete="off" aria-label="Search the guide"><div class="results" id="res"></div></div>
+  <button class="iconbtn" id="theme" aria-label="Switch light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></button>
+</header>
+<div class="scrim" id="scrim"></div>
+<div class="shell has-toc">
+  <nav class="side" id="side" aria-label="All topics"><div class="side-links"><a href="index.html">Home</a><a href="glossary.html">Glossary</a><a href="formulas.html">Formulas</a><a href="practice.html">Practice</a><a href="flashcards.html">Flashcards</a></div><div class="part"><h4><span class="mono">Part 1</span>Maintenance fundamentals</h4><ul><li><a href="maintenance-basics.html">What maintenance is</a></li><li><a href="maintenance-problems.html">Why maintenance is hard and costly</a></li><li><a href="lehmans-laws.html">Lehman's laws</a></li><li><a href="maintenance-process.html">The seven-step process</a></li></ul></div><div class="part"><h4><span class="mono">Part 2</span>Impact analysis</h4><ul><li><a href="impact-analysis.html">Impact analysis and its sets</a></li><li><a href="impact-metrics.html">Impact analysis metrics</a></li><li><a href="traceability-graph.html">Traceability and distance</a></li><li><a href="call-graph-impact.html">Call graphs and execution traces</a></li></ul></div><div class="part"><h4><span class="mono">Part 3</span>Program static analysis</h4><ul><li><a href="graphs-and-cfg.html">Graphs and control flow graphs</a></li><li><a href="cyclomatic-paths.html">Cyclomatic complexity and paths</a></li></ul></div><div class="part"><h4><span class="mono">Part 4</span>Program slicing</h4><ul><li><a href="slicing-basics.html">What slicing is</a></li><li><a href="static-slicing.html" aria-current="page">Static slicing and the PDG</a></li><li><a href="dynamic-slicing.html">Dynamic slicing</a></li></ul></div><div class="part"><h4><span class="mono">Part 5</span>Regression testing</h4><ul><li><a href="regression-basics.html">Regression testing and test selection</a></li><li><a href="select-tests.html">The SelectTests method</a></li></ul></div><div class="part"><h4><span class="mono">Part 6</span>Code refactoring</h4><ul><li><a href="refactoring-basics.html">Refactoring and code smells</a></li><li><a href="refactoring-catalogue.html">Types of refactoring</a></li></ul></div><div class="part"><h4><span class="mono">Part 7</span>Cost, legacy systems and re-engineering</h4><ul><li><a href="maintenance-cost.html">Maintenance cost: COCOMO II and SMI</a></li><li><a href="legacy-systems.html">Legacy systems</a></li><li><a href="reengineering.html">Re-engineering</a></li></ul></div><p class="note">Based on the course <b>1302485 Software Maintenance & Re-engineering</b> taught by <b>Dr. Suhair Alhaj Hassan</b> at Applied Science Private University (ASU), Amman. Prepared by Ahmed Abu Alrob.</p></nav>
+  <main id="main" tabindex="-1"><div class="col"><div class="hero"><div class="ghost" aria-hidden="true">S(s,v)</div><div class="crumb"><span class="mono">Part 4</span><span class="mono">Program slicing</span></div><h1>Static slicing and the PDG</h1><p class="lede">A <b>static</b> slice is computed from the program text alone. You find it by following <b>data</b> and <b>control dependences</b> in a program dependence graph.</p><div class="meta"><span class="mono">≈ 11 min read</span><span class="mono dots" aria-label="Difficulty 3 of 3"><i class="f"></i><i class="f"></i><i class="f"></i> difficulty</span><span class="mono">Ch. 4</span></div><div class="layers" role="group" aria-label="Reading depth"><button type="button" id="lvQuick" aria-pressed="false">Quick revision</button><button type="button" id="lvFull" aria-pressed="true">Full guide</button></div></div><section class="blk reveal why-blk deep" id="why-it-matters"><div class="sh"><span class="mono">01</span><h2>Why it matters</h2></div>
+<ul class="why"><li><span>Backward and forward static slices are exam calculations: given code and a criterion, list the lines.</span></li><li><span>The PDG turns <dfn data-g="g-slice">slicing</dfn> into simple graph reachability.</span></li></ul>
+</section><section class="blk reveal" id="backward-slicing"><div class="sh"><span class="mono">02</span><h2>Backward slicing</h2></div>
+
+<p class="ex">The <dfn data-g="g-backward-slice">backward slice</dfn> of a program with respect to a program point p and a set of variables V is all statements and predicates that <b>may affect</b> the values of the variables in V at p. It answers <i>what program components might affect a selected computation?</i> It preserves the meaning of the criterion variables for <b>all possible inputs</b>, and it is useful in debugging.</p>
+<div class="tip"><p><b>How to do it by hand.</b> Start at the criterion line. Add every statement that defines a variable used there. Add the predicate that controls each of those statements (the enclosing if or while). Repeat for every statement added until nothing new appears.</p></div>
+</section><section class="blk reveal" id="dependences-and-the-pdg"><div class="sh"><span class="mono">03</span><h2>Dependences and the PDG</h2></div>
+
+<p class="ex">A <b><dfn data-g="g-pdg">program dependence graph</dfn></b> has one node per statement, like a <dfn data-g="g-cfg">CFG</dfn>, and two kinds of edges:</p>
+<ul><li><b><dfn data-g="g-control-dependence">Control dependence</dfn></b> (solid): between a predicate and the statements it controls. Conditional statements decide whether the current statement runs.</li>
+<li><b><dfn data-g="g-data-dependence">Data dependence</dfn></b> (dashed): between a statement that defines a variable and a statement that may use that value. A definition of v at s1 <i>reaches</i> a use of v at s2.</li></ul>
+<p class="ex">A backward slice = every node that can <b>reach</b> the criterion node. A <dfn data-g="g-forward-slice">forward slice</dfn> = every node <b>reachable</b> from it.</p>
+</section><section class="blk reveal" id="example-1"><div class="sh"><span class="mono">04</span><h2>Example 1</h2></div>
+
+<div class="two"><div><pre><span class="n"> 1</span>  main()
+<span class="n"> 2</span>  {
+<span class="n"> 3</span>  int i, sum;
+<span class="n"> 4</span>  sum = 0;
+<span class="n"> 5</span>  i = 1;
+<span class="n"> 6</span>  while (i &lt;= 10)
+<span class="n"> 7</span>  {
+<span class="n"> 8</span>  sum = sum + 1;
+<span class="n"> 9</span>  ++i;
+<span class="n">10</span>  }
+<span class="n">11</span>  cout &lt;&lt; sum;
+<span class="n">12</span>  cout &lt;&lt; i;
+<span class="n">13</span>  }</pre><p class="ex"><dfn data-g="g-slicing-criterion">Slicing criterion</dfn> ⟨12, i⟩.</p></div><figure><svg viewBox="0 0 380 250" role="img" aria-label="Program dependence graph of the loop example" style="max-width:400px;display:block;margin:0 auto"><g fill="none" stroke-width="1.7"><path d="M169.6 26.0 L53.0 92.6" stroke="var(--ink)" marker-end="url(#arr)"/><path d="M171.5 28.5 L110.6 89.4" stroke="var(--ink)" marker-end="url(#arr)"/><path d="M177.1 31.6 L163.6 85.4" stroke="var(--ink)" marker-end="url(#arr)"/><path d="M185.4 30.7 L213.3 86.6" stroke="var(--ink)" marker-end="url(#arr)"/><path d="M189.4 27.5 L268.3 90.6" stroke="var(--ink)" marker-end="url(#arr)"/><path d="M190.7 25.4 L326.6 93.3" stroke="var(--ink)" marker-end="url(#arr)"/><path d="M211.2 108.1 L111.1 199.9" stroke="var(--ink)" marker-end="url(#arr)"/><path d="M220.0 112.0 L220.0 195.0" stroke="var(--ink)" marker-end="url(#arr)"/><path d="M95.5 111.1 Q78.0 155.0 94.4 196.1" stroke="var(--ink)" stroke-dasharray="5 4" marker-end="url(#arr)"/><path d="M111.7 102.8 Q190.0 122.0 265.4 103.6" stroke="var(--ink)" stroke-dasharray="5 4" marker-end="url(#arr)"/><path d="M111.3 206.0 Q201.5 173.8 269.1 110.3" stroke="var(--ink)" stroke-dasharray="5 4" marker-end="url(#arr)"/><path d="M169.7 107.1 Q190.0 122.0 207.9 108.9" stroke="var(--ink)" stroke-dasharray="5 4" marker-end="url(#arr)"/><path d="M161.9 111.8 Q170.7 165.5 208.9 200.0" stroke="var(--ink)" stroke-dasharray="5 4" marker-end="url(#arr)"/><path d="M171.7 102.8 Q250.0 122.0 325.4 103.6" stroke="var(--ink)" stroke-dasharray="5 4" marker-end="url(#arr)"/><path d="M224.5 198.9 Q242.0 155.0 225.6 113.9" stroke="var(--ink)" stroke-dasharray="5 4" marker-end="url(#arr)"/><path d="M230.7 204.5 Q294.9 171.2 332.0 112.7" stroke="var(--ink)" stroke-dasharray="5 4" marker-end="url(#arr)"/></g><circle cx="180" cy="20" r="12" fill="var(--blue-soft,#dfe9f7)" stroke="var(--ink)" stroke-width="1.7"/><text x="180" y="24" text-anchor="middle" font-size="11" fill="var(--ink)">1</text><circle cx="40" cy="100" r="12" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.7"/><text x="40" y="104" text-anchor="middle" font-size="11" fill="var(--ink)">3</text><circle cx="100" cy="100" r="12" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.7"/><text x="100" y="104" text-anchor="middle" font-size="11" fill="var(--ink)">4</text><circle cx="160" cy="100" r="12" fill="var(--blue-soft,#dfe9f7)" stroke="var(--ink)" stroke-width="1.7"/><text x="160" y="104" text-anchor="middle" font-size="11" fill="var(--ink)">5</text><circle cx="220" cy="100" r="12" fill="var(--blue-soft,#dfe9f7)" stroke="var(--ink)" stroke-width="1.7"/><text x="220" y="104" text-anchor="middle" font-size="11" fill="var(--ink)">6</text><circle cx="280" cy="100" r="12" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.7"/><text x="280" y="104" text-anchor="middle" font-size="11" fill="var(--ink)">11</text><circle cx="340" cy="100" r="12" fill="var(--blue-soft,#dfe9f7)" stroke="var(--ink)" stroke-width="1.7"/><text x="340" y="104" text-anchor="middle" font-size="11" fill="var(--ink)">12</text><circle cx="100" cy="210" r="12" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.7"/><text x="100" y="214" text-anchor="middle" font-size="11" fill="var(--ink)">8</text><circle cx="220" cy="210" r="12" fill="var(--blue-soft,#dfe9f7)" stroke="var(--ink)" stroke-width="1.7"/><text x="220" y="214" text-anchor="middle" font-size="11" fill="var(--ink)">9</text></svg><figcaption>PDG of the loop. Solid lines: control dependence from node 1 and from the while (node 6). Dashed lines: data dependence. Shaded nodes are in the slice.</figcaption></figure></div>
+<p class="ex">Reverse reachability from node 12: data edges bring in 5 (i = 1) and 9 (++i); node 9 is controlled by 6 (the while); 6 depends on 5 and 9 for i and on 1 for control.</p>
+<p class="final">Slice ⟨12, i⟩ = lines 1, 5, 6, 9, 12 (with the braces they need).</p>
+<p class="ex">The statements with <b>sum</b> (lines 3 declaration of sum, 4, 8, 11) do not affect i and are left out.</p>
+
+</section><section class="blk reveal" id="example-2"><div class="sh"><span class="mono">05</span><h2>Example 2</h2></div>
+
+<div class="two"><div><pre><span class="n"> 1</span>  read(n);
+<span class="n"> 2</span>  k := 1;
+<span class="n"> 3</span>  sum := 0;
+<span class="n"> 4</span>  product := 1;
+<span class="n"> 5</span>  while k &lt;= n do
+<span class="n"> 6</span>  { sum := sum + k;
+<span class="n"> 7</span>    product := product * k;
+<span class="n"> 8</span>    k := k + 1; }
+<span class="n"> 9</span>  write(sum);
+<span class="n">10</span>  write(product);</pre></div><div><p class="ex">Slicing criterion ⟨last line, product⟩.</p><pre><span class="n"> 1</span>  read(n);
+<span class="n"> 2</span>  k := 1;
+<span class="n"> 3</span>  product := 1;
+<span class="n"> 4</span>  while k &lt;= n do
+<span class="n"> 5</span>  { product := product * k;
+<span class="n"> 6</span>    k := k + 1; }
+<span class="n"> 7</span>  write(product);</pre></div></div>
+<p class="ex">sum never influences product, so lines 3, the sum update, and write(sum) disappear. read(n) and k := 1 stay because the loop condition (which controls the product update) uses them.</p>
+</section><section class="blk reveal" id="example-3-three-criteria-on-one-program"><div class="sh"><span class="mono">06</span><h2>Example 3: three criteria on one program</h2></div>
+
+<pre><span class="n"> 1</span>  begin
+<span class="n"> 2</span>  read(x, y)
+<span class="n"> 3</span>  total := 0.0
+<span class="n"> 4</span>  sum := 0.0
+<span class="n"> 5</span>  if x &lt;= 1
+<span class="n"> 6</span>    then sum := y
+<span class="n"> 7</span>    else begin
+<span class="n"> 8</span>      read(z)
+<span class="n"> 9</span>      total := x * y
+<span class="n">10</span>    end
+<span class="n">11</span>  write(total, sum)
+<span class="n">12</span>  end</pre>
+<ul><li><b>⟨12, z⟩</b> (z at the end): z is defined only at line 8 (read(z)), which is controlled by the if at line 5, which uses x from line 2. Slice: <span class="mono">read(x, y); if x &lt;= 1 then else read(z)</span>.</li>
+<li><b>⟨9, x⟩</b> (x before line 9): only read(x, y) defines x. Slice: <span class="mono">read(x, y)</span>.</li>
+<li><b>⟨12, total⟩</b>: total is defined at line 3 and line 9, line 9 is controlled by the if at line 5 which needs x. Slice: <span class="mono">read(x, y); total := 0; if x &lt;= 1 then else total := x * y</span>. (y is needed by line 9, so read(x, y) is already there.)</li></ul>
+<p class="ex">Notice that empty <span class="mono">then</span> branches stay in the slice to keep it syntactically correct.</p>
+</section><section class="blk reveal" id="forward-slicing"><div class="sh"><span class="mono">07</span><h2>Forward slicing</h2></div>
+
+<p class="ex">The forward slice of a program with respect to a program point s and a set of variables V is all statements and predicates that may be <b>affected</b> by the values of V at s. It answers <i>what program components might be affected by a selected computation?</i> and is useful for finding every statement a change in v at statement s can affect.</p>
+<pre><span class="n"> 1</span>  n = 0; product = 1; sum = 0;
+<span class="n"> 2</span>  scanf(&quot;%d&quot;, &amp;x);
+<span class="n"> 3</span>  while (x &gt;= 0)
+<span class="n"> 4</span>  { sum = sum + x;
+<span class="n"> 5</span>    product = product * x;
+<span class="n"> 6</span>    n = n + 1;
+<span class="n"> 7</span>    scanf(&quot;%d&quot;, &amp;x); }
+<span class="n"> 8</span>  average = (sum - 1) / n;
+<span class="n"> 9</span>  printf(&quot;total %d&quot;, sum);
+<span class="n">10</span>  printf(&quot;product %d&quot;, product);
+<span class="n">11</span>  printf(&quot;average %d&quot;, average);</pre>
+<p><b>Question:</b> which lines are affected when the value of <b>sum</b> changes (its initial assignment)? <b>Answer:</b> the update <span class="mono">sum = sum + x</span>, the line <span class="mono">average = (sum − 1) / n</span>, <span class="mono">printf total</span> (it prints sum) and <span class="mono">printf average</span> (it prints average, which depends on sum). product and n are untouched.</p>
+<div class="tip"><p><b>Not always executable.</b> The forward slice is just a set of affected lines. Unlike a backward slice it need not form a runnable program.</p></div>
+</section><section class="blk reveal" id="common-mistakes"><div class="sh"><span class="mono">08</span><h2>Common mistakes</h2></div>
+<div class="mist"><div><p><b>Leaving out the controlling predicate.</b> If a statement is in the slice, the if or while that controls it is too.</p></div><div><p><b>Adding statements that only share a name with the criterion.</b> <code>sum</code> and <code>i</code> in example 1 are separate computations.</p></div><div><p><b>Running a backward slice forward.</b> Backward follows arrows <b>into</b> the criterion; forward follows arrows <b>out of</b> it.</p></div></div>
+</section><section class="blk reveal deep" id="practice"><div class="sh"><span class="mono">09</span><h2>Practice</h2><span class="toolbar" style="margin:0 0 0 auto"><button class="chip" type="button" data-open-all="1">Show all answers</button><button class="chip" type="button" data-open-all="0">Hide all</button></span></div>
+<div class="q"><span class="qn">Q2</span><span class="tag">backward slice</span>
+<pre>1  read(a, b);
+2  c = 0;
+3  d = a * 2;
+4  if (b &gt; 0)
+5      c = d + 1;
+6  e = b - 1;
+7  write(c);
+8  write(e);</pre><p class="ex">Find the static backward slice for ⟨7, c⟩.</p>
+<details><summary>Answer</summary><div class="ans"><p class="ex">c is used at 7, defined at 2 and 5. Line 5 is controlled by line 4, which uses b (line 1). Line 5 uses d (line 3), which uses a (line 1). Line 6 (e) is not involved.</p><p class="final">lines 1, 2, 3, 4, 5, 7</p></div></details>
+</div>
+<div class="q"><span class="qn">Q3</span><span class="tag">forward slice</span>
+<p class="ex">Using the same program, find the forward slice for the value of b read at line 1.</p>
+<details><summary>Answer</summary><div class="ans"><p class="ex">b is used at line 4 (the condition), which controls line 5, so 5 is affected and then c at line 7. b is also used at line 6 (e = b − 1), which affects write(e) at line 8.</p><p class="final">lines 4, 5, 6, 7, 8</p></div></details>
+</div>
+<div class="q"><span class="qn">Q4</span><span class="tag">PDG edges</span>
+<p class="ex">In the loop example, name the control-dependence and data-dependence edges into node 9 (++i).</p>
+<details><summary>Answer</summary><div class="ans"><p class="ex">Control: 6 → 9 (the while controls the body). Data: 5 → 9 (i = 1) and 9 → 9 (i from the previous iteration).</p></div></details>
+</div>
+
+</section><section class="blk reveal deep" id="check-yourself"><div class="sh"><span class="mono">10</span><h2>Check yourself</h2><span class="score"></span></div>
+<div class="quiz" data-quiz='[{"q": "A backward slice contains…", "o": ["statements that may affect the criterion", "statements affected by the criterion", "only the criterion line"], "a": 0, "w": "Backward = causes."}, {"q": "Data dependence means…", "o": ["a definition reaches a use", "a predicate controls a statement", "two lines are adjacent"], "a": 0, "w": "Def → use."}, {"q": "A forward slice is…", "o": ["not always executable", "always executable", "always the whole program"], "a": 0, "w": "It is only a set of affected lines."}]'></div>
+</section><section class="blk reveal deep" id="sources"><div class="sh"><span class="mono">11</span><h2>Sources</h2></div>
+<ul><li>Course slides, Chapter 4.</li><li>Tripathy and Naik, <i><dfn data-g="g-software-evolution">Software Evolution</dfn> and Maintenance</i>, ch. 6 (slicing).</li></ul>
+</section><nav class="pager" aria-label="Previous and next topic"><a href="slicing-basics.html"><span class="mono">← Previous</span><b>What slicing is</b></a><a class="nx" href="dynamic-slicing.html"><span class="mono">Next →</span><b>Dynamic slicing</b></a></nav><footer class="foot"><p class="credit">Based on the course <b>1302485 Software Maintenance & Re-engineering</b> taught by <b>Dr. Suhair Alhaj Hassan</b> at Applied Science Private University (ASU), Amman. Prepared by Ahmed Abu Alrob.</p><div class="links"><a href="index.html">Maintenance.guide</a><a href="glossary.html">Glossary</a><a href="formulas.html">Formulas</a><a href="practice.html">Practice</a><a href="about.html">About</a></div></footer></div></main>
+  <aside class="toc" id="toc" aria-label="On this page"><div class="mono" style="margin-bottom:10px">On this page</div><a href="#why-it-matters" class=deep>Why it matters</a><a href="#backward-slicing">Backward slicing</a><a href="#dependences-and-the-pdg">Dependences and the PDG</a><a href="#example-1">Example 1</a><a href="#example-2">Example 2</a><a href="#example-3-three-criteria-on-one-program">Example 3: three criteria on one program</a><a href="#forward-slicing">Forward slicing</a><a href="#common-mistakes">Common mistakes</a><a href="#practice" class=deep>Practice</a><a href="#check-yourself" class=deep>Check yourself</a><a href="#sources" class=deep>Sources</a></aside>
+</div>
+<script>window.MG={base:"",lang:"en",t:{"more": "More", "right": "Correct.", "wrong": "Not quite.", "noHits": "No match for “%s”.", "k_topic": "TOPIC", "k_section": "SECTION", "k_term": "TERM", "k_page": "PAGE"}}</script>
+<script src="assets/data.en.js?v=3"></script>
+<script src="assets/site.js?v=3"></script>
+</body>
+</html>

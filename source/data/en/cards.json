@@ -1,0 +1,302 @@
+[
+[
+"Fundamentals",
+"Four types of maintenance and shares",
+"Corrective ≈ 21%, adaptive ≈ 25%, perfective ≈ 50%, preventive ≈ 4%."
+],
+[
+"Fundamentals",
+"Adaptive vs perfective",
+"Adaptive: environment changed. Perfective: new features or better quality."
+],
+[
+"Fundamentals",
+"Three maintenance cost factors",
+"Team stability, staff skills, program age and structure."
+],
+[
+"Fundamentals",
+"Lehman's five laws",
+"Continuing change, increasing complexity, large program evolution, organizational stability, conservation of familiarity."
+],
+[
+"Fundamentals",
+"The seven steps",
+"Change management, impact analysis, release planning, design changes, coding, testing, release."
+],
+[
+"Fundamentals",
+"What does step 6 include?",
+"Testing, including regression testing against previous results."
+],
+[
+"Impact analysis",
+"SIS",
+"Starting Impact Set: the initial rough list."
+],
+[
+"Impact analysis",
+"CIS",
+"Candidate Impact Set: estimated by the chosen approach."
+],
+[
+"Impact analysis",
+"DIS",
+"Discovered Impact Set: impacted but not in the CIS."
+],
+[
+"Impact analysis",
+"AIS",
+"Actual Impact Set: what really changed."
+],
+[
+"Impact analysis",
+"FPIS",
+"(CIS ∪ DIS) ∖ AIS"
+],
+[
+"Impact analysis",
+"Recall",
+"|CIS ∩ AIS| / |AIS|"
+],
+[
+"Impact analysis",
+"Precision",
+"|CIS ∩ AIS| / |CIS|"
+],
+[
+"Impact analysis",
+"Inclusiveness",
+"1 if AIS ⊆ CIS, else 0."
+],
+[
+"Impact analysis",
+"Sharpness (change rate)",
+"|CIS| / |System|"
+],
+[
+"Impact analysis",
+"Adherence (S-ratio)",
+"|AIS| / |CIS|"
+],
+[
+"Impact analysis",
+"Occurred set (change propagation)",
+"Change set minus the initial entity."
+],
+[
+"Impact analysis",
+"Horizontal vs vertical traceability",
+"Horizontal: between different models. Vertical: within one model."
+],
+[
+"Impact analysis",
+"in(i) and out(i)",
+"In-degree: edges into i. Out-degree: edges out of i, the nodes likely to change with i."
+],
+[
+"Impact analysis",
+"Distance between two SLOs",
+"The minimum number of edges on a path from one to the other."
+],
+[
+"Impact analysis",
+"Call-graph impact assumption",
+"A change in p can impact every node reachable from p."
+],
+[
+"Impact analysis",
+"Trace-based impact of E",
+"E's callees plus the functions E returns into."
+],
+[
+"Static analysis",
+"Cyclomatic complexity, three ways",
+"E − N + 2 = P + 1 = number of regions."
+],
+[
+"Static analysis",
+"Predicate node",
+"A node containing a condition: if, while …"
+],
+[
+"Static analysis",
+"Basic set of paths",
+"V(G) independent paths: covers all statements and every condition both ways. Not unique."
+],
+[
+"Static analysis",
+"Degree sum",
+"In an undirected graph, the sum of degrees = 2 × edges."
+],
+[
+"Static analysis",
+"Source and sink",
+"Source: indegree 0. Sink: outdegree 0."
+],
+[
+"Slicing",
+"Slicing criterion",
+"Static ⟨line, variable⟩. Dynamic ⟨input, point, variable⟩."
+],
+[
+"Slicing",
+"Backward vs forward slice",
+"Backward: what affects the criterion. Forward: what the criterion affects."
+],
+[
+"Slicing",
+"Static vs dynamic slice",
+"Static: from code, all inputs. Dynamic: one input and execution."
+],
+[
+"Slicing",
+"Three conditions of a slice",
+"Obtained by deleting statements; syntactically correct; same value of v before s for all executions."
+],
+[
+"Slicing",
+"PDG edges",
+"Control dependence (predicate → statement it controls) and data dependence (definition → use)."
+],
+[
+"Slicing",
+"Is a forward slice executable?",
+"Not always. A backward slice is."
+],
+[
+"Regression testing",
+"Regression testing",
+"Re-run tests to check the software still works after a change."
+],
+[
+"Regression testing",
+"Test-all: strength and limit",
+"Strength: full assurance. Limit: needs time and resources."
+],
+[
+"Regression testing",
+"What is Tr?",
+"The selected subset of T that is enough to check the changes did not break the old behaviour."
+],
+[
+"Regression testing",
+"Test revalidation",
+"Identifying tests made obsolete by the change."
+],
+[
+"Regression testing",
+"Four steps of the selection method",
+"Execution traces; test vectors; syntax trees; traverse and select."
+],
+[
+"Regression testing",
+"test(n)",
+"The set of tests passing through node n."
+],
+[
+"Regression testing",
+"SelectTests rule",
+"If node N in P differs from N′ in P′, add all of test(N) to T′."
+],
+[
+"Refactoring",
+"Refactoring",
+"Improve structure without changing external behaviour. Preventive maintenance."
+],
+[
+"Refactoring",
+"Refactoring is not…",
+"Adding features, debugging, or rewriting."
+],
+[
+"Refactoring",
+"Internal vs external quality",
+"Internal: size, complexity, coupling, cohesion, testability. External: performance, reusability, maintainability, extensibility, robustness, scalability."
+],
+[
+"Refactoring",
+"Shotgun surgery",
+"One change forces many small edits in many classes."
+],
+[
+"Refactoring",
+"Refused bequest",
+"A subclass does not use much of what it inherits."
+],
+[
+"Refactoring",
+"Replace switch on type",
+"Create subclasses and let each override the method."
+],
+[
+"Refactoring",
+"Pull up vs push down",
+"Pull up: shared method to superclass. Push down: method used by few subclasses to those subclasses."
+],
+[
+"Refactoring",
+"Extract class vs extract superclass",
+"Extract class: split one class. Extract superclass: share features of several classes."
+],
+[
+"Cost",
+"SMI formula",
+"[MT − (Fa + Fc + Fd)] / MT"
+],
+[
+"Cost",
+"SMI near 1 means",
+"The product is stabilising."
+],
+[
+"Cost",
+"Maintenance size",
+"Base × MCF × MAF"
+],
+[
+"Cost",
+"MCF",
+"(added + modified) / base"
+],
+[
+"Cost",
+"MAF",
+"1 + (SU / 100) × UNFM"
+],
+[
+"Cost",
+"COCOMO II effort",
+"PM = A × Size^E × ∏ EM, with E = B + 0.01 Σ SF (A = 2.94, B = 0.91)"
+],
+[
+"Cost",
+"Five scale factors",
+"PREC, FLEX, RESL, TEAM, PMAT."
+],
+[
+"Legacy and re-engineering",
+"Legacy: low quality, high value",
+"Re-engineer or replace."
+],
+[
+"Legacy and re-engineering",
+"Legacy: low quality, low value",
+"Scrap it."
+],
+[
+"Legacy and re-engineering",
+"Re-engineering activities",
+"Source code translation, reverse engineering, structure improvement, modularisation, data re-engineering."
+],
+[
+"Legacy and re-engineering",
+"Advantages of re-engineering",
+"Reduced risk and reduced cost compared with replacement."
+],
+[
+"Legacy and re-engineering",
+"Reverse vs forward engineering",
+"Reverse: code → design. Forward: requirements → code."
+]
+]

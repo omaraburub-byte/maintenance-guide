@@ -1,0 +1,45 @@
+<!--meta {"lede": "<b>Re-engineering</b> improves an existing system's structure and documentation <b>without changing its functionality</b>, so it is cheaper than writing a new one.", "read": 8, "level": 2, "source": "Week 14 · Sommerville", "ghost": "⟲"} -->
+<section data-title="Why it matters" class="why-blk">
+<ul class="why"><li><span>It is the last step in the course: from refactoring a class to re-engineering a whole system.</span></li><li><span>Reverse vs forward engineering and software vs data re-engineering are definition questions.</span></li></ul>
+</section>
+<section data-title="Before you read">
+<div class="tip"><p><b>Heads-up:</b> no slides were provided for this part of the syllabus (weeks 11 and 12). This page follows the standard COCOMO II and SMI definitions (Boehm et al., 2000; Pressman). If your lecturer's tables differ, use the lecturer's.</p></div>
+</section>
+<section data-title="Definition and advantages">
+<p><b>Software re-engineering</b> is re-structuring or re-writing part or all of a legacy system without changing its functionality. It is applicable when some, but not all, subsystems of a larger system need frequent maintenance. <b>Advantages:</b> <b>reduced risk</b> (a new system carries high risk in specification, development and staffing) and <b>reduced cost</b> (re-engineering is typically much cheaper than replacement).</p>
+</section>
+<section data-title="The process">
+<ol class="flow"><li><b>Source code translation</b></li><li><b>Reverse engineering</b></li><li><b>Program structure improvement</b></li><li><b>Program modularisation</b></li><li><b>Data re-engineering</b></li></ol><div class="tbl-wrap"><table><thead><tr><th>Activity</th><th>What it does</th></tr></thead><tbody><tr><td>Source code translation</td><td>Convert the program to a modern version of the language, or to another language.</td></tr><tr><td>Reverse engineering</td><td>Analyse the program to extract its design and specification: go from code back up to design.</td></tr><tr><td>Program structure improvement</td><td>Restructure the control flow to make it easier to read and understand.</td></tr><tr><td>Program modularisation</td><td>Group related parts and remove redundancy, so each module has a clear job.</td></tr><tr><td>Data re-engineering</td><td>Clean up and restructure the data the program uses (see below).</td></tr></tbody></table></div>
+</section>
+<section data-title="Reverse and forward engineering">
+<div class="tbl-wrap"><table><thead><tr><th></th><th>Direction</th><th>Result</th></tr></thead><tbody><tr><td><b>Forward engineering</b></td><td>Requirements → design → code</td><td>A new system</td></tr><tr><td><b>Reverse engineering</b></td><td>Code → design → specification</td><td>Understanding and documentation</td></tr></tbody></table></div><p class="ex">Re-engineering = reverse engineering, then changing, then forward engineering.</p>
+</section>
+<section data-title="Software vs data re-engineering">
+<p><b>Software re-engineering</b> changes the program's structure and code. <b>Data re-engineering</b> analyses and reorganises the data: reverse-engineering the data model, cleaning up inconsistent and duplicated data, and restructuring it (for example from files into a database). It is done <b>after</b> the program has been re-engineered, because the program accesses the data.</p>
+</section>
+<section data-title="What decides the cost" class="deep">
+<ul><li>The quality of the software to be re-engineered.</li><li>The tool support available.</li><li>The extent of the data conversion required.</li><li>The availability of expert staff.</li></ul>
+</section>
+<section data-title="Reuse and maintainability" class="deep">
+<p>Reusing components affects maintainability: reuse reduces effort when the reused component is stable, but adds dependencies, so a change in a reused component can ripple into every system using it. That is the same impact-analysis problem as the first half of the course.</p>
+</section>
+<section data-title="Common mistakes">
+<div class="mist"><div><p><b>Thinking re-engineering adds features.</b> Functionality stays the same. Adding features afterwards is separate.</p></div><div><p><b>Mixing reverse and forward engineering.</b> Reverse goes from code to design. Forward goes from requirements to code.</p></div></div>
+</section>
+<section data-title="Practice" data-kind="practice">
+<div class="q"><span class="qn">Q5</span><span class="tag">order</span>
+<p>Give the re-engineering activities in order.</p>
+<details><summary>Answer</summary><div class="ans"><p>Source code translation → reverse engineering → program structure improvement → program modularisation → data re-engineering.</p></div></details>
+</div>
+<div class="q"><span class="qn">Q6</span><span class="tag">re-engineering vs refactoring</span>
+<p>How does re-engineering differ from refactoring?</p>
+<details><summary>Answer</summary><div class="ans"><p>Refactoring makes small behaviour-preserving changes to code, usually while you maintain it. Re-engineering is a larger, planned effort to restructure or rewrite a whole system or subsystem (including translation and data), also without changing functionality.</p></div></details>
+</div>
+
+</section>
+<section data-title="Check yourself" data-kind="quiz">
+<div class="quiz" data-quiz='[{"q": "Reverse engineering goes from…", "o": ["code to design", "design to code", "data to code"], "a": 0, "w": "Recovering the design."}, {"q": "An advantage of re-engineering over replacement is…", "o": ["lower risk and cost", "new features", "no testing"], "a": 0, "w": "It reuses what works."}]'></div>
+</section>
+<section data-title="Sources" class="deep" data-kind="sources">
+<ul><li>Course syllabus, week 14.</li><li>I. Sommerville, <i>Software Engineering</i>, 10th ed., 2016.</li></ul>
+</section>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why maintenance is hard and costly · Software Maintenance &amp; Re-engineering: a study guide</title>
+<meta name="description" content="Changing code you did not write, with little documentation, is slow and risky. That is why maintenance costs more than the same change made during development.">
+<meta name="claude:search" content="A free study guide to software maintenance and re-engineering with one page per topic: impact analysis, control flow graphs, program slicing, regression testing, refactoring, maintenance cost and legacy systems, with worked examples, common mistakes, practice and a glossary. Minimal off-white design, like a modern textbook.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Math&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Maintenance.guide">
+<meta property="og:title" content="Why maintenance is hard and costly · Software Maintenance &amp; Re-engineering: a study guide">
+<meta property="og:description" content="Changing code you did not write, with little documentation, is slow and risky. That is why maintenance costs more than the same change made during development.">
+<meta property="og:image" content="https://ahmadrob.github.io/maintenance-guide/assets/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Maintenance.guide: Software maintenance, simply. A free study guide for Software Maintenance &amp; Re-engineering at ASU.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f7f6f3">
+<link rel="stylesheet" href="assets/site.css?v=3">
+<script>try{var t=localStorage.getItem('mg-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script><script>try{if(localStorage.getItem('mg-side')==='1')document.documentElement.classList.add('side-hidden')}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M1 1 L11 6 L1 11 Z" fill="var(--card)" stroke="var(--ink)" stroke-width="1.5"/></marker>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="var(--ink)" stroke-width="1.8"/></marker>
+<marker id="arrB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="var(--blue)" stroke-width="1.8"/></marker>
+<marker id="dia" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="12" markerHeight="9" orient="auto"><path d="M1 5 L7 1 L13 5 L7 9 Z" fill="var(--card)" stroke="var(--ink)" stroke-width="1.4"/></marker>
+</defs></svg>
+<div class="ruler" aria-hidden="true"><i id="prog"></i></div>
+<header class="top">
+  <button class="iconbtn menu-btn" id="menuBtn" aria-label="Open topics" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+  <a class="brand" href="index.html"><b>Maintenance<em>.</em>guide</b><span class="mono">software maintenance, simply</span></a>
+  <nav class="topnav" aria-label="Guide pages"><a href="glossary.html">Glossary</a><a href="formulas.html">Formulas</a><a href="practice.html">Practice</a><a href="flashcards.html">Flashcards</a></nav>
+  <div class="search" role="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search topics and terms…" autocomplete="off" aria-label="Search the guide"><div class="results" id="res"></div></div>
+  <button class="iconbtn" id="theme" aria-label="Switch light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></button>
+</header>
+<div class="scrim" id="scrim"></div>
+<div class="shell has-toc">
+  <nav class="side" id="side" aria-label="All topics"><div class="side-links"><a href="index.html">Home</a><a href="glossary.html">Glossary</a><a href="formulas.html">Formulas</a><a href="practice.html">Practice</a><a href="flashcards.html">Flashcards</a></div><div class="part"><h4><span class="mono">Part 1</span>Maintenance fundamentals</h4><ul><li><a href="maintenance-basics.html">What maintenance is</a></li><li><a href="maintenance-problems.html" aria-current="page">Why maintenance is hard and costly</a></li><li><a href="lehmans-laws.html">Lehman's laws</a></li><li><a href="maintenance-process.html">The seven-step process</a></li></ul></div><div class="part"><h4><span class="mono">Part 2</span>Impact analysis</h4><ul><li><a href="impact-analysis.html">Impact analysis and its sets</a></li><li><a href="impact-metrics.html">Impact analysis metrics</a></li><li><a href="traceability-graph.html">Traceability and distance</a></li><li><a href="call-graph-impact.html">Call graphs and execution traces</a></li></ul></div><div class="part"><h4><span class="mono">Part 3</span>Program static analysis</h4><ul><li><a href="graphs-and-cfg.html">Graphs and control flow graphs</a></li><li><a href="cyclomatic-paths.html">Cyclomatic complexity and paths</a></li></ul></div><div class="part"><h4><span class="mono">Part 4</span>Program slicing</h4><ul><li><a href="slicing-basics.html">What slicing is</a></li><li><a href="static-slicing.html">Static slicing and the PDG</a></li><li><a href="dynamic-slicing.html">Dynamic slicing</a></li></ul></div><div class="part"><h4><span class="mono">Part 5</span>Regression testing</h4><ul><li><a href="regression-basics.html">Regression testing and test selection</a></li><li><a href="select-tests.html">The SelectTests method</a></li></ul></div><div class="part"><h4><span class="mono">Part 6</span>Code refactoring</h4><ul><li><a href="refactoring-basics.html">Refactoring and code smells</a></li><li><a href="refactoring-catalogue.html">Types of refactoring</a></li></ul></div><div class="part"><h4><span class="mono">Part 7</span>Cost, legacy systems and re-engineering</h4><ul><li><a href="maintenance-cost.html">Maintenance cost: COCOMO II and SMI</a></li><li><a href="legacy-systems.html">Legacy systems</a></li><li><a href="reengineering.html">Re-engineering</a></li></ul></div><p class="note">Based on the course <b>1302485 Software Maintenance & Re-engineering</b> taught by <b>Dr. Suhair Alhaj Hassan</b> at Applied Science Private University (ASU), Amman. Prepared by Ahmed Abu Alrob.</p></nav>
+  <main id="main" tabindex="-1"><div class="col"><div class="hero"><div class="ghost" aria-hidden="true">$</div><div class="crumb"><span class="mono">Part 1</span><span class="mono">Maintenance fundamentals</span></div><h1>Why maintenance is hard and costly</h1><p class="lede">Changing code you did not write, with little documentation, is slow and risky. That is why maintenance costs more than the same change made during development.</p><div class="meta"><span class="mono">≈ 6 min read</span><span class="mono dots" aria-label="Difficulty 1 of 3"><i class="f"></i><i class=""></i><i class=""></i> difficulty</span><span class="mono">Ch. 1</span></div><div class="layers" role="group" aria-label="Reading depth"><button type="button" id="lvQuick" aria-pressed="false">Quick revision</button><button type="button" id="lvFull" aria-pressed="true">Full guide</button></div></div><section class="blk reveal why-blk deep" id="why-it-matters"><div class="sh"><span class="mono">01</span><h2>Why it matters</h2></div>
+<ul class="why"><li><span>Decisions such as <i>fix it, keep maintaining it, or start again?</i> rest on understanding these costs.</span></li><li><span>The cost factors (team stability, staff skills, program age) are standard exam questions.</span></li></ul>
+</section><section class="blk reveal" id="technical-difficulties"><div class="sh"><span class="mono">02</span><h2>Technical difficulties</h2></div>
+<ul>
+<li>Tracing changes through the versions of the software.</li><li>Reading someone else's code.</li><li>Understanding a system without documentation.</li>
+<li>Changing code without a modification strategy.</li><li>Repairs and enhancements often <b>inject new bugs</b> that must be repaired later.</li></ul>
+<p class="ex">Comments help. All of it needs time, effort and resources.</p>
+</section><section class="blk reveal" id="problems-in-managing-maintenance"><div class="sh"><span class="mono">03</span><h2>Problems in managing maintenance</h2></div>
+<ul><li>Changing priorities.</li><li>Inadequate testing methods.</li><li>Performance measurement difficulties.</li>
+<li>System documentation incomplete or missing.</li><li>Maintenance occurs as a group of <b>many small projects</b>, not one big one.</li></ul>
+</section><section class="blk reveal" id="decision-theory"><div class="sh"><span class="mono">04</span><h2>Decision theory</h2></div>
+<p class="ex">In maintenance you keep having to decide:</p><ul><li>Do we have to fix this error?</li><li>Should we continue maintaining the existing system?</li><li>Should we start development again from scratch?</li></ul><p class="view">The last two are the legacy-system decisions you will meet again in the <dfn data-g="g-legacy">Legacy systems</dfn> page.</p>
+</section><section class="blk reveal" id="maintenance-cost"><div class="sh"><span class="mono">05</span><h2>Maintenance cost</h2></div>
+
+<p class="ex">The relative cost of maintenance and new development differs from one application domain to another. It is usually cost effective to invest effort in design and implementation to <b>reduce the cost of future change</b>.</p>
+<p class="ex">Adding functionality after delivery is expensive because you must first spend time learning the system and analysing the impact of the change. Precise specification, object-oriented development and configuration management all reduce maintenance cost.</p>
+<div class="tip"><p><b>Worked idea (slide notes).</b> For System 1, an extra $25,000 of development cost spent on maintainability saves $100,000 of maintenance cost over the system's life. Understanding, analysis and testing all get cheaper.</p></div>
+</section><section class="blk reveal" id="maintenance-cost-factors"><div class="sh"><span class="mono">06</span><h2>Maintenance cost factors</h2></div>
+<div class="tbl-wrap"><table><thead><tr><th>Factor</th><th>Why it matters</th></tr></thead><tbody><tr><td><b>Team stability</b></td><td>Costs fall when the same staff keep maintaining the system. After delivery the development team usually breaks up and the new team does not know the design decisions.</td></tr><tr><td><b>Staff skills</b></td><td>Maintenance staff are often inexperienced and new to the domain. Maintenance has a poor image and goes to junior staff. Old systems may use obsolete languages.</td></tr><tr><td><b>Program age and structure</b></td><td>Each change degrades the structure. Older programs are harder to understand and change, and documentation may be lost or inconsistent.</td></tr></tbody></table></div><p class="ex">There is also a contract effect: maintenance is often a separate contract, possibly with another company, so nobody has an incentive to write maintainable software.</p>
+</section><section class="blk reveal" id="common-mistakes"><div class="sh"><span class="mono">07</span><h2>Common mistakes</h2></div>
+<div class="mist"><div><p><b>Saying maintenance is cheap because the code already exists.</b> Understanding old code and its impact is what makes later change expensive.</p></div><div><p><b>Forgetting the people factors.</b> Team stability and skills are cost factors just like program age.</p></div></div>
+</section><section class="blk reveal deep" id="practice"><div class="sh"><span class="mono">08</span><h2>Practice</h2><span class="toolbar" style="margin:0 0 0 auto"><button class="chip" type="button" data-open-all="1">Show all answers</button><button class="chip" type="button" data-open-all="0">Hide all</button></span></div>
+<div class="q"><span class="qn">Q4</span><span class="tag">cost factors</span>
+<p class="ex">Name the three maintenance cost factors from the lecture and give a one-line reason for each.</p>
+<details><summary>Answer</summary><div class="ans"><p class="ex">Team stability (same staff know the system), staff skills (juniors, domain knowledge, obsolete languages), program age and structure (structure degrades with every change).</p></div></details>
+</div>
+<div class="q"><span class="qn">Q5</span><span class="tag">saving</span>
+<p class="ex">Spending an extra $25,000 in development saves $100,000 in maintenance. What is the net saving over the life of the system?</p>
+<details><summary>Answer</summary><div class="ans"><p class="ex">$100,000 − $25,000 = $75,000.</p><p class="final">$75,000</p></div></details>
+</div>
+
+</section><section class="blk reveal deep" id="check-yourself"><div class="sh"><span class="mono">09</span><h2>Check yourself</h2><span class="score"></span></div>
+<div class="quiz" data-quiz='[{"q": "Which is a cost factor?", "o": ["Team stability", "Number of screens", "Font size"], "a": 0, "w": "Along with staff skills and program age."}, {"q": "Why is adding functionality after delivery costly?", "o": ["You must learn the system and analyse impact first", "The code is always larger", "Testing is not needed"], "a": 0, "w": "Learning and impact analysis come first."}]'></div>
+</section><section class="blk reveal deep" id="sources"><div class="sh"><span class="mono">10</span><h2>Sources</h2></div>
+<ul><li>Course slides, Chapter 1.</li><li>I. Sommerville, <i>Software Engineering</i>, chapter on <dfn data-g="g-software-evolution">software evolution</dfn>.</li></ul>
+</section><nav class="pager" aria-label="Previous and next topic"><a href="maintenance-basics.html"><span class="mono">← Previous</span><b>What maintenance is</b></a><a class="nx" href="lehmans-laws.html"><span class="mono">Next →</span><b>Lehman's laws</b></a></nav><footer class="foot"><p class="credit">Based on the course <b>1302485 Software Maintenance & Re-engineering</b> taught by <b>Dr. Suhair Alhaj Hassan</b> at Applied Science Private University (ASU), Amman. Prepared by Ahmed Abu Alrob.</p><div class="links"><a href="index.html">Maintenance.guide</a><a href="glossary.html">Glossary</a><a href="formulas.html">Formulas</a><a href="practice.html">Practice</a><a href="about.html">About</a></div></footer></div></main>
+  <aside class="toc" id="toc" aria-label="On this page"><div class="mono" style="margin-bottom:10px">On this page</div><a href="#why-it-matters" class=deep>Why it matters</a><a href="#technical-difficulties">Technical difficulties</a><a href="#problems-in-managing-maintenance">Problems in managing maintenance</a><a href="#decision-theory">Decision theory</a><a href="#maintenance-cost">Maintenance cost</a><a href="#maintenance-cost-factors">Maintenance cost factors</a><a href="#common-mistakes">Common mistakes</a><a href="#practice" class=deep>Practice</a><a href="#check-yourself" class=deep>Check yourself</a><a href="#sources" class=deep>Sources</a></aside>
+</div>
+<script>window.MG={base:"",lang:"en",t:{"more": "More", "right": "Correct.", "wrong": "Not quite.", "noHits": "No match for “%s”.", "k_topic": "TOPIC", "k_section": "SECTION", "k_term": "TERM", "k_page": "PAGE"}}</script>
+<script src="assets/data.en.js?v=3"></script>
+<script src="assets/site.js?v=3"></script>
+</body>
+</html>

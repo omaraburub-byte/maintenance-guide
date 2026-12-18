@@ -1,0 +1,50 @@
+<!--meta {"lede": "A <b>dynamic</b> slice is computed for <b>one particular execution</b>. It is smaller than the static slice and is aimed at finding bugs.", "read": 7, "level": 3, "source": "Ch. 4", "ghost": "S(i,p,v)"} -->
+<section data-title="Why it matters" class="why-blk">
+<ul class="why"><li><span>It is the debugging version of slicing: given a failing input, which statements really produced the bad value?</span></li><li><span>Exam questions give an input and an execution history and ask for the slice.</span></li></ul>
+</section>
+<section data-title="Definition">
+<div class="rule"><div class="eq">criterion = ⟨ i, p, v ⟩</div><div class="terms"><div><var>i</var>the input</div><div><var>p</var>the program point (a line, with the iteration number if it ran more than once)</div><div><var>v</var>the variable</div></div></div><p>A dynamic slice preserves the meaning of the criterion variable for a <b>single input</b>.</p><p><b>Advantages:</b> it is deterministic rather than probabilistic; it makes bugs easier to localise; it handles run-time array and pointer references.</p>
+</section>
+<section data-title="How to compute it">
+<p>Run (or trace) the program on input i. Write the <b>execution history</b>, listing each executed line with its iteration number as a superscript: line 2 run for the first time is 2¹. Then take the backward slice <b>only through the statements that actually executed</b>, using the values that actually flowed.</p>
+</section>
+<section data-title="Example 1">
+
+<pre><span class="n"> 1</span>  read(n)
+<span class="n"> 2</span>  for (i = 1; i &lt;= n; i++) {
+<span class="n"> 3</span>    a = 2
+<span class="n"> 4</span>    if (c1 == 1) then
+<span class="n"> 5</span>      if (c2 == 1) then
+<span class="n"> 6</span>        a = 4
+<span class="n"> 7</span>      else
+<span class="n"> 8</span>        a = 6
+<span class="n"> 9</span>    z = a }
+<span class="n">10</span>  write(z)</pre>
+<p>Assume input n = 1 and c1, c2 both true. History: 1¹, 2¹, 3¹, 4¹, 5¹, 6¹, 9¹, 2², 10¹. Criterion ⟨n = 1, 10¹, z⟩.</p>
+<ul><li>z at line 10 comes from line 9 (z = a).</li><li>a was last defined at line 6 (a = 4). Line 3 (a = 2) ran, but its value was overwritten, so it is <b>not</b> in the dynamic slice.</li>
+<li>Line 6 ran because lines 5 and 4 were true; they run inside the for loop (line 2), which uses n from line 1.</li>
+<li>Lines 7 and 8 (the else branch) never ran.</li></ul>
+<p class="final">Dynamic slice = lines 1, 2, 4, 5, 6, 9, 10.</p>
+</section>
+<section data-title="Example 2: another input">
+
+<p>Same program, n = 1, c1 true and c2 false. History: 1¹, 2¹, 3¹, 4¹, 5¹, 8¹, 9¹, 2², 10¹. Now a = 6 (line 8) reaches z.</p>
+<p class="final">Dynamic slice = lines 1, 2, 4, 5, 8, 9, 10.</p>
+<p>The static slice for z at line 10 would contain <b>all</b> of lines 1–10 (both branches and line 3), so dynamic slices are smaller and more precise for a given input.</p>
+</section>
+<section data-title="Common mistakes">
+<div class="mist"><div><p><b>Including statements that ran but were overwritten.</b> A statement must contribute the value that reached the criterion.</p></div><div><p><b>Including the branch that did not execute.</b> The history says which branch ran. The other one is not in the slice.</p></div><div><p><b>Forgetting the criterion line itself.</b> Line 10 is part of the slice.</p></div></div>
+</section>
+<section data-title="Practice" data-kind="practice">
+<div class="q"><span class="qn">Q5</span><span class="tag">dynamic slice</span>
+<p>Using the program above with input n = 2, c1 and c2 true for both iterations, how many times does line 9 execute, and is the dynamic slice for ⟨n = 2, 10¹, z⟩ different from the n = 1 case?</p>
+<details><summary>Answer</summary><div class="ans"><p>The loop runs twice, so line 9 executes twice (9¹, 9²). The final z comes from the second iteration (a = 4 again), so the set of <b>lines</b> is the same: 1, 2, 4, 5, 6, 9, 10. Only the execution count changes.</p></div></details>
+</div>
+
+</section>
+<section data-title="Check yourself" data-kind="quiz">
+<div class="quiz" data-quiz='[{"q": "A dynamic slicing criterion is…", "o": ["⟨input, point, variable⟩", "⟨line, variable⟩", "⟨file, line⟩"], "a": 0, "w": "It depends on one input."}, {"q": "A statement that ran but whose value was overwritten before use is…", "o": ["not in the dynamic slice", "always in the slice", "in the forward slice"], "a": 0, "w": "It did not contribute."}]'></div>
+</section>
+<section data-title="Sources" class="deep" data-kind="sources">
+<ul><li>Course slides, Chapter 4.</li><li>B. Korel and J. Laski, "Dynamic program slicing", Information Processing Letters, 1988.</li></ul>
+</section>
