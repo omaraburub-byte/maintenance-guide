@@ -802,3 +802,16 @@ section.blk#start::before,section.blk#parts::before{display:none}
 @keyframes hop2{0%{transform:translateY(0)}50%{transform:translateY(-.9px)}}
 @media(max-width:600px){.walkers .hh-note{display:none}}
 .home-hero .stat-row{margin-top:46px}
+/* smaller residents that only shuffle a little */
+.walkers{height:96px;max-width:560px;margin-top:26px}
+.walkers .floor{bottom:10px}
+.wk{width:54px;bottom:14px;left:calc(8% + var(--i)*22%)}
+.wk svg{width:54px}
+.wk .nm{display:none}
+.walkers .hh-note{top:-30px}
+@media(prefers-reduced-motion:no-preference){
+ .wk{animation:shuffle var(--t) ease-in-out infinite alternate;animation-delay:var(--o)}
+ .wk:nth-child(1){--t:3.4s;--o:0s}.wk:nth-child(2){--t:4.2s;--o:-1.5s}.wk:nth-child(3){--t:3.8s;--o:-2.5s}.wk:nth-child(4){--t:4.6s;--o:-.7s}
+}
+@keyframes shuffle{from{transform:translateX(-22px)}to{transform:translateX(22px)}}
+.walkers{margin-top:46px;height:100px}.walkers .hh-note{top:-34px}
