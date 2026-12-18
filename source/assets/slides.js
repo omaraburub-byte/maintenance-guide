@@ -38,13 +38,23 @@ const setDone=(id,v)=>{if(v){done.add(id);off.delete(id)}else{done.delete(id);of
 if(items.length){
   const secs=$$("main section.blk[id]");
   const order=new Map(secs.map((s,i)=>[s.id,i]));
-  let tick=false;
+  let tick=false,lastSec=-2,hover=false;
+  if(rail){rail.addEventListener("pointerenter",()=>hover=true);rail.addEventListener("pointerleave",()=>hover=false)}
+  /* the slides of the section being read slide to the top of the panel */
+  const follow=()=>{
+    if(hover||!col||col.dataset.tab!=="rail")return;
+    if(col.scrollHeight<=col.clientHeight+4&&!col.classList.contains("open"))return;
+    const first=items.find(el=>order.get(el.dataset.sec)===lastSec);if(!first)return;
+    const g=first.getBoundingClientRect().top-col.getBoundingClientRect().top;
+    col.scrollTo({top:col.scrollTop+g-70,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
+  };
   const track=()=>{
     tick=false;
     const line=innerHeight*.4;let last=-1;
     secs.forEach((s,i)=>{if(s.offsetParent!==null&&s.getBoundingClientRect().top<line)last=i});
     if(scrollY+innerHeight>=document.documentElement.scrollHeight-4&&secs.length)last=secs.length-1;
     let changed=false;
+    if(last!==lastSec){lastSec=last;follow()}
     items.forEach(el=>{
       const i=order.get(el.dataset.sec);
       el.classList.toggle("on",i===last);

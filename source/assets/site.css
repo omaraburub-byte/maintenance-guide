@@ -761,3 +761,21 @@ section.blk#start::before,section.blk#parts::before{display:none}
 .stat-row{gap:14px}.stat-row div{padding:12px 14px 10px}
 @media(min-width:960px){.hh-art{margin-top:-20px}}
 @media(min-width:1080px){.menu-btn{display:none!important}}
+
+/* pixel residents card */
+.hh-art.px-card{aspect-ratio:auto;max-width:500px;background:var(--card) var(--grain);box-shadow:var(--shadow);padding:clamp(70px,9vw,96px) 18px 14px;transform:rotate(1.2deg);position:relative;border-radius:2px;margin-top:0}
+.hh-art.px-card::before{content:"";position:absolute;top:-11px;left:50%;width:96px;height:23px;background:color-mix(in srgb,var(--sable) 75%,transparent);transform:translateX(-50%) rotate(-3deg)}
+.hh-art.px-card svg{display:block}
+.hh-art.px-card .hh-note{font-size:clamp(1.3rem,2.6vw,1.9rem);line-height:1.05}
+.px-card .nm{font:500 11px var(--m);letter-spacing:.14em;text-transform:uppercase;fill:#555}
+@media(prefers-reduced-motion:no-preference){.px-card .hop{animation:hop 1.1s steps(2,jump-none) infinite;animation-delay:var(--d)}}
+@keyframes hop{0%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@media(min-width:960px){.hh-art.px-card{margin-top:0}}
+/* slide rail: the slide for the section you are reading steps forward */
+.sl{transition:opacity .3s,filter .3s,transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.sl.on{transform:rotate(-1.2deg) scale(1.03);border-color:var(--ink);box-shadow:5px 6px 0 var(--valtron);z-index:2;opacity:1;filter:none}
+.sl.on::before{content:"";position:absolute;top:-6px;left:50%;width:48px;height:13px;background:color-mix(in srgb,var(--sable) 80%,transparent);transform:translateX(-50%) rotate(2deg);z-index:3}
+.sl.on .lbl{background:color-mix(in srgb,var(--valtron) 35%,transparent)}
+.rightcol{scroll-behavior:smooth}
+.hh-art.px-card{padding-top:clamp(64px,7vw,84px);max-width:540px}
+.hh-art.px-card .hh-note{top:5%!important}
