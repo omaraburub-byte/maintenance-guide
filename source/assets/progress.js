@@ -28,7 +28,8 @@ function paint(){
   topics.forEach(t=>t.el.classList.toggle("read",read.has(t.slug)));
   const P=$("#pcPct");if(P){
     P.textContent=pct+"%";$("#pcBar").style.width=pct+"%";
-    $("#pcLine").textContent=`Slides ${sd} / ${NS} · Topics ${tr} / ${topics.length}`;
+    const labs=get("mg-labs").size;
+    $("#pcLine").textContent=`Slides ${sd} / ${NS} · Topics ${tr} / ${topics.length} · Lab exercises solved ${labs}`;
     $("#pcParts").innerHTML=parts.map(p=>{const n=p.slugs.filter(s=>read.has(s)).length;
       return `<li class="${n===p.slugs.length?"ok":""}"><span class="mono">${p.num}</span><b>${p.name}</b><i>${n} / ${p.slugs.length}</i></li>`}).join("");
   }
