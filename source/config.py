@@ -6,7 +6,7 @@ SITE = {
     "brand_text": "Maintenance.guide",
     "tagline": "software maintenance, simply",
     "title": "Software Maintenance & Re-engineering: a study guide",
-    "site_url": "https://ahmadrob.github.io/maintenance-guide/",
+    "site_url": "https://omaraburub-byte.github.io/maintenance-guide/",
     "og_alt": "Maintenance.guide: Software maintenance, simply. A free study guide for Software Maintenance & Re-engineering at ASU.",
     "blurb": ("A free study guide to software maintenance and re-engineering with one page per topic: impact analysis, "
               "control flow graphs, program slicing, regression testing, refactoring, maintenance cost and legacy systems, "
