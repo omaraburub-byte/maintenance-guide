@@ -959,3 +959,4 @@ section.blk#progress{margin-top:clamp(50px,8vh,90px)}
 .toc{position:relative}
 @media(max-width:1399px){.rc-btn{display:none!important}}
 @media(min-width:1400px){html.rc-mini .rightcol,html.rc-mini .toc{min-height:150px}}
+.brand::before{background:url(favicon.svg) center/cover no-repeat!important;border:0!important;box-shadow:0 2px 6px rgba(0,0,0,.2)!important;border-radius:9px!important}
