@@ -906,3 +906,13 @@ section.blk#progress{margin-top:clamp(50px,8vh,90px)}
 .hx-test.bad{background:#f0a898;color:#151515}
 .hx-test.miss{border-style:dashed;border-color:var(--amber)}
 @media print{.hx{display:none}}
+
+.hx-opts{display:grid;gap:8px;margin:0 0 6px}
+.hx-opt{display:flex;gap:12px;align-items:flex-start;text-align:start;width:100%;padding:10px 12px;border:1.5px solid var(--ink);border-radius:2px;background:var(--card);cursor:pointer;font:inherit;color:var(--ink);box-shadow:3px 3px 0 rgba(0,0,0,.1)}
+.hx-opt .k{flex:none;background:var(--ink);color:var(--bg);padding:1px 6px;border-radius:2px}
+.hx-opt .t{flex:1}.hx-opt .t.pre{white-space:pre;font:500 .84rem/1.45 var(--m);overflow-x:auto}
+.hx-opt:hover{background:var(--valtron)}
+.hx-opt.sel{background:var(--lark)}
+.hx-opt.good{background:color-mix(in srgb,var(--edda) 70%,var(--card));border-color:var(--ok)}
+.hx-opt.bad{background:#f0a898;color:#151515}
+.hx-opt.miss{border-style:dashed;border-color:var(--amber);background:color-mix(in srgb,var(--amber) 16%,var(--card))}

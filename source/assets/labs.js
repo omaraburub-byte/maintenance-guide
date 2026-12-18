@@ -253,7 +253,40 @@ function labSelect(root,cfg){
   });
 }
 
-const T={pick:labPick,slice:labSlice,edges:labEdges,cc:labCC,metrics:labMetrics,select:labSelect};
+
+/* ---------- choose: pick the right option(s), optionally with a code snippet ---------- */
+function labChoose(root,cfg){
+  shell(root,cfg,(body,e,c)=>{
+    const multi=!!e.multi,ans=new Set(e.answer),sel=new Set();let locked=false;
+    body.append(h("p",{class:"hx-q",html:e.prompt}));
+    if(e.code)body.append(h("div",{class:"hx-code static"},...e.code.map((t,i)=>h("div",{class:"hx-line static"},h("span",{class:"n",text:String(i+1).padStart(2," ")}),h("span",{class:"t",text:t})))));
+    const list=h("div",{class:"hx-opts",role:multi?"group":"radiogroup"}),bs=[];
+    const order=e.options.map((_,i)=>i);
+    if(!e.fixed)for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}  /* the right answer is not always A */
+    order.forEach((i,pos)=>{
+      const o=e.options[i];
+      const b=h("button",{type:"button","data-i":i,class:"hx-opt"+(Array.isArray(o)?" codeopt":""),role:multi?"checkbox":"radio","aria-checked":"false"},
+        h("span",{class:"k mono",text:String.fromCharCode(65+pos)}),
+        Array.isArray(o)?h("span",{class:"t pre",text:o.join("\n")}):h("span",{class:"t",html:o}));
+      b.onclick=()=>{if(locked)return;
+        if(multi){sel.has(i)?sel.delete(i):sel.add(i)}else{sel.clear();sel.add(i)}
+        bs.forEach(x=>{const k=+x.dataset.i;x.classList.toggle("sel",sel.has(k));x.setAttribute("aria-checked",sel.has(k))})};
+      list.append(b);bs.push(b);
+    });
+    const fb=feedback();
+    const check=()=>{
+      if(!sel.size){say(fb,null,"Choose an answer first.");return}
+      locked=true;const wrong=[...sel].filter(x=>!ans.has(x)),miss=[...ans].filter(x=>!sel.has(x));
+      bs.forEach(b=>{const i=+b.dataset.i;b.classList.remove("good","bad","miss");if(sel.has(i)&&ans.has(i))b.classList.add("good");else if(sel.has(i))b.classList.add("bad");else if(ans.has(i))b.classList.add("miss")});
+      if(!wrong.length&&!miss.length){say(fb,true,"Correct.",e.explain);c.done()}
+      else say(fb,false,multi?`${wrong.length?wrong.length+" wrong (red). ":""}${miss.length?miss.length+" missed (dashed). ":""}`:"Not quite. The right answer is outlined.",e.explain);
+    };
+    const reset=()=>{locked=false;sel.clear();bs.forEach(b=>{b.classList.remove("sel","good","bad","miss");b.setAttribute("aria-checked","false")});fb.className="hx-fb";fb.textContent=""};
+    body.append(list,btns(btn("Check",check,"chip primary"),btn("Clear",reset),btn("Next",c.next)),fb);
+  });
+}
+
+const T={choose:labChoose,pick:labPick,slice:labSlice,edges:labEdges,cc:labCC,metrics:labMetrics,select:labSelect};
 document.querySelectorAll(".hx[data-lab]").forEach(el=>{
   try{const cfg=JSON.parse(el.dataset.cfg||"{}");(T[el.dataset.lab]||(()=>{}))(el,cfg)}catch(err){el.textContent="This lab could not load.";console.error(err)}
 });
