@@ -7,7 +7,8 @@ import typeset
 
 SRC = pathlib.Path(__file__).resolve().parent
 OUT = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else SRC.parent
-VERSION = "4"
+import hashlib as _h
+VERSION = _h.md5(b"".join((SRC/"assets"/f).read_bytes() for f in ("site.css","site.js","slides.js"))).hexdigest()[:8]  # changes whenever an asset changes, so browsers never keep a stale copy
 
 def slugify(s):
     s = re.sub(r"<[^>]+>", "", s).lower()
