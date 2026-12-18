@@ -38,6 +38,8 @@ const setDone=(id,v)=>{if(v){done.add(id);off.delete(id)}else{done.delete(id);of
 if(items.length){
   const secs=$$("main section.blk[id]");
   const order=new Map(secs.map((s,i)=>[s.id,i]));
+  const cnt=new Map(),slot=new Map();
+  items.forEach(el=>{const k=cnt.get(el.dataset.sec)||0;slot.set(el,k);cnt.set(el.dataset.sec,k+1)});
   let tick=false,lastSec=-2,hover=false;
   if(rail){rail.addEventListener("pointerenter",()=>hover=true);rail.addEventListener("pointerleave",()=>hover=false)}
   /* the slides of the section being read slide to the top of the panel */
@@ -58,7 +60,14 @@ if(items.length){
     items.forEach(el=>{
       const i=order.get(el.dataset.sec);
       el.classList.toggle("on",i===last);
-      if(i!==undefined&&i<=last&&!done.has(el.dataset.id)&&!off.has(el.dataset.id)){done.add(el.dataset.id);changed=true}
+      if(i===undefined||done.has(el.dataset.id)||off.has(el.dataset.id))return;
+      let hit=i<last;
+      if(i===last){  /* inside this section: tick its slides one by one as you read down it */
+        const r=secs[i].getBoundingClientRect(),k=slot.get(el),m=cnt.get(el.dataset.sec);
+        const p=Math.min(1,Math.max(0,(line-r.top)/Math.max(1,r.height*.85)));
+        hit=p>=k/m;
+      }
+      if(hit){done.add(el.dataset.id);changed=true}
     });
     if(changed){save(KD,done);paint()}
   };
