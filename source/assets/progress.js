@@ -19,6 +19,19 @@ if(topics.some(t=>t.slug===here)){
   addEventListener("scroll",check,{passive:true});setTimeout(check,600);
 }
 
+const pageSlides=(window.MG_SLIDES&&MG_SLIDES.pages)||{};
+function ringPaint(sl){
+  $$("#side .part").forEach(pt=>{
+    const slugs=$$("li a",pt).map(a=>slugOf(a.getAttribute("href")));
+    let tot=0,got=0;
+    slugs.forEach(sg=>{tot++;if(read.has(sg))got++;(pageSlides[sg]||[]).forEach(i=>{tot++;if(sl.has(i))got++})});
+    const pc=tot?Math.round(100*got/tot):0;
+    const fg=$(".ring .fg",pt);if(fg)fg.style.strokeDashoffset=String(100-pc);
+    pt.classList.toggle("full",pc>=100);
+    const nm=($(".nm",pt)||{}).textContent||"";
+    $("h4",pt).title=`${nm}: ${pc}%`;pt.dataset.pc=pc;
+  });
+}
 function paint(){
   read=get("mg-read");
   const sl=get("mg-slides"),ids=(window.MG_SLIDES&&MG_SLIDES.ids)||[];
@@ -26,6 +39,7 @@ function paint(){
   const tot=NS+topics.length, pct=tot?Math.round(100*(sd+tr)/tot):0;
   const chip=$("#progChip");if(chip){chip.textContent=pct+"%";chip.classList.toggle("full",pct>=100)}
   topics.forEach(t=>t.el.classList.toggle("read",read.has(t.slug)));
+  ringPaint(sl);
   const P=$("#pcPct");if(P){
     P.textContent=pct+"%";$("#pcBar").style.width=pct+"%";
     const labs=get("mg-labs").size;
@@ -36,6 +50,17 @@ function paint(){
 }
 const R=$("#pcReset");
 if(R)R.onclick=()=>{if(!confirm("Reset all progress saved on this device?"))return;["mg-read","mg-slides","mg-slides-off"].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});read=new Set();paint();location.reload()};
+/* shrinkable panels (wide screens): the choice is remembered on this device */
+const ROOT=document.documentElement;
+const mini=(btn,cls,key,label)=>{
+  if(!btn)return;
+  const sync=()=>{const on=ROOT.classList.contains(cls);btn.setAttribute("aria-expanded",String(!on));btn.setAttribute("aria-label",(on?"Expand ":"Shrink ")+label);btn.title=on?"Expand":"Shrink"};
+  btn.onclick=()=>{const on=!ROOT.classList.contains(cls);ROOT.classList.toggle(cls,on);try{localStorage.setItem(key,on?"1":"0")}catch(e){}sync()};
+  sync();
+};
+mini($("#sideMini"),"side-mini","mg-side-mini","topics panel");
+mini($("#rcMini"),"rc-mini","mg-rc-mini","side panel");
+$$("#side .part h4").forEach(h=>h.addEventListener("click",e=>{if(ROOT.classList.contains("side-mini")){e.preventDefault();ROOT.classList.remove("side-mini");try{localStorage.setItem("mg-side-mini","0")}catch(x){}const b=$("#sideMini");if(b)b.setAttribute("aria-label","Shrink topics panel")}}));
 addEventListener("storage",paint);
 paint();setInterval(paint,1500);
 })();

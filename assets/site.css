@@ -916,3 +916,46 @@ section.blk#progress{margin-top:clamp(50px,8vh,90px)}
 .hx-opt.good{background:color-mix(in srgb,var(--edda) 70%,var(--card));border-color:var(--ok)}
 .hx-opt.bad{background:#f0a898;color:#151515}
 .hx-opt.miss{border-style:dashed;border-color:var(--amber);background:color-mix(in srgb,var(--amber) 16%,var(--card))}
+
+/* ---------- part progress rings + shrinkable panels ---------- */
+.part h4{align-items:center;gap:10px;cursor:default}
+.part h4 .mono{display:none}
+.ring{flex:none;width:30px;height:30px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:3.4}
+.ring .bg{stroke:var(--hair2)}
+.ring .fg{stroke:var(--tape-c,var(--sable));stroke-dasharray:100;stroke-dashoffset:100;stroke-linecap:round;transition:stroke-dashoffset .6s ease}
+.ring text{transform:rotate(90deg);transform-origin:15px 15px;font:700 10px var(--m);fill:var(--ink);stroke:none}
+.part:nth-of-type(4n+1){--tape-c:var(--sable)}.part:nth-of-type(4n+2){--tape-c:#7d78a8}.part:nth-of-type(4n+3){--tape-c:#5d8d7c}.part:nth-of-type(4n){--tape-c:#c27a95}
+.part.full .ring .bg{fill:var(--tape-c);stroke:var(--tape-c)}.part.full .ring .fg{stroke:var(--tape-c)}.part.full .ring text{fill:#fff}
+.mini-btn{display:none;align-items:center;justify-content:center;gap:8px;border:1.5px solid var(--ink);background:var(--card);border-radius:2px;width:30px;height:28px;cursor:pointer;font:700 1rem/1 var(--m);color:var(--ink);box-shadow:2px 2px 0 rgba(0,0,0,.12);padding:0}
+.mini-btn:hover{background:var(--valtron)}
+@media(min-width:1080px){
+  .side .mini-btn{display:inline-flex;position:absolute;top:10px;right:10px}
+  .side{transition:padding .3s}
+  /* left panel, shrunk to a strip of progress rings */
+  html.side-mini:not(.side-hidden) .shell{grid-template-columns:84px minmax(0,1fr)}
+  html.side-mini:not(.side-hidden) .side{padding:46px 0 18px;margin-left:12px;overflow:hidden;transform:none}
+  html.side-mini:not(.side-hidden) .side-links,html.side-mini:not(.side-hidden) .part ul,html.side-mini:not(.side-hidden) .side .note,html.side-mini:not(.side-hidden) .part h4 .nm{display:none}
+  html.side-mini:not(.side-hidden) .part{margin:0 0 14px}
+  html.side-mini:not(.side-hidden) .part h4{justify-content:center;padding:0;cursor:pointer}
+  html.side-mini:not(.side-hidden) .ring{width:38px;height:38px}
+  html.side-mini:not(.side-hidden) .side .mini-btn{right:auto;left:50%;margin-left:-15px}
+  html.side-mini:not(.side-hidden) .side .mini-btn span{display:inline-block;transform:rotate(180deg)}
+}
+@media(min-width:1400px){
+  html.side-mini:not(.side-hidden) .shell.has-toc{grid-template-columns:84px minmax(0,1fr) 300px}
+  html.side-mini:not(.side-hidden).rc-mini .shell.has-toc{grid-template-columns:84px minmax(0,1fr) 46px}
+  html.rc-mini .shell.has-toc{grid-template-columns:272px minmax(0,1fr) 46px}
+  html.rc-mini.side-hidden .shell.has-toc{grid-template-columns:210px minmax(0,1fr) 46px}
+  .rightcol .mini-btn,.toc .mini-btn{display:inline-flex;position:absolute;top:0;right:0}
+  .rightcol,.toc{position:sticky}
+  html.rc-mini .rightcol,html.rc-mini .toc{overflow:hidden;padding:40px 0 0;width:46px}
+  html.rc-mini .rightcol>*:not(.rc-btn),html.rc-mini .toc>*:not(.rc-btn){display:none!important}
+  html.rc-mini .rc-btn{left:6px;right:auto;top:0}
+  html.rc-mini .rc-btn span{display:inline-block;transform:rotate(180deg)}
+  html.rc-mini .rc-btn::after{content:attr(data-lbl);position:absolute;top:38px;left:50%;writing-mode:vertical-rl;transform:translateX(-50%);font:600 .68rem var(--m);text-transform:uppercase;letter-spacing:.14em;color:var(--mid);white-space:nowrap}
+  .rightcol,.toc{padding-top:34px}
+}
+.toc{position:relative}
+@media(max-width:1399px){.rc-btn{display:none!important}}
+@media(min-width:1400px){html.rc-mini .rightcol,html.rc-mini .toc{min-height:150px}}

@@ -88,19 +88,21 @@ ICON_MENU = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h1
 ICON_MOON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>'
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Caveat:wght@500;600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Math&display=swap" rel="stylesheet">')
-THEME_BOOT = "<script>try{var t=localStorage.getItem('mg-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script><script>try{if(localStorage.getItem('mg-side')==='1')document.documentElement.classList.add('side-hidden')}catch(e){}</script>"
+THEME_BOOT = "<script>try{var t=localStorage.getItem('mg-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script><script>try{if(localStorage.getItem('mg-side')==='1')document.documentElement.classList.add('side-hidden');if(localStorage.getItem('mg-side-mini')==='1')document.documentElement.classList.add('side-mini');if(localStorage.getItem('mg-rc-mini')==='1')document.documentElement.classList.add('rc-mini')}catch(e){}</script>"
 
 def sidebar(lang, active, base):
     S = STRINGS[lang]
     links = [("index", S["home"]), ("glossary", S["glossary"]), ("formulas", S["formulas"]),
              ("practice", S["practice"]), ("flashcards", S["flashcards"])]
-    h = ['<div class="side-links">']
+    h = ['<button type="button" class="mini-btn" id="sideMini" aria-label="Shrink topics panel" title="Shrink"><span aria-hidden="true">‹</span></button><div class="side-links">']
     for slug, t in links:
         cur = ' aria-current="page"' if slug == active else ""
         h.append(f'<a href="{base}{"" if slug=="index" else slug+".html"}"{cur}>{t}</a>' if slug != "index" else f'<a href="{base}index.html"{cur}>{t}</a>')
     h.append(extra_links(S, base) + '</div>')
     for num, name, _, _, topics in PARTS:
-        h.append(f'<div class="part"><h4><span class="mono">{S["part"]} {num}</span>{name}</h4><ul>')
+        ring = (f'<svg class="ring" viewBox="0 0 30 30" aria-hidden="true"><circle class="bg" cx="15" cy="15" r="12"/><circle class="fg" cx="15" cy="15" r="12" pathLength="100"/>'
+                f'<text x="15" y="19.4" text-anchor="middle">{num}</text></svg>')
+        h.append(f'<div class="part" data-part="{num}"><h4>{ring}<span class="mono">{S["part"]} {num}</span><span class="nm">{name}</span></h4><ul>')
         for slug, t in topics:
             cur = ' aria-current="page"' if slug == active else ""
             h.append(f'<li><a href="{base}{slug}.html"{cur}>{t}</a></li>')
@@ -213,7 +215,13 @@ def render_sections(secs, numbered=True):
 
 def toc_html(lang, toc):
     a = "".join(f'<a href="#{i}"{" class=deep" if d else ""}>{html.escape(t)}</a>' for i, t, d in toc)
-    return f'<aside class="toc" id="toc" aria-label="{STRINGS[lang]["onPage"]}"><div class="mono" style="margin-bottom:10px">{STRINGS[lang]["onPage"]}</div>{a}</aside>'
+    return f'<aside class="toc" id="toc" aria-label="{STRINGS[lang]["onPage"]}"><button type="button" class="mini-btn rc-btn" id="rcMini" data-lbl="Contents" aria-label="Shrink side panel"><span aria-hidden="true">›</span></button><div class="mono" style="margin-bottom:10px">{STRINGS[lang]["onPage"]}</div>{a}</aside>'
+
+def _pages(slides):
+    d = {}
+    for c in slides["chapters"]:
+        for sl in c["slides"]: d.setdefault(sl["p"], []).append(f'c{c["id"]}-{sl["n"]:02d}')
+    return d
 
 def load_slides(lang):
     p = SRC / "data" / lang / "slides.json"
@@ -246,7 +254,7 @@ def rail_html(lang, slug, secs, slides, base):
 def rightcol(lang, toc, rail):
     if not rail: return toc
     tabs = '<div class="rc-tabs" role="group" aria-label="Side panel"><button type="button" data-t="rail" aria-pressed="true">Slides</button><button type="button" data-t="toc" aria-pressed="false">On this page</button></div>'
-    return f'<div class="rightcol" data-tab="rail">{tabs}{rail}{toc}</div><button type="button" class="rail-fab" id="railFab" aria-expanded="false">Slides <span id="railFabN"></span></button>'
+    return f'<div class="rightcol" data-tab="rail"><button type="button" class="mini-btn rc-btn" id="rcMini" data-lbl="Slides" aria-label="Shrink side panel"><span aria-hidden="true">›</span></button>{tabs}{rail}{toc}</div><button type="button" class="rail-fab" id="railFab" aria-expanded="false">Slides <span id="railFabN"></span></button>'
 
 def build_lang(lang):
     S, L = STRINGS[lang], LANGS[lang]
@@ -352,7 +360,7 @@ def build_lang(lang):
         "window.MG_CARDS=" + json.dumps(cards, ensure_ascii=False) + ";\n"
         "window.MG_QUIZ=" + json.dumps(quiz_bank, ensure_ascii=False) + ";\n"
         + ("window.MG_SLIDES=" + json.dumps({"ids": [f'c{c["id"]}-{sl["n"]:02d}' for c in slides["chapters"] for sl in c["slides"]], "ch": {str(c["id"]): [f'c{c["id"]}-{sl["n"]:02d}' for sl in c["slides"]] for c in slides["chapters"]},
-                                              "meta": {f'c{c["id"]}-{sl["n"]:02d}': [c["id"], sl["n"], sl["t"], sl["p"], sl["s"]] for c in slides["chapters"] for sl in c["slides"]}}, ensure_ascii=False) + ";\n" if slides else ""), encoding="utf-8")
+                                              "meta": {f'c{c["id"]}-{sl["n"]:02d}': [c["id"], sl["n"], sl["t"], sl["p"], sl["s"]] for c in slides["chapters"] for sl in c["slides"]}, "pages": _pages(slides)}, ensure_ascii=False) + ";\n" if slides else ""), encoding="utf-8")
     return len(seq), len(gloss), len(quiz_bank)
 
 def practice_html(base):
