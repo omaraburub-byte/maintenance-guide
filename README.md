@@ -1,5 +1,7 @@
 # Maintenance.guide: a free study guide to software maintenance and re-engineering
 
+**Open the site: https://omaraburub-byte.github.io/maintenance-guide/**
+
 One page per topic, with worked examples, common mistakes, practice problems with answers, a glossary, formulas and flashcards.
 
 Based on the course **1302485 Software Maintenance & Re-engineering** taught by **Dr. Suhair Alhaj Hassan** at Applied Science Private University (ASU), Amman. Prepared by Ahmed Abu Alrob.
@@ -24,7 +26,7 @@ Pages for Parts 1 to 6 follow the lecture slides (Chapters 1 to 6). Part 7 follo
 
 ## Publish on GitHub Pages
 
-Settings → Pages → *Deploy from a branch* → `main` / `(root)`. Keep `.nojekyll`.
+Settings → Pages → *Source: Deploy from a branch* → branch `main`, folder `/ (root)` → Save. The site appears at the link above after a minute or two. Keep `.nojekyll`.
 
 ## Change or add content
 
