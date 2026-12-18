@@ -7,7 +7,7 @@ import typeset
 
 SRC = pathlib.Path(__file__).resolve().parent
 OUT = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else SRC.parent
-VERSION = "3"
+VERSION = "4"
 
 def slugify(s):
     s = re.sub(r"<[^>]+>", "", s).lower()
@@ -125,6 +125,7 @@ def footer(lang, base):
 def shell(lang, *, base, title, desc, active, main, toc="", wide=False):
     S, L = STRINGS[lang], LANGS[lang]
     tjs = json.dumps({k: S[k] for k in ("more", "right", "wrong", "noHits", "k_topic", "k_section", "k_term", "k_page")}, ensure_ascii=False)
+    slides_js = f'<script src="{base}assets/slides.js?v={VERSION}"></script>\n' if (SRC / 'data' / lang / 'slides.json').exists() else ''
     top_links = "".join(f'<a href="{base}{s}.html"{" aria-current=page" if s==active else ""}>{S[s]}</a>' for s in ("glossary", "formulas", "practice", "flashcards"))
     return f"""<!DOCTYPE html>
 <html lang="{lang}" dir="{L['dir']}">
@@ -175,7 +176,7 @@ def shell(lang, *, base, title, desc, active, main, toc="", wide=False):
 <script>window.MG={{base:"{base}",lang:"{lang}",t:{tjs}}}</script>
 <script src="{base}assets/data.{lang}.js?v={VERSION}"></script>
 <script src="{base}assets/site.js?v={VERSION}"></script>
-</body>
+{slides_js}</body>
 </html>
 """
 
@@ -210,6 +211,39 @@ def toc_html(lang, toc):
     a = "".join(f'<a href="#{i}"{" class=deep" if d else ""}>{html.escape(t)}</a>' for i, t, d in toc)
     return f'<aside class="toc" id="toc" aria-label="{STRINGS[lang]["onPage"]}"><div class="mono" style="margin-bottom:10px">{STRINGS[lang]["onPage"]}</div>{a}</aside>'
 
+def load_slides(lang):
+    p = SRC / "data" / lang / "slides.json"
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
+
+def rail_html(lang, slug, secs, slides, base):
+    """The lecture-slide rail for one topic page. Every slide points at a section of the page, checked at build time."""
+    if not slides: return ""
+    ids = {html.unescape(strip(a.get("data-title", ""))): a["id"] for a in secs}
+    note = slides.get("notes", {}).get(slug)
+    mine = [(c, sl) for c in slides["chapters"] for sl in c["slides"] if sl["p"] == slug]
+    if not mine and not note: return ""
+    if not mine:
+        return f'<aside class="rail" id="rail" aria-label="Lecture slides"><div class="rail-h"><b>Lecture slides</b></div><p class="rail-note">{html.escape(note)}</p></aside>'
+    out = [f'<aside class="rail" id="rail" aria-label="Lecture slides" data-page="{slug}"><div class="rail-h"><b>Lecture slides</b><span class="mono" id="railCount"></span></div><div class="rail-bar"><i id="railBar"></i></div>']
+    cur = None
+    for c, sl in mine:
+        if sl["s"] not in ids: raise SystemExit(f'slides.json: page {slug} has no section "{sl["s"]}" (slide {c["id"]}/{sl["n"]})')
+        if c["id"] != cur:
+            if cur is not None: out.append("</div>")
+            cur = c["id"]; out.append(f'<div class="rail-g"><div class="mono rail-t">Chapter {c["id"]} · {html.escape(c["title"])}</div>')
+        sid, t = f'c{c["id"]}-{sl["n"]:02d}', html.escape(sl["t"])
+        out.append(f'<div class="sl" data-id="{sid}" data-sec="{ids[sl["s"]]}" data-t="{t}" data-ch="{c["id"]}" data-n="{sl["n"]}">'
+                   f'<button type="button" class="chk" aria-pressed="false" aria-label="Mark slide {sl["n"]} as covered"></button>'
+                   f'<button type="button" class="zoom" aria-label="Open slide {sl["n"]}"><img loading="lazy" src="{base}assets/slides/{sl["img"]}" alt="Lecture slide {sl["n"]}: {t}" width="840" height="472"></button>'
+                   f'<a class="lbl" href="#{ids[sl["s"]]}"><b>{sl["n"]:02d}</b> {t}</a></div>')
+    out.append('</div><div class="rail-f"><span class="mono" id="railAll"></span><button type="button" class="chip" id="railReset">Reset</button></div></aside>')
+    return "".join(out)
+
+def rightcol(lang, toc, rail):
+    if not rail: return toc
+    tabs = '<div class="rc-tabs" role="group" aria-label="Side panel"><button type="button" data-t="rail" aria-pressed="true">Slides</button><button type="button" data-t="toc" aria-pressed="false">On this page</button></div>'
+    return f'<div class="rightcol" data-tab="rail">{tabs}{rail}{toc}</div><button type="button" class="rail-fab" id="railFab" aria-expanded="false">Slides <span id="railFabN"></span></button>'
+
 def build_lang(lang):
     S, L = STRINGS[lang], LANGS[lang]
     out = OUT / L["prefix"]; out.mkdir(parents=True, exist_ok=True)
@@ -220,6 +254,7 @@ def build_lang(lang):
     terms = term_regexes(gloss)
     seq = topic_order()
     index, quiz_bank = [], []
+    slides = load_slides(lang)
 
     for i, (slug, ttl, pnum, pname) in enumerate(seq):
         meta, secs = read_topic(lang, slug)
@@ -248,7 +283,7 @@ def build_lang(lang):
         if nxt: pager += f'<a class="nx" href="{base}{nxt[0]}.html"><span class="mono">{S["next"]} →</span><b>{nxt[1]}</b></a>'
         pager += "</nav>"
         page = shell(lang, base=base, title=f"{ttl} · {SITE['title']}", desc=strip(meta.get("lede", ""))[:160],
-                     active=slug, main=hero + body + pager, toc=toc_html(lang, toc))
+                     active=slug, main=hero + body + pager, toc=rightcol(lang, toc_html(lang, toc), rail_html(lang, slug, secs, slides, base)))
         (out / f"{slug}.html").write_text(page, encoding="utf-8")
         index.append({"t": ttl, "d": strip(meta.get("lede", "")), "u": f"{slug}.html", "k": "topic"})
         for sid, st, _ in toc:
@@ -311,7 +346,9 @@ def build_lang(lang):
         "window.MG_GLOSS=" + json.dumps(gjs, ensure_ascii=False) + ";\n"
         "window.MG_INDEX=" + json.dumps(index, ensure_ascii=False) + ";\n"
         "window.MG_CARDS=" + json.dumps(cards, ensure_ascii=False) + ";\n"
-        "window.MG_QUIZ=" + json.dumps(quiz_bank, ensure_ascii=False) + ";\n", encoding="utf-8")
+        "window.MG_QUIZ=" + json.dumps(quiz_bank, ensure_ascii=False) + ";\n"
+        + ("window.MG_SLIDES=" + json.dumps({"ids": [f'c{c["id"]}-{sl["n"]:02d}' for c in slides["chapters"] for sl in c["slides"]], "ch": {str(c["id"]): [f'c{c["id"]}-{sl["n"]:02d}' for sl in c["slides"]] for c in slides["chapters"]},
+                                              "meta": {f'c{c["id"]}-{sl["n"]:02d}': [c["id"], sl["n"], sl["t"], sl["p"], sl["s"]] for c in slides["chapters"] for sl in c["slides"]}}, ensure_ascii=False) + ";\n" if slides else ""), encoding="utf-8")
     return len(seq), len(gloss), len(quiz_bank)
 
 def practice_html(base):

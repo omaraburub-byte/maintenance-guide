@@ -16,6 +16,8 @@ Based on the course **1302485 Software Maintenance & Re-engineering** taught by 
 | 6 · Code refactoring | Refactoring and code smells · Types of refactoring |
 | 7 · Cost, legacy systems and re-engineering | COCOMO II and SMI · Legacy systems · Re-engineering |
 
+**Lecture-slide rail.** Every topic page shows the lecture slides it covers in the right-hand column. A slide turns grey and gets a tick once you scroll past its section (or tick it yourself). Click a slide to enlarge it. Progress is saved in your browser. On narrow screens the rail is a drawer behind the **Slides** button. The slides are used with the lecturer's permission.
+
 Shared pages: Home, Glossary, Formulas, Practice (all worked problems and a random quiz), Flashcards, About.
 
 Pages for Parts 1 to 6 follow the lecture slides (Chapters 1 to 6). Part 7 follows the syllabus and standard textbooks, because no slides were available.
@@ -35,6 +37,7 @@ python3 source/build.py      # writes the HTML pages into this folder
 - `source/config.py`: site name, credit line, parts and topic order.
 - `source/content/en/<topic>.html`: one file per topic (JSON header, then `<section data-title="…">` blocks).
 - `source/content/en/_*.html`: shared pages. `_practice.html` collects every worked problem from the topic pages automatically.
+- `source/data/en/slides.json`: the lecture slides, each mapped to a page and section (the build fails if a section name is wrong). The slide images are in `source/assets/slides/`. Delete `slides.json` to build without the rail.
 - `source/data/en/glossary.json` and `cards.json`: glossary entries (auto-linked on first use per page) and flashcards.
 - `source/assets/`: stylesheet, script, icons and the link-preview image.
 

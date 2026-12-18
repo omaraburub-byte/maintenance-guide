@@ -572,3 +572,48 @@ main .col{margin-inline:auto}
   .side-hidden .shell.has-toc{grid-template-columns:210px minmax(0,1fr) 210px}
 }
 @media(prefers-reduced-motion:reduce){.shell,.side{transition:none!important}}
+
+/* ---------- lecture-slide rail (right column; a drawer under 1400px) ---------- */
+.rightcol{position:fixed;top:76px;right:0;bottom:0;width:min(340px,92vw);z-index:45;background:var(--bg);border-inline-start:1px solid var(--hair);padding:14px 16px 90px;overflow:auto;
+  transform:translateX(105%);visibility:hidden;transition:transform .3s,visibility .3s}
+.rightcol.open{transform:none;visibility:visible;box-shadow:-18px 0 40px rgba(0,0,0,.12)}
+.rightcol .toc{display:none;position:static;padding:6px 0 0;max-height:none;overflow:visible}
+.rightcol[data-tab=toc] .toc{display:block}
+.rightcol .rail{display:none}.rightcol[data-tab=rail] .rail{display:block}
+@media(min-width:1400px){
+  .shell.has-toc{grid-template-columns:272px minmax(0,1fr) 300px}
+  .side-hidden .shell.has-toc{grid-template-columns:210px minmax(0,1fr) 300px}
+  .rightcol{position:sticky;top:96px;right:auto;bottom:auto;width:auto;align-self:start;max-height:calc(100vh - 108px);transform:none;visibility:visible;box-shadow:none;border:0;background:none;padding:34px 22px 24px 0;z-index:1}
+  .rail-fab{display:none!important}}
+.rc-tabs{display:flex;gap:4px;margin-bottom:14px;padding:3px;border:1px solid var(--hair);border-radius:999px;background:var(--card)}
+.rc-tabs button{flex:1;border:0;background:none;border-radius:999px;padding:6px 10px;font-size:.8rem;cursor:pointer;color:var(--mid)}
+.rc-tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.rail-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px}
+.rail-h b{font-size:.92rem}
+.rail-bar{height:3px;border-radius:2px;background:var(--hair);overflow:hidden;margin-bottom:12px}
+.rail-bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .4s}
+.rail-t{margin:12px 0 6px;display:block}
+.rail-note{font-size:.86rem;color:var(--mid);line-height:1.5;border:1px dashed var(--hair2);border-radius:10px;padding:12px}
+.sl{position:relative;margin:0 0 10px;border:1px solid var(--hair);border-radius:10px;background:var(--card);overflow:hidden;transition:opacity .3s,filter .3s,border-color .2s}
+.sl .zoom{display:block;width:100%;border:0;padding:0;background:var(--paper);cursor:zoom-in;line-height:0}
+.sl img{width:100%;height:auto;display:block;aspect-ratio:840/472;object-fit:cover}
+.sl .lbl{display:block;padding:7px 10px 8px 34px;font-size:.78rem;line-height:1.3;text-decoration:none;color:var(--soft)}
+.sl .lbl b{font:600 .72rem var(--m);margin-inline-end:6px;color:var(--mid)}
+.sl .chk{position:absolute;inset-inline-start:8px;bottom:8px;width:18px;height:18px;border-radius:5px;border:1.5px solid var(--hair2);background:var(--bg);cursor:pointer;padding:0;display:grid;place-items:center}
+.sl .chk::after{content:"";width:9px;height:5px;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px);opacity:0}
+.sl.done{opacity:.5;filter:grayscale(1)}
+.sl.done:hover,.sl.done:focus-within{opacity:.85}
+.sl.done .chk{background:var(--ok);border-color:var(--ok)}.sl.done .chk::after{opacity:1}
+.sl.on{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
+.rail-f{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px}
+.rail-f .chip{min-height:32px;padding:4px 12px;font-size:.78rem}
+.rail-fab{position:fixed;right:16px;bottom:16px;z-index:44;border:0;border-radius:999px;background:var(--ink);color:var(--bg);padding:11px 18px;font-size:.86rem;font-weight:600;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.22)}
+.rail-fab span{font:500 .74rem var(--m);opacity:.8;margin-inline-start:4px}
+.lightbox{position:fixed;inset:0;z-index:95;background:rgba(10,10,12,.86);display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px;gap:12px}
+.lightbox.open{display:flex}
+.lightbox img{max-width:min(1100px,94vw);max-height:76vh;border-radius:10px;background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.lightbox .cap{color:#f1efea;font-size:.92rem;text-align:center;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center}
+.lightbox .cap .mono{color:#b9b7bf}
+.lightbox button,.lightbox a{border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#f1efea;border-radius:999px;padding:8px 16px;cursor:pointer;text-decoration:none;font-size:.86rem}
+.lightbox .nav{display:flex;gap:10px}
+@media print{.rightcol,.rail-fab,.lightbox{display:none!important}}

@@ -1,0 +1,1102 @@
+{
+"chapters": [
+{
+"id": 1,
+"title": "Fundamental concepts",
+"slides": [
+{
+"n": 1,
+"t": "Chapter 1: Fundamental concepts",
+"img": "c1-01.jpg",
+"p": "maintenance-basics",
+"s": "Why it matters"
+},
+{
+"n": 2,
+"t": "Agenda",
+"img": "c1-02.jpg",
+"p": "maintenance-basics",
+"s": "Why it matters"
+},
+{
+"n": 3,
+"t": "Definitions of Maintenance & Evolution",
+"img": "c1-03.jpg",
+"p": "maintenance-basics",
+"s": "Maintenance and evolution"
+},
+{
+"n": 4,
+"t": "Causes of S/W Maintenance",
+"img": "c1-04.jpg",
+"p": "maintenance-basics",
+"s": "Causes of maintenance"
+},
+{
+"n": 5,
+"t": "Type Of Maintenance",
+"img": "c1-05.jpg",
+"p": "maintenance-basics",
+"s": "The four types"
+},
+{
+"n": 6,
+"t": "Corrective Maintenance",
+"img": "c1-06.jpg",
+"p": "maintenance-basics",
+"s": "The four types"
+},
+{
+"n": 7,
+"t": "Adaptive Maintenance",
+"img": "c1-07.jpg",
+"p": "maintenance-basics",
+"s": "The four types"
+},
+{
+"n": 8,
+"t": "Perfective Maintenance",
+"img": "c1-08.jpg",
+"p": "maintenance-basics",
+"s": "The four types"
+},
+{
+"n": 9,
+"t": "Preventative Maintenance",
+"img": "c1-09.jpg",
+"p": "maintenance-basics",
+"s": "The four types"
+},
+{
+"n": 10,
+"t": "What affects the maintainability of application?",
+"img": "c1-10.jpg",
+"p": "maintenance-basics",
+"s": "What affects maintainability"
+},
+{
+"n": 11,
+"t": "Difficulties",
+"img": "c1-11.jpg",
+"p": "maintenance-problems",
+"s": "Technical difficulties"
+},
+{
+"n": 12,
+"t": "Problems in Managing Maintenance",
+"img": "c1-12.jpg",
+"p": "maintenance-problems",
+"s": "Problems in managing maintenance"
+},
+{
+"n": 13,
+"t": "Decision Theory",
+"img": "c1-13.jpg",
+"p": "maintenance-problems",
+"s": "Decision theory"
+},
+{
+"n": 14,
+"t": "Maintenance costs",
+"img": "c1-14.jpg",
+"p": "maintenance-problems",
+"s": "Maintenance cost"
+},
+{
+"n": 15,
+"t": "Development and maintenance costs",
+"img": "c1-15.jpg",
+"p": "maintenance-problems",
+"s": "Maintenance cost"
+},
+{
+"n": 16,
+"t": "Maintenance cost factors",
+"img": "c1-16.jpg",
+"p": "maintenance-problems",
+"s": "Maintenance cost factors"
+},
+{
+"n": 17,
+"t": "Lehman’s Laws (Reading Only)",
+"img": "c1-17.jpg",
+"p": "lehmans-laws",
+"s": "The five laws"
+},
+{
+"n": 18,
+"t": "Lehman’s Laws…Cont.",
+"img": "c1-18.jpg",
+"p": "lehmans-laws",
+"s": "The five laws"
+},
+{
+"n": 19,
+"t": "Software maintenance Process",
+"img": "c1-19.jpg",
+"p": "maintenance-process",
+"s": "The seven steps"
+},
+{
+"n": 20,
+"t": "Step 1 - Change Management",
+"img": "c1-20.jpg",
+"p": "maintenance-process",
+"s": "What each step does"
+},
+{
+"n": 21,
+"t": "Step 1: Change implementation",
+"img": "c1-21.jpg",
+"p": "maintenance-process",
+"s": "What each step does"
+},
+{
+"n": 22,
+"t": "Step 2: Impact analysis",
+"img": "c1-22.jpg",
+"p": "maintenance-process",
+"s": "What each step does"
+},
+{
+"n": 23,
+"t": "Step 3 - System Release Planning",
+"img": "c1-23.jpg",
+"p": "maintenance-process",
+"s": "What each step does"
+},
+{
+"n": 24,
+"t": "Step 4 - Design Changes depends on maintenance type",
+"img": "c1-24.jpg",
+"p": "maintenance-process",
+"s": "What each step does"
+},
+{
+"n": 25,
+"t": "Step 5 - Code",
+"img": "c1-25.jpg",
+"p": "maintenance-process",
+"s": "What each step does"
+},
+{
+"n": 26,
+"t": "Step 6 - Software Testing for all types of maintenance",
+"img": "c1-26.jpg",
+"p": "maintenance-process",
+"s": "What each step does"
+},
+{
+"n": 27,
+"t": "Step 7 - System Release",
+"img": "c1-27.jpg",
+"p": "maintenance-process",
+"s": "What each step does"
+}
+]
+},
+{
+"id": 2,
+"title": "Impact analysis",
+"slides": [
+{
+"n": 1,
+"t": "Chapter 2: Impact analysis",
+"img": "c2-01.jpg",
+"p": "impact-analysis",
+"s": "Why it matters"
+},
+{
+"n": 2,
+"t": "Introduction",
+"img": "c2-02.jpg",
+"p": "impact-analysis",
+"s": "What impact analysis is"
+},
+{
+"n": 3,
+"t": "Set Theory",
+"img": "c2-03.jpg",
+"p": "impact-analysis",
+"s": "What impact analysis is"
+},
+{
+"n": 4,
+"t": "Impact Analysis Process",
+"img": "c2-04.jpg",
+"p": "impact-analysis",
+"s": "The impact sets"
+},
+{
+"n": 5,
+"t": "Impact Analysis Process…cont",
+"img": "c2-05.jpg",
+"p": "impact-analysis",
+"s": "The impact sets"
+},
+{
+"n": 6,
+"t": "Example 1",
+"img": "c2-06.jpg",
+"p": "impact-analysis",
+"s": "Worked example (lecture)"
+},
+{
+"n": 7,
+"t": "Metrics to evaluate impact analysis",
+"img": "c2-07.jpg",
+"p": "impact-metrics",
+"s": "The five measures"
+},
+{
+"n": 8,
+"t": "Metrics: adequacy",
+"img": "c2-08.jpg",
+"p": "impact-metrics",
+"s": "The five measures"
+},
+{
+"n": 9,
+"t": "Metrics: effectiveness",
+"img": "c2-09.jpg",
+"p": "impact-metrics",
+"s": "The five measures"
+},
+{
+"n": 10,
+"t": "Example 1-Continued",
+"img": "c2-10.jpg",
+"p": "impact-metrics",
+"s": "Worked example (lecture)"
+},
+{
+"n": 11,
+"t": "Recall and Precision of Change Propagation (Example)",
+"img": "c2-11.jpg",
+"p": "impact-metrics",
+"s": "Change propagation"
+},
+{
+"n": 12,
+"t": "Example Solution",
+"img": "c2-12.jpg",
+"p": "impact-metrics",
+"s": "Change propagation"
+},
+{
+"n": 13,
+"t": "Recall and Precision of Change Propagation Heuristics",
+"img": "c2-13.jpg",
+"p": "impact-metrics",
+"s": "Change propagation"
+},
+{
+"n": 14,
+"t": "Identifying the SIS",
+"img": "c2-14.jpg",
+"p": "impact-analysis",
+"s": "Finding the starting set"
+},
+{
+"n": 15,
+"t": "Traceability graph: intro",
+"img": "c2-15.jpg",
+"p": "traceability-graph",
+"s": "Traceability"
+},
+{
+"n": 16,
+"t": "Traceability graph: four silos",
+"img": "c2-16.jpg",
+"p": "traceability-graph",
+"s": "Traceability"
+},
+{
+"n": 17,
+"t": "Horizontal and vertical traceability",
+"img": "c2-17.jpg",
+"p": "traceability-graph",
+"s": "Traceability"
+},
+{
+"n": 18,
+"t": "Traceability graph: R4 example",
+"img": "c2-18.jpg",
+"p": "traceability-graph",
+"s": "In-degree and out-degree"
+},
+{
+"n": 19,
+"t": "Traceability graph: degrees",
+"img": "c2-19.jpg",
+"p": "traceability-graph",
+"s": "In-degree and out-degree"
+},
+{
+"n": 20,
+"t": "Identifying the Candidate Impact Set (CIS)",
+"img": "c2-20.jpg",
+"p": "traceability-graph",
+"s": "Direct and indirect impact"
+},
+{
+"n": 21,
+"t": "Directed Graph",
+"img": "c2-21.jpg",
+"p": "traceability-graph",
+"s": "Direct and indirect impact"
+},
+{
+"n": 22,
+"t": "Directed Graph",
+"img": "c2-22.jpg",
+"p": "traceability-graph",
+"s": "Direct and indirect impact"
+},
+{
+"n": 23,
+"t": "Connectivity matrix",
+"img": "c2-23.jpg",
+"p": "traceability-graph",
+"s": "Connectivity matrix"
+},
+{
+"n": 24,
+"t": "Identifying the Candidate Impact Set",
+"img": "c2-24.jpg",
+"p": "traceability-graph",
+"s": "Distance-based approach"
+},
+{
+"n": 25,
+"t": "Distance based approach",
+"img": "c2-25.jpg",
+"p": "traceability-graph",
+"s": "Distance-based approach"
+},
+{
+"n": 26,
+"t": "Connectivity matrix and Distance Indicators Matrix",
+"img": "c2-26.jpg",
+"p": "traceability-graph",
+"s": "Distance-based approach"
+},
+{
+"n": 27,
+"t": "DEPENDENCY-BASED IMPACT ANALYSIS",
+"img": "c2-27.jpg",
+"p": "call-graph-impact",
+"s": "Dependency-based impact analysis"
+},
+{
+"n": 28,
+"t": "Call Graph",
+"img": "c2-28.jpg",
+"p": "call-graph-impact",
+"s": "Call graph"
+},
+{
+"n": 29,
+"t": "Call graph: code",
+"img": "c2-29.jpg",
+"p": "call-graph-impact",
+"s": "Call graph"
+},
+{
+"n": 30,
+"t": "Call Graph & Execution trace",
+"img": "c2-30.jpg",
+"p": "call-graph-impact",
+"s": "Using an execution trace"
+},
+{
+"n": 31,
+"t": "Execution trace",
+"img": "c2-31.jpg",
+"p": "call-graph-impact",
+"s": "Using an execution trace"
+}
+]
+},
+{
+"id": 3,
+"title": "Program static analysis",
+"slides": [
+{
+"n": 1,
+"t": "Chapter 3: Program static analysis",
+"img": "c3-01.jpg",
+"p": "graphs-and-cfg",
+"s": "Why it matters"
+},
+{
+"n": 2,
+"t": "Control Flow Graph (CFG)",
+"img": "c3-02.jpg",
+"p": "graphs-and-cfg",
+"s": "Control flow graphs"
+},
+{
+"n": 3,
+"t": "Graph Theory",
+"img": "c3-03.jpg",
+"p": "graphs-and-cfg",
+"s": "Graph theory in one page"
+},
+{
+"n": 4,
+"t": "Example of an undirected graph",
+"img": "c3-04.jpg",
+"p": "graphs-and-cfg",
+"s": "Graph theory in one page"
+},
+{
+"n": 5,
+"t": "Example of an undirected graph-cont’d",
+"img": "c3-05.jpg",
+"p": "graphs-and-cfg",
+"s": "Graph theory in one page"
+},
+{
+"n": 6,
+"t": "Example of a directed graph",
+"img": "c3-06.jpg",
+"p": "graphs-and-cfg",
+"s": "Graph theory in one page"
+},
+{
+"n": 7,
+"t": "Some Definitions for Graphs",
+"img": "c3-07.jpg",
+"p": "graphs-and-cfg",
+"s": "Graph theory in one page"
+},
+{
+"n": 8,
+"t": "Undirected graph",
+"img": "c3-08.jpg",
+"p": "graphs-and-cfg",
+"s": "Graph theory in one page"
+},
+{
+"n": 9,
+"t": "Example of a directed graph",
+"img": "c3-09.jpg",
+"p": "graphs-and-cfg",
+"s": "Graph theory in one page"
+},
+{
+"n": 10,
+"t": "Paths",
+"img": "c3-10.jpg",
+"p": "graphs-and-cfg",
+"s": "Graph theory in one page"
+},
+{
+"n": 11,
+"t": "Paths in an undirected graph",
+"img": "c3-11.jpg",
+"p": "graphs-and-cfg",
+"s": "Graph theory in one page"
+},
+{
+"n": 12,
+"t": "Paths in a directed graph",
+"img": "c3-12.jpg",
+"p": "graphs-and-cfg",
+"s": "Graph theory in one page"
+},
+{
+"n": 13,
+"t": "Control graph construction rules",
+"img": "c3-13.jpg",
+"p": "graphs-and-cfg",
+"s": "Control flow graphs"
+},
+{
+"n": 14,
+"t": "Example(1): illustration",
+"img": "c3-14.jpg",
+"p": "graphs-and-cfg",
+"s": "From code to graph"
+},
+{
+"n": 15,
+"t": "How do we know how many paths to look for?",
+"img": "c3-15.jpg",
+"p": "cyclomatic-paths",
+"s": "Three ways to compute it"
+},
+{
+"n": 16,
+"t": "How many Independent Paths in the Figure?",
+"img": "c3-16.jpg",
+"p": "cyclomatic-paths",
+"s": "Three ways to compute it"
+},
+{
+"n": 17,
+"t": "How many Independent Paths in the Figure?",
+"img": "c3-17.jpg",
+"p": "cyclomatic-paths",
+"s": "Example 1: the record loop"
+},
+{
+"n": 18,
+"t": "Basic Set of Paths",
+"img": "c3-18.jpg",
+"p": "cyclomatic-paths",
+"s": "Independent paths and the basic set"
+},
+{
+"n": 19,
+"t": "Example (2): code",
+"img": "c3-19.jpg",
+"p": "cyclomatic-paths",
+"s": "Example 2: binary search"
+},
+{
+"n": 20,
+"t": "Example (2): graph",
+"img": "c3-20.jpg",
+"p": "cyclomatic-paths",
+"s": "Example 2: binary search"
+},
+{
+"n": 21,
+"t": "Example (2): paths",
+"img": "c3-21.jpg",
+"p": "cyclomatic-paths",
+"s": "Example 2: binary search"
+},
+{
+"n": 22,
+"t": "Example (3): code",
+"img": "c3-22.jpg",
+"p": "cyclomatic-paths",
+"s": "Example 3: x to the power y"
+},
+{
+"n": 23,
+"t": "Example (3): graph",
+"img": "c3-23.jpg",
+"p": "cyclomatic-paths",
+"s": "Example 3: x to the power y"
+},
+{
+"n": 24,
+"t": "Example (3): paths",
+"img": "c3-24.jpg",
+"p": "cyclomatic-paths",
+"s": "Example 3: x to the power y"
+}
+]
+},
+{
+"id": 4,
+"title": "Program slicing",
+"slides": [
+{
+"n": 1,
+"t": "Chapter 4: Program slicing",
+"img": "c4-01.jpg",
+"p": "slicing-basics",
+"s": "Why it matters"
+},
+{
+"n": 2,
+"t": "Introduction",
+"img": "c4-02.jpg",
+"p": "slicing-basics",
+"s": "Questions a maintainer asks"
+},
+{
+"n": 3,
+"t": "Introduction",
+"img": "c4-03.jpg",
+"p": "slicing-basics",
+"s": "Why it matters"
+},
+{
+"n": 4,
+"t": "What is program slicing?",
+"img": "c4-04.jpg",
+"p": "slicing-basics",
+"s": "Definition"
+},
+{
+"n": 5,
+"t": "What is program slicing?",
+"img": "c4-05.jpg",
+"p": "slicing-basics",
+"s": "Definition"
+},
+{
+"n": 6,
+"t": "Program slicing",
+"img": "c4-06.jpg",
+"p": "slicing-basics",
+"s": "Kinds of slicing"
+},
+{
+"n": 7,
+"t": "Slicing classifications",
+"img": "c4-07.jpg",
+"p": "slicing-basics",
+"s": "Kinds of slicing"
+},
+{
+"n": 8,
+"t": "Backward slicing",
+"img": "c4-08.jpg",
+"p": "static-slicing",
+"s": "Backward slicing"
+},
+{
+"n": 9,
+"t": "Forward slicing",
+"img": "c4-09.jpg",
+"p": "static-slicing",
+"s": "Forward slicing"
+},
+{
+"n": 10,
+"t": "Variants of (Backward) program slicing",
+"img": "c4-10.jpg",
+"p": "slicing-basics",
+"s": "Kinds of slicing"
+},
+{
+"n": 11,
+"t": "Static Backward Slice Example 1",
+"img": "c4-11.jpg",
+"p": "static-slicing",
+"s": "Example 1"
+},
+{
+"n": 12,
+"t": "Static Backward Slice Example 2",
+"img": "c4-12.jpg",
+"p": "static-slicing",
+"s": "Example 2"
+},
+{
+"n": 13,
+"t": "Static Backward Slicing Example 3",
+"img": "c4-13.jpg",
+"p": "static-slicing",
+"s": "Example 3: three criteria on one program"
+},
+{
+"n": 14,
+"t": "Program Dependence Graphs (PDG)",
+"img": "c4-14.jpg",
+"p": "static-slicing",
+"s": "Dependences and the PDG"
+},
+{
+"n": 15,
+"t": "Principle of dependences",
+"img": "c4-15.jpg",
+"p": "static-slicing",
+"s": "Dependences and the PDG"
+},
+{
+"n": 16,
+"t": "Static Backward Slice Example 1",
+"img": "c4-16.jpg",
+"p": "static-slicing",
+"s": "Example 1"
+},
+{
+"n": 17,
+"t": "PDG of Previous Backward Static Slice Example 1",
+"img": "c4-17.jpg",
+"p": "static-slicing",
+"s": "Example 1"
+},
+{
+"n": 18,
+"t": "Dynamic slices  used for Debugging",
+"img": "c4-18.jpg",
+"p": "dynamic-slicing",
+"s": "Definition"
+},
+{
+"n": 19,
+"t": "Example of dynamic slices",
+"img": "c4-19.jpg",
+"p": "dynamic-slicing",
+"s": "How to compute it"
+},
+{
+"n": 20,
+"t": "Example of dynamic slices (cont.)",
+"img": "c4-20.jpg",
+"p": "dynamic-slicing",
+"s": "Example 1"
+},
+{
+"n": 21,
+"t": "Example of dynamic slice 2",
+"img": "c4-21.jpg",
+"p": "dynamic-slicing",
+"s": "Example 2: another input"
+},
+{
+"n": 22,
+"t": "Forward Slice",
+"img": "c4-22.jpg",
+"p": "static-slicing",
+"s": "Forward slicing"
+},
+{
+"n": 23,
+"t": "Forward Slice",
+"img": "c4-23.jpg",
+"p": "static-slicing",
+"s": "Forward slicing"
+}
+]
+},
+{
+"id": 5,
+"title": "Code refactoring",
+"slides": [
+{
+"n": 1,
+"t": "Chapter 5: Code refactoring",
+"img": "c5-01.jpg",
+"p": "refactoring-basics",
+"s": "Why it matters"
+},
+{
+"n": 2,
+"t": "Refactoring",
+"img": "c5-02.jpg",
+"p": "refactoring-basics",
+"s": "What refactoring is"
+},
+{
+"n": 3,
+"t": "Why refactor?",
+"img": "c5-03.jpg",
+"p": "refactoring-basics",
+"s": "What refactoring is"
+},
+{
+"n": 4,
+"t": "Refactoring Example",
+"img": "c5-04.jpg",
+"p": "refactoring-basics",
+"s": "What refactoring is"
+},
+{
+"n": 5,
+"t": "Why refactor?",
+"img": "c5-05.jpg",
+"p": "refactoring-basics",
+"s": "What refactoring is"
+},
+{
+"n": 6,
+"t": "When to refactor?",
+"img": "c5-06.jpg",
+"p": "refactoring-basics",
+"s": "When to refactor"
+},
+{
+"n": 7,
+"t": "Evaluate the impacts of the Refactoring on Quality",
+"img": "c5-07.jpg",
+"p": "refactoring-basics",
+"s": "Effects on quality"
+},
+{
+"n": 8,
+"t": "Identify what to refactor",
+"img": "c5-08.jpg",
+"p": "refactoring-basics",
+"s": "Code smells: what to refactor"
+},
+{
+"n": 9,
+"t": "Signs you should refactor",
+"img": "c5-09.jpg",
+"p": "refactoring-basics",
+"s": "Signs you should refactor"
+},
+{
+"n": 10,
+"t": "Code “smell” examples",
+"img": "c5-10.jpg",
+"p": "refactoring-basics",
+"s": "Code smells: what to refactor"
+},
+{
+"n": 11,
+"t": "Code “smell” examples",
+"img": "c5-11.jpg",
+"p": "refactoring-basics",
+"s": "Code smells: what to refactor"
+},
+{
+"n": 12,
+"t": "IDE support for refactoring",
+"img": "c5-12.jpg",
+"p": "refactoring-basics",
+"s": "Tool support"
+},
+{
+"n": 13,
+"t": "Types of Refactoring",
+"img": "c5-13.jpg",
+"p": "refactoring-catalogue",
+"s": "Summary"
+},
+{
+"n": 14,
+"t": "1. Switch statements",
+"img": "c5-14.jpg",
+"p": "refactoring-catalogue",
+"s": "1 · Switch statements → subclasses"
+},
+{
+"n": 15,
+"t": "1. Switch statements continued",
+"img": "c5-15.jpg",
+"p": "refactoring-catalogue",
+"s": "1 · Switch statements → subclasses"
+},
+{
+"n": 16,
+"t": "1. Switch statements refactored/improved",
+"img": "c5-16.jpg",
+"p": "refactoring-catalogue",
+"s": "1 · Switch statements → subclasses"
+},
+{
+"n": 17,
+"t": "2. Encapsulating Fields",
+"img": "c5-17.jpg",
+"p": "refactoring-catalogue",
+"s": "2 · Encapsulate field"
+},
+{
+"n": 18,
+"t": "2. Encapsulating Fields continued",
+"img": "c5-18.jpg",
+"p": "refactoring-catalogue",
+"s": "2 · Encapsulate field"
+},
+{
+"n": 19,
+"t": "3. Extract Class",
+"img": "c5-19.jpg",
+"p": "refactoring-catalogue",
+"s": "3 · Extract class"
+},
+{
+"n": 20,
+"t": "3. Extract Class continued",
+"img": "c5-20.jpg",
+"p": "refactoring-catalogue",
+"s": "3 · Extract class"
+},
+{
+"n": 21,
+"t": "4. Extract Subclass",
+"img": "c5-21.jpg",
+"p": "refactoring-catalogue",
+"s": "4 · Extract subclass"
+},
+{
+"n": 22,
+"t": "5. Extract Super Class",
+"img": "c5-22.jpg",
+"p": "refactoring-catalogue",
+"s": "5 · Extract superclass"
+},
+{
+"n": 23,
+"t": "6. Pull Up Method",
+"img": "c5-23.jpg",
+"p": "refactoring-catalogue",
+"s": "6 · Pull up method and 7 · Push down method"
+},
+{
+"n": 24,
+"t": "7. Push Down Method",
+"img": "c5-24.jpg",
+"p": "refactoring-catalogue",
+"s": "6 · Pull up method and 7 · Push down method"
+},
+{
+"n": 25,
+"t": "8. Rename Variable or Method",
+"img": "c5-25.jpg",
+"p": "refactoring-catalogue",
+"s": "8 · Rename variable or method"
+},
+{
+"n": 26,
+"t": "9. Inline",
+"img": "c5-26.jpg",
+"p": "refactoring-catalogue",
+"s": "9 · Inline"
+}
+]
+},
+{
+"id": 6,
+"title": "Regression testing",
+"slides": [
+{
+"n": 1,
+"t": "Chapter 6: Regression testing",
+"img": "c6-01.jpg",
+"p": "regression-basics",
+"s": "Why it matters"
+},
+{
+"n": 2,
+"t": "Learning Objectives",
+"img": "c6-02.jpg",
+"p": "regression-basics",
+"s": "Why it matters"
+},
+{
+"n": 3,
+"t": "Regression testing",
+"img": "c6-03.jpg",
+"p": "regression-basics",
+"s": "What regression testing is"
+},
+{
+"n": 4,
+"t": "What tests to use?",
+"img": "c6-04.jpg",
+"p": "regression-basics",
+"s": "Idea 1: the test-all approach"
+},
+{
+"n": 5,
+"t": "(1) The test-all approach",
+"img": "c6-05.jpg",
+"p": "regression-basics",
+"s": "Idea 1: the test-all approach"
+},
+{
+"n": 6,
+"t": "(2) Test selection",
+"img": "c6-06.jpg",
+"p": "regression-basics",
+"s": "Idea 2: test selection"
+},
+{
+"n": 7,
+"t": "Regression Test Selection Problem",
+"img": "c6-07.jpg",
+"p": "regression-basics",
+"s": "Idea 2: test selection"
+},
+{
+"n": 8,
+"t": "Regression Test Process",
+"img": "c6-08.jpg",
+"p": "regression-basics",
+"s": "The regression test process"
+},
+{
+"n": 9,
+"t": "Overview of a Test Selection Method",
+"img": "c6-09.jpg",
+"p": "select-tests",
+"s": "Overview: four steps"
+},
+{
+"n": 10,
+"t": "Step 1: Execution trace",
+"img": "c6-10.jpg",
+"p": "select-tests",
+"s": "Step 1: execution traces"
+},
+{
+"n": 11,
+"t": "Step 1: Execution trace (example program)",
+"img": "c6-11.jpg",
+"p": "select-tests",
+"s": "The example program"
+},
+{
+"n": 12,
+"t": "Step 1: CFGs of the example",
+"img": "c6-12.jpg",
+"p": "select-tests",
+"s": "The example program"
+},
+{
+"n": 13,
+"t": "Step 1: Traces and CFGs",
+"img": "c6-13.jpg",
+"p": "select-tests",
+"s": "Step 1: execution traces"
+},
+{
+"n": 14,
+"t": "Step 1: Tests and traces",
+"img": "c6-14.jpg",
+"p": "select-tests",
+"s": "Step 1: execution traces"
+},
+{
+"n": 15,
+"t": "Step (2): Test vector",
+"img": "c6-15.jpg",
+"p": "select-tests",
+"s": "Step 2: test vectors"
+},
+{
+"n": 16,
+"t": "Step (3): Syntax trees",
+"img": "c6-16.jpg",
+"p": "select-tests",
+"s": "Step 3: syntax trees"
+},
+{
+"n": 17,
+"t": "Step (4): Test selection",
+"img": "c6-17.jpg",
+"p": "select-tests",
+"s": "Step 4: select tests"
+},
+{
+"n": 18,
+"t": "Step (4): Test selection … cont.",
+"img": "c6-18.jpg",
+"p": "select-tests",
+"s": "Step 4: select tests"
+},
+{
+"n": 19,
+"t": "Test selection example",
+"img": "c6-19.jpg",
+"p": "select-tests",
+"s": "Worked example"
+},
+{
+"n": 20,
+"t": "Issues with Select Tests",
+"img": "c6-20.jpg",
+"p": "select-tests",
+"s": "Issues and slicing"
+}
+]
+}
+],
+"notes": {
+"maintenance-cost": "No slides were provided for this part. Syllabus weeks 11 and 12.",
+"legacy-systems": "No slides were provided for this part. Syllabus week 13.",
+"reengineering": "No slides were provided for this part. Syllabus week 14."
+}
+}
