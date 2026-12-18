@@ -35,6 +35,7 @@ function pathFor(g,a,b,o={}){
 function makeGraph(g,{edges,onNode,label}={}){
   const id="mk"+(++uid);
   const s=sv("svg",{viewBox:`0 0 ${g.w} ${g.h}`,class:"hx-svg",role:"img","aria-label":label||"graph"});
+  s.style.maxWidth=Math.min(640,Math.round(g.w*1.7))+"px";
   s.append(sv("defs",{},sv("marker",{id,viewBox:"0 0 10 10",refX:"9",refY:"5",markerUnits:"userSpaceOnUse",markerWidth:"10",markerHeight:"10",orient:"auto-start-reverse"},sv("path",{d:"M1 1 L9 5 L1 9 Z",fill:"currentColor"}))));
   const eg=sv("g",{class:"hx-edges",fill:"none"}),ng=sv("g",{class:"hx-nodes"});
   s.append(eg,ng);

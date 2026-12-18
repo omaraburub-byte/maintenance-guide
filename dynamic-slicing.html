@@ -7,7 +7,7 @@
 <meta name="description" content="A dynamic slice is computed for one particular execution . It is smaller than the static slice and is aimed at finding bugs.">
 <meta name="claude:search" content="A free study guide to software maintenance and re-engineering with one page per topic: impact analysis, control flow graphs, program slicing, regression testing, refactoring, maintenance cost and legacy systems, with worked examples, common mistakes, practice and a glossary. Minimal off-white design, like a modern textbook.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Caveat:wght@500;600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Math&display=swap" rel="stylesheet">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta property="og:type" content="website">
@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="Maintenance.guide: Software maintenance, simply. A free study guide for Software Maintenance &amp; Re-engineering at ASU.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f7f6f3">
-<link rel="stylesheet" href="assets/site.css?v=75567e28">
+<link rel="stylesheet" href="assets/site.css?v=dd9c8400">
 <script>try{var t=localStorage.getItem('mg-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script><script>try{if(localStorage.getItem('mg-side')==='1')document.documentElement.classList.add('side-hidden');if(localStorage.getItem('mg-side-mini')==='1')document.documentElement.classList.add('side-mini');if(localStorage.getItem('mg-rc-mini')==='1')document.documentElement.classList.add('rc-mini')}catch(e){}</script>
 </head>
 <body>
@@ -89,10 +89,10 @@
   <div class="rightcol" data-tab="rail"><button type="button" class="mini-btn rc-btn" id="rcMini" data-lbl="Slides" aria-label="Shrink side panel"><span aria-hidden="true">›</span></button><div class="rc-tabs" role="group" aria-label="Side panel"><button type="button" data-t="rail" aria-pressed="true">Slides</button><button type="button" data-t="toc" aria-pressed="false">On this page</button></div><aside class="rail" id="rail" aria-label="Lecture slides" data-page="dynamic-slicing"><div class="rail-h"><b>Lecture slides</b><span class="mono" id="railCount"></span></div><div class="rail-bar"><i id="railBar"></i></div><div class="rail-g"><div class="mono rail-t">Chapter 4 · Program slicing</div><div class="sl" data-id="c4-18" data-sec="definition" data-t="Dynamic slices  used for Debugging" data-ch="4" data-n="18"><button type="button" class="chk" aria-pressed="false" aria-label="Mark slide 18 as covered"></button><button type="button" class="zoom" aria-label="Open slide 18"><img loading="lazy" src="assets/slides/c4-18.jpg" alt="Lecture slide 18: Dynamic slices  used for Debugging" width="840" height="472"></button><a class="lbl" href="#definition"><b>18</b> Dynamic slices  used for Debugging</a></div><div class="sl" data-id="c4-19" data-sec="how-to-compute-it" data-t="Example of dynamic slices" data-ch="4" data-n="19"><button type="button" class="chk" aria-pressed="false" aria-label="Mark slide 19 as covered"></button><button type="button" class="zoom" aria-label="Open slide 19"><img loading="lazy" src="assets/slides/c4-19.jpg" alt="Lecture slide 19: Example of dynamic slices" width="840" height="472"></button><a class="lbl" href="#how-to-compute-it"><b>19</b> Example of dynamic slices</a></div><div class="sl" data-id="c4-20" data-sec="example-1" data-t="Example of dynamic slices (cont.)" data-ch="4" data-n="20"><button type="button" class="chk" aria-pressed="false" aria-label="Mark slide 20 as covered"></button><button type="button" class="zoom" aria-label="Open slide 20"><img loading="lazy" src="assets/slides/c4-20.jpg" alt="Lecture slide 20: Example of dynamic slices (cont.)" width="840" height="472"></button><a class="lbl" href="#example-1"><b>20</b> Example of dynamic slices (cont.)</a></div><div class="sl" data-id="c4-21" data-sec="example-2-another-input" data-t="Example of dynamic slice 2" data-ch="4" data-n="21"><button type="button" class="chk" aria-pressed="false" aria-label="Mark slide 21 as covered"></button><button type="button" class="zoom" aria-label="Open slide 21"><img loading="lazy" src="assets/slides/c4-21.jpg" alt="Lecture slide 21: Example of dynamic slice 2" width="840" height="472"></button><a class="lbl" href="#example-2-another-input"><b>21</b> Example of dynamic slice 2</a></div></div><div class="rail-f"><span class="mono" id="railAll"></span><button type="button" class="chip" id="railReset">Reset</button></div></aside><aside class="toc" id="toc" aria-label="On this page"><button type="button" class="mini-btn rc-btn" id="rcMini" data-lbl="Contents" aria-label="Shrink side panel"><span aria-hidden="true">›</span></button><div class="mono" style="margin-bottom:10px">On this page</div><a href="#why-it-matters" class=deep>Why it matters</a><a href="#definition">Definition</a><a href="#how-to-compute-it">How to compute it</a><a href="#example-1">Example 1</a><a href="#example-2-another-input">Example 2: another input</a><a href="#common-mistakes">Common mistakes</a><a href="#hands-on-lab" class=deep>Hands-on lab</a><a href="#practice" class=deep>Practice</a><a href="#check-yourself" class=deep>Check yourself</a><a href="#sources" class=deep>Sources</a></aside></div><button type="button" class="rail-fab" id="railFab" aria-expanded="false">Slides <span id="railFabN"></span></button>
 </div>
 <script>window.MG={base:"",lang:"en",t:{"more": "More", "right": "Correct.", "wrong": "Not quite.", "noHits": "No match for “%s”.", "k_topic": "TOPIC", "k_section": "SECTION", "k_term": "TERM", "k_page": "PAGE"}}</script>
-<script src="assets/data.en.js?v=75567e28"></script>
-<script src="assets/site.js?v=75567e28"></script>
-<script src="assets/slides.js?v=75567e28"></script>
-<script src="assets/labs.js?v=75567e28"></script>
-<script src="assets/progress.js?v=75567e28"></script>
+<script src="assets/data.en.js?v=dd9c8400"></script>
+<script src="assets/site.js?v=dd9c8400"></script>
+<script src="assets/slides.js?v=dd9c8400"></script>
+<script src="assets/labs.js?v=dd9c8400"></script>
+<script src="assets/progress.js?v=dd9c8400"></script>
 </body>
 </html>

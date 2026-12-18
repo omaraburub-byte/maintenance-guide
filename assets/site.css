@@ -959,4 +959,22 @@ section.blk#progress{margin-top:clamp(50px,8vh,90px)}
 .toc{position:relative}
 @media(max-width:1399px){.rc-btn{display:none!important}}
 @media(min-width:1400px){html.rc-mini .rightcol,html.rc-mini .toc{min-height:150px}}
-.brand::before{background:url(favicon.svg) center/cover no-repeat!important;border:0!important;box-shadow:0 2px 6px rgba(0,0,0,.2)!important;border-radius:9px!important}
+.brand::before{background:url(mark.svg) center/cover no-repeat!important;border:0!important;box-shadow:0 2px 6px rgba(0,0,0,.2)!important;border-radius:9px!important}
+
+/* ---------- small screens: a tidy two-row header ---------- */
+@media(max-width:820px){
+  .top{flex-wrap:wrap;gap:8px 8px;padding:10px 12px}
+  .top .menu-btn{order:0}
+  .brand{order:1;flex:1 1 auto;min-width:0;gap:8px;overflow:hidden}
+  .brand::before{width:34px;height:34px;border-radius:8px!important}
+  .brand b{font-size:.98rem;overflow:hidden;text-overflow:ellipsis}
+  .prog-chip{order:2;margin-inline-start:0}
+  #theme{order:3}
+  .search{order:10;flex:1 1 100%;margin:0}
+  .search input{width:100%}
+  .iconbtn,.menu-btn{width:38px;height:38px}
+}
+@media(max-width:380px){
+  .prog-chip{padding:7px 8px;font-size:.66rem}
+  .brand b{font-size:.9rem}
+}

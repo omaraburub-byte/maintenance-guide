@@ -139,7 +139,7 @@ def shell(lang, *, base, title, desc, active, main, toc="", wide=False):
 <meta name="description" content="{html.escape(desc)}">
 <meta name="claude:search" content="{html.escape(SITE['blurb'])}">
 {FONTS}
-<link rel="icon" href="{base}assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{base}assets/mark.svg" type="image/svg+xml">
 <link rel="icon" href="{base}assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="{base}assets/apple-touch-icon.png">
 <meta property="og:type" content="website">
