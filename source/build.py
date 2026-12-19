@@ -254,7 +254,7 @@ def rail_html(lang, slug, secs, slides, base):
 def rightcol(lang, toc, rail):
     if not rail: return toc
     tabs = '<div class="rc-tabs" role="group" aria-label="Side panel"><button type="button" data-t="rail" aria-pressed="true">Slides</button><button type="button" data-t="toc" aria-pressed="false">On this page</button></div>'
-    return f'<div class="rightcol" data-tab="rail"><button type="button" class="mini-btn rc-btn" id="rcMini" data-lbl="Slides" aria-label="Shrink side panel"><span aria-hidden="true">›</span></button>{tabs}{rail}{toc}</div><button type="button" class="rail-fab" id="railFab" aria-expanded="false">Slides <span id="railFabN"></span></button>'
+    return f'<div class="rightcol" data-tab="rail"><button type="button" class="rc-close" id="rcClose">✕ Close slides</button><button type="button" class="mini-btn rc-btn" id="rcMini" data-lbl="Slides" aria-label="Shrink side panel"><span aria-hidden="true">›</span></button>{tabs}{rail}{toc}</div><div class="rc-scrim" id="rcScrim"></div><button type="button" class="rail-fab" id="railFab" aria-expanded="false"><b id="railFabT">Slides</b> <span id="railFabN"></span></button>'
 
 def build_lang(lang):
     S, L = STRINGS[lang], LANGS[lang]

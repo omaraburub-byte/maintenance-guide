@@ -978,3 +978,15 @@ section.blk#progress{margin-top:clamp(50px,8vh,90px)}
   .prog-chip{padding:7px 8px;font-size:.66rem}
   .brand b{font-size:.9rem}
 }
+
+/* ---------- slide drawer on phones and tablets: clear ways to close it ---------- */
+.rc-close{display:none}
+.rc-scrim{display:none}
+@media(max-width:1399px){
+  .rightcol{top:var(--hh,76px)}
+  .rc-close{display:flex;align-items:center;justify-content:center;gap:8px;position:sticky;top:-14px;z-index:5;width:100%;margin:-4px 0 12px;padding:11px 14px;border:1.5px solid var(--ink);border-radius:2px;background:var(--ink);color:var(--bg);font:600 .78rem var(--m);text-transform:uppercase;letter-spacing:.08em;cursor:pointer;box-shadow:3px 3px 0 rgba(0,0,0,.18)}
+  .rc-scrim{display:block;position:fixed;inset:var(--hh,76px) 0 0 0;z-index:44;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .25s}
+  body.rc-open .rc-scrim{opacity:1;pointer-events:auto}
+  .rail-fab{z-index:46}
+  .rightcol{width:min(340px,86vw)}
+}

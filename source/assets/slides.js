@@ -17,7 +17,16 @@ if(col){
   const set=t=>{col.dataset.tab=t;$$(".rc-tabs button",col).forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===t));try{localStorage.setItem("mg-rc-tab",t)}catch(e){}};
   $$(".rc-tabs button",col).forEach(b=>b.onclick=()=>set(b.dataset.t));
   const saved=(()=>{try{return localStorage.getItem("mg-rc-tab")}catch(e){return null}})(); if(saved==="toc"||saved==="rail")set(saved);
-  const fab=$("#railFab"), setOpen=o=>{col.classList.toggle("open",o);if(fab)fab.setAttribute("aria-expanded",o)};
+  const fab=$("#railFab"), scrim=$("#rcScrim"), closeB=$("#rcClose"), fabT=$("#railFabT");
+  const setOpen=o=>{col.classList.toggle("open",o);document.body.classList.toggle("rc-open",o);if(fab)fab.setAttribute("aria-expanded",o);if(fabT)fabT.textContent=o?"Close ✕":"Slides"};
+  if(scrim)scrim.onclick=()=>setOpen(false);
+  if(closeB)closeB.onclick=()=>setOpen(false);
+  /* swipe the panel to the right to close it */
+  let sx=null;col.addEventListener("touchstart",e=>{sx=e.touches[0].clientX},{passive:true});
+  col.addEventListener("touchend",e=>{if(sx!==null&&e.changedTouches[0].clientX-sx>90&&col.classList.contains("open"))setOpen(false);sx=null},{passive:true});
+  /* the drawer starts right under the (two-row, on phones) header */
+  const fit=()=>{const t=$(".top");document.documentElement.style.setProperty("--hh",(t?Math.round(t.getBoundingClientRect().height):76)+"px")};
+  fit();addEventListener("resize",fit);
   if(fab)fab.onclick=()=>setOpen(!col.classList.contains("open"));
   addEventListener("keydown",e=>{if(e.key==="Escape"&&col.classList.contains("open")&&!$(".lightbox.open"))setOpen(false)});
   col.addEventListener("click",e=>{if(e.target.closest("a[href^='#']")&&matchMedia("(max-width:1399px)").matches)setOpen(false)});
